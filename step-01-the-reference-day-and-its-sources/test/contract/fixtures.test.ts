@@ -25,7 +25,8 @@ const files = Object.entries(loaded).map(([path, text]) => ({
 const RESERVED_DOMAINS = ["example.com", "example.org"];
 
 function isReserved(address: string): boolean {
-	return RESERVED_DOMAINS.some((domain) => address.endsWith(`@${domain}`));
+	const domain = address.split("@")[1] ?? "";
+	return RESERVED_DOMAINS.some((reserved) => domain === reserved || domain.endsWith(`.${reserved}`));
 }
 
 // "Wed, 3 Mar 2027 08:00:00 +0500" -> "2027-03-03T08:00:00+05:00" (Pakistan time).
@@ -184,4 +185,23 @@ describe("the fixtures", () => {
 			expect(parsed.tenant.startsWith("org:")).toBe(true);
 		});
 	}
+
+	// The reference day's fixed figures, exactly as docs/reference-day.md writes them.
+	it("the reference-day key carries the page's fixed figures", () => {
+		const key = files.find((f) => f.path === "fixtures/answer-key/reference-day@v1.yaml");
+		expect(key).toBeDefined();
+		const parsed = AnswerKey.parse(parse(key?.text ?? ""));
+		expect(parsed.figures).toEqual({
+			opening_balance: 210000,
+			mf_2291_invoice: 84000,
+			payroll: 120000,
+			oven_repair_debit: 60000,
+			balance_after_oven: 150000,
+			card_settlements_expected: 95000,
+			balance_after_thursday_payment: 126000,
+			balance_on_payday_if_paid_this_week: 66000,
+			balance_monday_after_payroll_and_settlements: 125000,
+			balance_monday_after_mf_2291: 41000,
+		});
+	});
 });
