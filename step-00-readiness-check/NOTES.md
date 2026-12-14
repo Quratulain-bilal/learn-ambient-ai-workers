@@ -45,8 +45,8 @@
 - **Fork:** `https://github.com/Quratulain-bilal/learn-ambient-ai-workers` ✅
 - **Clone:** `D:\ambient_ai_workers\learn-ambient-ai-workers` ✅
 - **Upstream in sync:** `panaversity/learn-ambient-ai-workers` @ `f635555`, fetched 14 Dec 2026 ✅
-- **Agent refuses `git commit` / `git push`:** ✅ set 14 Dec 2026 — `opencode.jsonc` at the fork's root (per `docs/your-coding-agent-and-github-desktop.md`), V2 `permissions` array: `git commit *` → deny, `git push *` → deny, secrets with `cf`/`wrangler` → deny, deploy/rollback/delete/D1 migrations → ask, `npm install`/`npm test`/`npm run dev`/`npx cf dev` → allow. Last matching rule wins. Takes effect after an OpenCode restart; refusal proof pending the restart.
-- **Test:** your fork's GitHub page shows the `step-00: readiness check` commit and the `step-00-done` tag, and the agent made neither. ⏳ at the end of this step
+- **Agent refuses `git commit` / `git push`:** ✅ set 14 Dec 2026 — `opencode.jsonc` at the fork's root (per `docs/your-coding-agent-and-github-desktop.md`), V2 `permissions` array: `git commit *` → deny, `git push *` → deny, secrets with `cf`/`wrangler` → deny, deploy/rollback/delete/D1 migrations → ask, `npm install`/`npm test`/`npm run dev`/`npx cf dev` → allow. Last matching rule wins. Applies from the next OpenCode restart (config is loaded at startup only).
+- **Test:** ✅ passed 14 Dec 2026 — the fork's GitHub page shows commit `a2288ce` ("step-00: readiness check") and tag `step-00-done`, and **the agent made neither**: the learner ran `git commit`, `git tag` and `git push` in their own terminal.
 
 ---
 

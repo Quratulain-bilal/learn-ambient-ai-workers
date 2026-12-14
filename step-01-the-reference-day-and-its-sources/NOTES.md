@@ -14,6 +14,10 @@ Source: `docs/reference-day.md` (Nadia, Sunrise Bakery, Wed 3 March 2027)
 | 2026-12-14 | Outcome contract: Keep the close moving | **a.** Sirf deadline reminder. **b.** Reminder + resume jab Nadia jawab de ya Imran approve kare | **b**, lekin baad mein | Cancellation, nayi evidence, quiet hours aur spending limit ka respect. Release 1 mein nahi: sirf brief mein open close questions dikhte hain. |
 | 2026-12-14 | Alert vs brief ka faisla | **a.** Har cheez ke liye alert. **b.** Sirf "urgent" par alert, baaqi brief mein | **b** | Nadia ke "urgent" ki definition: payment jo bounce ho sakti hai, supplier jo deliveries rok sakta hai, ya books deadline jo miss ho sakti hai. Gulf Pack invoice (15 March, dirhams), bank fee, newsletters: record hote hain, alert nahi. |
 | 2026-12-14 | Fixtures ka scope | **a.** Sirf reference day. **b.** Reference day + 3 quiet days + Crescent Sweets | **b** | Docs step 1 mein teen quiet days maangta hai. Crescent Sweets (dusra Metro Flour, dusra MF-2291) isolation tests ke liye zaroori hai. Answer key pehle run se pehle freeze hogi (commit + tag). |
+| 2026-12-14 | Brief: kya prove karta hai (challenge ke baad update) | **a.** Brief par value claim. **b.** Brief sirf liveness + pending decisions ka ghar | **b** | Brief notify nahi karta (docs boundary), is liye shayad kabhi na khule. **Prove hota hai:** worker har din chala (brief ka na hona worker down ka signal), numbers traced, kuch leak nahi, quiet days quiet. **Prove nahi hota:** Nadia ne parha. Release 1 ka value claim sirf Watch par tikta hai. Brief mein Watch ke open tasks (same task ID) "decisions due today" ke andar dikhte hain. |
+| 2026-12-14 | Brief: privacy blocklist se allowlist (challenge ke baad update) | **a.** Blocklist (jo likha ho wohi rukta hai). **b.** Allowlist (jo allowed ho wohi aata hai) | **b** | Brief Nadia ke inbox mein jata hai, lekin forward ho sakta hai. Calendar se sirf payment-run aur close-deadline type entries aati hain; baaki (Dr. Haroon wali entry samet) pehle dafa hi nahi parhi jaati. Answer key mein brief ki alag must-not-contain list (Crescent Sweets ka data bhi) hai. |
+| 2026-12-14 | Authority: prepare-only kaise enforce hota hai (challenge ke baad update) | **a.** Rule/prompt se. **b.** Tools ke na hone se | **b** | Sandbox ke four sources read-only MCP tools hain, is liye release 1 mein worker ke paas write tools hain hi nahi. MF-2291 ko run se hatana bhi isi mein aata hai (Watch contract (4)): Nadia run khud badalti hai, worker sirf flag karta hai. Step 11 tab chahiye jab worker khud action kare. Qeemat: loop band nahi hota (jaan-boojh kar). |
+| 2026-12-14 | Follow-up reminder as option (d) | **a.** Alag notification. **b.** Brief mein pending decision ke taur par | **b** | Alag notification reject: din mein 3 notifications ho sakti hain aur "exactly 2" toot jata hai. Wohi follow-up brief mein pending decision ke taur par dikhta hai, bina notification. |
 
 ## First release promise (one line)
 
@@ -24,3 +28,9 @@ Worker **dekhta hai, tayyar karta hai, batata hai**: Nadia ke approve kiye bina 
 - Thursday ko pay: 210,000 − 84,000 = **126,000** (payroll covered)
 - Oven repair ke baad: 150,000 − 84,000 = **66,000** (< 120,000, payroll break)
 - Monday 8 March: 150,000 − 120,000 + 95,000 = **125,000**, MF-2291 ke baad **41,000**
+
+## Known gaps
+
+| Gap | Why it matters | Plan |
+| --- | --- | --- |
+| Agar Nadia MF-2291 par chup rahe, to Friday ka approved run payroll rule tod sakta hai (66,000 < 120,000) | Yeh uske "urgent" ki definition mein aata hai: payment jo bounce ho sakti hai | Reference day par exactly 2 notifications rehti hain, lekin **4 March ke liye deadline-tied escalation** chahiye. Hal step 7 mein (when to interrupt). |
