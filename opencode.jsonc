@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // Routine commands for this bootcamp
+    { "action": "shell", "resource": "npm install *", "effect": "allow" },
+    { "action": "shell", "resource": "npm test *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run dev *", "effect": "allow" },
+    { "action": "shell", "resource": "npx cf dev *", "effect": "allow" },
+    // Read-only git inspection
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    // Ask before deploy, rollback, delete or a remote database change (cf or wrangler)
+    { "action": "shell", "resource": "npm run deploy *", "effect": "ask" },
+    { "action": "shell", "resource": "npx cf deploy *", "effect": "ask" },
+    { "action": "shell", "resource": "cf deploy *", "effect": "ask" },
+    { "action": "shell", "resource": "npx wrangler deploy *", "effect": "ask" },
+    { "action": "shell", "resource": "wrangler deploy *", "effect": "ask" },
+    { "action": "shell", "resource": "npx cf rollback *", "effect": "ask" },
+    { "action": "shell", "resource": "cf rollback *", "effect": "ask" },
+    { "action": "shell", "resource": "npx wrangler rollback *", "effect": "ask" },
+    { "action": "shell", "resource": "wrangler rollback *", "effect": "ask" },
+    { "action": "shell", "resource": "npx cf delete *", "effect": "ask" },
+    { "action": "shell", "resource": "cf delete *", "effect": "ask" },
+    { "action": "shell", "resource": "npx wrangler delete *", "effect": "ask" },
+    { "action": "shell", "resource": "wrangler delete *", "effect": "ask" },
+    { "action": "shell", "resource": "npx cf d1 migrations apply *", "effect": "ask" },
+    { "action": "shell", "resource": "cf d1 migrations apply *", "effect": "ask" },
+    { "action": "shell", "resource": "npx wrangler d1 migrations apply *", "effect": "ask" },
+    { "action": "shell", "resource": "wrangler d1 migrations apply *", "effect": "ask" },
+    // Never set a secret with cf or wrangler (the learner runs those by hand)
+    { "action": "shell", "resource": "npx cf workers secrets update *", "effect": "deny" },
+    { "action": "shell", "resource": "cf workers secrets update *", "effect": "deny" },
+    { "action": "shell", "resource": "npx wrangler secret put *", "effect": "deny" },
+    { "action": "shell", "resource": "wrangler secret put *", "effect": "deny" },
+    // The agent never commits or pushes — the learner does that in GitHub Desktop
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" }
+  ]
+}
