@@ -49,3 +49,13 @@ Copied 14 Dec 2026 from `../learn-ai-native-startup/venture/product/` by the AGE
 | Pi versions | Upgraded **once** on 14 Dec 2026: `agents` 0.34.1 → **0.35.1**, and the whole Pi family (pi-ai, pi-durable, chord, pi-schema) 1.6.1 → **1.8.0** (exact pins). **This can't be rolled back**: Pi 1.8 migrates stored conversation storage one way. Typecheck ✅ and all tests ✅ after it (76 files / 591 tests) |
 | Fresh `.dev.vars` + Neon branch `ambient-step-01` | ⏳ pending (needs your keys and your Neon account) |
 | `AGENTS.md` / `CLAUDE.md` from the Academy copy | Removed: they are the Academy product's agent rules and conflict with this bootcamp's. The originals stay in `../learn-ai-native-startup/venture/product/` |
+
+## Evals: the reference-day suite
+
+- Eight level-0 cases are written in `evals/cases/reference-day/level-0.yaml` (balance, what is owed Metro Flour, payroll covered, where MF-2291 came from, calendar, oven repair, supplier emails, cash forecast), with the facts each answer must carry.
+- The scorer (`test/evals/reference-day.test.ts`) checks every recorded answer by code against the sources at its simulated time: the expected numbers, the expected words, at least one cited source ID, and no cited source outside the tenant or the clock.
+- **Recorded answers: pending.** Trying to record them live in this session failed: the provider call inside the Workers test runtime ends with `model_error`, and a direct pi-ai call hung. The network and the Groq key are fine (a probe reached the API with status 200). Record them in the next session on a machine where the live provider runs, then the eight cases run by themselves. Never fill a recorded answer by hand.
+
+## Outcome contract
+
+`OUTCOME.md` is drafted from the design call. The classmate-buyer review and signature are still pending.
