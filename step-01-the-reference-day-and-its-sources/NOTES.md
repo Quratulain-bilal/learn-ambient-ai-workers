@@ -34,3 +34,18 @@ Worker **dekhta hai, tayyar karta hai, batata hai**: Nadia ke approve kiye bina 
 | Gap | Why it matters | Plan |
 | --- | --- | --- |
 | Agar Nadia MF-2291 par chup rahe, to Friday ka approved run payroll rule tod sakta hai (66,000 < 120,000) | Yeh uske "urgent" ki definition mein aata hai: payment jo bounce ho sakti hai | Reference day par exactly 2 notifications rehti hain, lekin **4 March ke liye deadline-tied escalation** chahiye. Hal step 7 mein (when to interrupt). |
+
+## Setup (worker copy from the Academy fork)
+
+Copied 14 Dec 2026 from `../learn-ai-native-startup/venture/product/` by the AGENTS.md copy rules (`node_modules`, `.cloudflare`, `.wrangler`, `dist`, `traces`, `.dev.vars`, `.env` skipped).
+
+| Item | Record |
+| --- | --- |
+| Deployed names renamed | `ambient-step-01-worker` (+ `-staging`), workflows `ambient-step-01-monthly-close`, `ambient-step-01-dream` (in `cloudflare.config.ts`, `wrangler.jsonc` and `package.json`) |
+| `compatibilityDate` | Kept at **2026-08-22**, not today: the pinned `workerd` binary says *"the newest date supported by this server binary is 2026-08-22"* and every worker fails with `ERR_RUNTIME_FAILURE` on a later date. Reason recorded here; revisit when the toolchain updates |
+| Baseline typecheck | ✅ passes (`tsc --noEmit`) |
+| Baseline tests | ✅ **76 files passed, 1 skipped; 591 tests passed, 1 skipped** (14 Dec 2026) — run as `npx vitest run --maxWorkers=2`: with full parallelism this machine runs out of memory (workerd "JavaScript heap out of memory", exit 134) |
+| One test removed | `test/plugin/plugin.test.ts` (and the copied `plugin/` folder): it packages the Academy's plugin, which this bootcamp doesn't build, and its `../../../plugin` imports assume the Academy's `venture/product` layout, so in this repo they resolve outside it (`D:\plugin`). Nothing else used them |
+| Pi versions | Upgraded **once** on 14 Dec 2026: `agents` 0.34.1 → **0.35.1**, and the whole Pi family (pi-ai, pi-durable, chord, pi-schema) 1.6.1 → **1.8.0** (exact pins). **This can't be rolled back**: Pi 1.8 migrates stored conversation storage one way. Typecheck ✅ and all tests ✅ after it (76 files / 591 tests) |
+| Fresh `.dev.vars` + Neon branch `ambient-step-01` | ⏳ pending (needs your keys and your Neon account) |
+| `AGENTS.md` / `CLAUDE.md` from the Academy copy | Removed: they are the Academy product's agent rules and conflict with this bootcamp's. The originals stay in `../learn-ai-native-startup/venture/product/` |
