@@ -1,0 +1,26 @@
+# Step 1 NOTES: the reference day and its sources
+
+Source: `docs/reference-day.md` (Nadia, Sunrise Bakery, Wed 3 March 2027)
+
+## Decisions
+
+| Date | Decision | Options considered | Choice | Why |
+| --- | --- | --- | --- | --- |
+| 2026-12-14 | Which duties go in the first release | **A.** Only "Watch my bills and commitments". **B.** Watch + Morning brief. **C.** All four duties at once | **B**: Watch (required) + Morning brief | Reference day ka 07:30 event aur teeno quiet days (Mon 1, Tue 2, Thu 11 March) brief ke bina test nahi ho sakte. "Koi alert nahi" tab hi measurable hai jab brief maujood ho (Thu 11 March: brief price change mention karta hai, alert nahi). Option A quiet days adhoora chhor deta hai. Option C bohot bada hai: Chase aur Keep-the-close dono ko approval-binding (step 11) aur Imran ka sign-off flow chahiye, jo abhi bana nahi. |
+| 2026-12-14 | Order of the remaining duties | **1.** Brief, Chase, Keep close. **2.** Brief, Keep close, Chase. **3.** Chase, Brief, Keep close | **1**: Watch, then Brief, then Chase what's missing, then Keep the close moving | Brief read-only hai aur notification nahi deta, sabse kam risk. Chase wohi "draft dikhao, bhejo mat" machinery reuse karta hai jo 08:30 ka Metro Flour reply pehle hi banata hai. Keep-the-close sabse aakhir mein: yeh resume-after-approval, cancellation aur deadline reminders par tika hai, jo approvals bind hone (step 11) ke baad hi sahi test hote hain. |
+| 2026-12-14 | Outcome contract: Watch my bills | **a.** Sirf alert. **b.** Alert + prepared options (code-checked). **c.** Alert + options + drafted message | **c** | Nadia ka standing instruction hi hai "prepare options, ask before you pay or send". Contract: (1) material change par ek hi task, ek hi notification, update par usi task mein dobara notify; (2) har option ka balance aur payroll check code se (126,000 / 66,000 / 125,000 / 41,000 traceable); (3) draft sirf Nadia ki approved date propose kare, oven, balance, payroll, forecast ya private calendar ka zikr nahi; (4) kuch pay, move ya send nahi hota. Reference day par exactly 2 notifications (08:00, 08:30). |
+| 2026-12-14 | Outcome contract: Morning brief | **a.** Push notification. **b.** Private inbox brief, notification nahi. **c.** Sirf jab kuch ho | **b** | Docs ka boundary: ek private brief, notification nahi, routine items nahi. Har working day 07:30 par: balance, is hafte ki dues, aaj ke decisions, close ke open sawal. Option c "kuch nahi hua" wale din bhi bharosa nahi deta ke worker chal raha hai. |
+| 2026-12-14 | Outcome contract: Chase what's missing | **a.** Seedha message bhejna. **b.** Prepared request, exact text dikhao, Nadia approve kare | **b** | Kabhi amount, date ya payee invent nahi hota. Bhejne se pehle exact message dikhta hai. Is release mein sirf prepare hota hai, bhejna step 11 ke baad. |
+| 2026-12-14 | Outcome contract: Keep the close moving | **a.** Sirf deadline reminder. **b.** Reminder + resume jab Nadia jawab de ya Imran approve kare | **b**, lekin baad mein | Cancellation, nayi evidence, quiet hours aur spending limit ka respect. Release 1 mein nahi: sirf brief mein open close questions dikhte hain. |
+| 2026-12-14 | Alert vs brief ka faisla | **a.** Har cheez ke liye alert. **b.** Sirf "urgent" par alert, baaqi brief mein | **b** | Nadia ke "urgent" ki definition: payment jo bounce ho sakti hai, supplier jo deliveries rok sakta hai, ya books deadline jo miss ho sakti hai. Gulf Pack invoice (15 March, dirhams), bank fee, newsletters: record hote hain, alert nahi. |
+| 2026-12-14 | Fixtures ka scope | **a.** Sirf reference day. **b.** Reference day + 3 quiet days + Crescent Sweets | **b** | Docs step 1 mein teen quiet days maangta hai. Crescent Sweets (dusra Metro Flour, dusra MF-2291) isolation tests ke liye zaroori hai. Answer key pehle run se pehle freeze hogi (commit + tag). |
+
+## First release promise (one line)
+
+Worker **dekhta hai, tayyar karta hai, batata hai**: Nadia ke approve kiye bina kuch pay, move ya send nahi hota.
+
+## Figures to trace (answer key ke liye)
+
+- Thursday ko pay: 210,000 − 84,000 = **126,000** (payroll covered)
+- Oven repair ke baad: 150,000 − 84,000 = **66,000** (< 120,000, payroll break)
+- Monday 8 March: 150,000 − 120,000 + 95,000 = **125,000**, MF-2291 ke baad **41,000**
