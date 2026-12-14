@@ -42,6 +42,8 @@ export interface Env {
   SOURCES_TOKEN?: string;
   /** The simulated clock for the reference day, ISO 8601 with +05:00. */
   SIMULATED_NOW?: string;
+  /** The Groq key, resolved only in the model port and never logged. */
+  GROQ_API_KEY?: string;
 }
 
 /** Every run has a budget: turns, seconds and a dollar cap, recorded with the run. */

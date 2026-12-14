@@ -54,7 +54,7 @@ Copied 14 Dec 2026 from `../learn-ai-native-startup/venture/product/` by the AGE
 
 - Eight level-0 cases are written in `evals/cases/reference-day/level-0.yaml` (balance, what is owed Metro Flour, payroll covered, where MF-2291 came from, calendar, oven repair, supplier emails, cash forecast), with the facts each answer must carry.
 - The scorer (`test/evals/reference-day.test.ts`) checks every recorded answer by code against the sources at its simulated time: the expected numbers, the expected words, at least one cited source ID, and no cited source outside the tenant or the clock.
-- **Recorded answers: pending.** Trying to record them live in this session failed: the provider call inside the Workers test runtime ends with `model_error`, and a direct pi-ai call hung. The network and the Groq key are fine (a probe reached the API with status 200). Record them in the next session on a machine where the live provider runs, then the eight cases run by themselves. Never fill a recorded answer by hand.
+- **Recorded answers: pending.** Tried on 14 Dec 2026: the Pi Durable harness path ends with `model_error` even after the Groq key was handed to the provider through a credential store (a direct pi-ai call with tools works in the same runtime, and the network reaches the API). Recording outside the harness then hit repeated provider errors (free-tier rate limits) after a few cases, with answers varying run to run. Record them in a later session on a stable connection, then the eight cases run by themselves. Never fill a recorded answer by hand.
 
 ## Outcome contract
 
