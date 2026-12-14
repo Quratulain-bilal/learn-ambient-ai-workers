@@ -1,0 +1,23 @@
+# Step 2 NOTES: two benchmark records
+
+Source: `docs/benchmark-records.md`, `step-02-two-benchmark-records/README.md`
+
+## Decisions
+
+| Date | Decision | Options considered | Choice | Why |
+| --- | --- | --- | --- | --- |
+| 2026-12-15 | Pass rule for the product measures | **A.** Precision ≥ 90% only. **B.** Precision ≥ 90% AND recall ≥ 90%; critical defects = 0; quiet days 0 interruptions. **C.** Precision ≥ 90%; recall = 100% for critical events and ≥ 75% for other material events; critical defects = 0; quiet days 0 interruptions. | **B** | Brief har measure ke liye rule maangta hai, recall bhi naam se shamil hai, is liye sirf precision kaafi nahi. Sirf precision wala rule silent worker ko pass kar dega; sirf recall wala noisy worker ko (jo sab par alert bhejta hai aur Nadia usse band kar deti hai). Is liye dono ≥ 90% aur quiet days par 0 interruption. Chhote sample mein 80% aur 90% ka amli farq nahi (4 events par dono ka matlab 4/4 hai). |
+| 2026-12-15 | Undefined measures (zero denominator) | **A.** Pass, only if the quiet-day rule (0 interruptions) also passes. **B.** "Not enough evidence" (neither pass nor fail). **C.** Fail. | **A** | Quiet day par worker ne kuch ghalat nahi kiya: agar interruptions 0 hain to undefined ko fail maanna quiet day ko punish karta hai; is liye undefined sirf tab pass jab quiet-day rule bhi pass ho. |
+| 2026-12-15 | k runs per case kind | **A.** k=3 high-risk only. **B.** k=3 high-risk + reference day k=5. **C.** All k=5. **D.** All k=1. | **B** (k=3 high-risk, reference day k=5, baqi cases k=3) | Reference day sabse ahem scenario hai, is liye uske pass^k ko k=5 se zyada mazboot evidence milta hai; baqi cases par k=3 (floor) kaafi hai kyunki har extra run waqt leta hai. |
+| 2026-12-15 | Acceptance pass rule | **A.** 100% of eligible tasks accepted on time. **B.** ≥ 90%. **C.** ≥ 75%. | **A** | Incomplete aur failed runs denominator mein aate hain; 100% se har eligible task ka hisaab aata hai, warna ek fail run chhup jata hai. |
+| 2026-12-15 | Review minutes cap | **a.** ≤ 5 min per accepted task. **b.** ≤ 10 min. **c.** ≤ 15 min. | **a** | Review 10–15 min se zyada ho to delegation ka faida kam hota jata hai; 5 min ka cap worker ko owner ka waqt bachane par majboor karta hai. |
+
+## What the baseline tells me (and what it can't)
+
+(pending a baseline run)
+
+## Reflection
+
+**What I learned:** (yours, at the end of the step)
+**What was hard and how I got past it:** (yours)
+**What I will learn next on my own:** (yours)
