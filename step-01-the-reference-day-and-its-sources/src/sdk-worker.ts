@@ -8,8 +8,7 @@ import {
   type ModelResponse,
   type StreamEvent,
 } from "@openai/agents";
-import { OpenAIChatCompletionsModel } from "@openai/agents-openai";
-import OpenAI from "openai";
+import { groqChatModel } from "./models/openai-compatible";
 import { z } from "zod";
 import { spendOnSupplies } from "./supplies";
 
@@ -89,11 +88,7 @@ export class SdkWorker extends DurableObject<Env> {
       this.#scripted = new ScriptedModel();
       model = this.#scripted;
     } else {
-      const client = new OpenAI({
-        apiKey: env.GROQ_API_KEY ?? "",
-        baseURL: "https://api.groq.com/openai/v1",
-      });
-      model = new OpenAIChatCompletionsModel(client, "openai/gpt-oss-20b");
+      model = groqChatModel(env.GROQ_API_KEY ?? "");
     }
     this.#agent = new Agent({
       name: "Supplies worker",
@@ -124,14 +119,10 @@ export class SdkWorker extends DurableObject<Env> {
 
   useLiveForTest(): void {
     if (!this.env.GROQ_API_KEY) throw new Error("GROQ_API_KEY is not set");
-    const client = new OpenAI({
-      apiKey: this.env.GROQ_API_KEY,
-      baseURL: "https://api.groq.com/openai/v1",
-    });
     this.#agent = new Agent({
       name: "Supplies worker",
       instructions: INSTRUCTIONS,
-      model: new OpenAIChatCompletionsModel(client, "openai/gpt-oss-20b"),
+      model: groqChatModel(this.env.GROQ_API_KEY),
       tools: [spendTool],
     });
     this.#history = undefined;

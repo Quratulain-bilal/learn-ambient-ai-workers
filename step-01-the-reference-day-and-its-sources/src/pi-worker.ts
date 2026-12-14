@@ -1,8 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { fauxProvider } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { groqProvider } from "@earendil-works/pi-ai/providers/groq";
+import { createModelAccess, type Faux } from "./models";
 import {
   AssistantEntry,
   Harness,
@@ -51,7 +49,7 @@ export function getConversationStub(
 export class PiWorker extends DurableObject<Env> {
   #harness: Harness | undefined;
   #root: any;
-  #faux: ReturnType<typeof fauxProvider> | undefined;
+  #faux: Faux | undefined;
   #model = { provider: "groq", modelId: "openai/gpt-oss-120b" };
   /** Company this object serves; from the name, never from tool input. */
   readonly companyId: string;
@@ -73,20 +71,9 @@ export class PiWorker extends DurableObject<Env> {
   }
 
   async #open(): Promise<void> {
-    const models = createModels();
-    if (this.env.MODEL_PROVIDER === "faux") {
-      const faux = this.#faux ?? fauxProvider();
-      this.#faux = faux;
-      models.setProvider(faux.provider);
-      const model = faux.getModel();
-      this.#model = { provider: model.provider, modelId: model.id };
-    } else {
-      models.setProvider(groqProvider());
-      this.#model = {
-        provider: "groq",
-        modelId: this.env.PI_MODEL_ID ?? "openai/gpt-oss-120b",
-      };
-    }
+    const access = createModelAccess(this.env, this.#faux);
+    this.#faux = access.faux;
+    this.#model = access.model;
 
     // One door per object (fake until step 20 picks the adapter from settings).
     if (!this.#door) {
@@ -102,7 +89,7 @@ export class PiWorker extends DurableObject<Env> {
     registry.install(this.#buildExtension());
 
     const storage = await openDurableObjectSqliteStorage(this.ctx.storage);
-    const harness = await Harness.open(storage, { models, registry }, BACKGROUND_CONTEXT);
+    const harness = await Harness.open(storage, { models: access.models, registry }, BACKGROUND_CONTEXT);
     const root = await harness.root(BACKGROUND_CONTEXT, { agent: { model: this.#model } });
     harness.resume();
     this.#harness = harness;
