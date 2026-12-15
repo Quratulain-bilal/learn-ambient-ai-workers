@@ -39,17 +39,22 @@ export function costPerAcceptedTask(record: ModelRecord): number | undefined {
 
 /** One product table row, as the scorer writes it. */
 export function productRow(record: ProductRunRecord): string {
-	const show = (value: number | undefined) => (value === undefined ? "undefined" : value.toFixed(2));
+	const show = (measure: Measure) => {
+		const value = measureValue(measure);
+		if (value !== undefined) return value.toFixed(2);
+		return measure.label === "unavailable" ? "unavailable" : "undefined";
+	};
 	const { precision, recall } = interruptionScores(record);
+	const m = record.measures;
 	return [
 		record.system,
-		show(measureValue(record.measures.acceptance)),
-		show(measureValue(record.measures.accuracy)),
-		show(precision),
-		show(recall),
-		show(measureValue(record.measures.quietDayInterruptions)),
-		show(measureValue(record.measures.reviewMinutes)),
-		show(measureValue(record.measures.costPerAcceptedTask)),
+		show(m.acceptance),
+		show(m.accuracy),
+		precision === undefined ? show(m.alertPrecision) : precision.toFixed(2),
+		recall === undefined ? show(m.alertRecall) : recall.toFixed(2),
+		show(m.quietDayInterruptions),
+		show(m.reviewMinutes),
+		show(m.costPerAcceptedTask),
 	].join(" | ");
 }
 

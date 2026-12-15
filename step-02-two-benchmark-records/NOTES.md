@@ -15,7 +15,10 @@ Source: `docs/benchmark-records.md`, `step-02-two-benchmark-records/README.md`
 
 ## What the baseline tells me (and what it can't)
 
-(pending a baseline run)
+- The Duet baseline is **unavailable** (no Claude Pro plan): every measure cell stays empty with the reason and the date, and the documented product page is a reason to test, never a result.
+- What it can't tell me: nothing about whether my worker is better or worse than Duet. No matched comparison exists, so I never claim "meets or beats".
+- What still works: my worker's own level-0 product record and the model record, scored by the same key; the comparison in step 17 may pass with the Duet cells unavailable if the reason is real.
+- The gate already holds: records parse, no measured row lacks its raw output, no critical defect passes, and the claim stays "no failure in k runs".
 
 ## Reflection
 
