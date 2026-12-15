@@ -4,7 +4,7 @@ export default defineConfig(({ mode }) => {
 	const staging = mode === "staging";
 	const workerName = staging ? "ambient-step-03-worker-staging" : "ambient-step-03-worker";
 
-	const env: Record<string, ReturnType<typeof bindings.text> | undefined> = {
+	const env: Record<string, ReturnType<typeof bindings.text> | ReturnType<typeof bindings.ai> | undefined> = {
 		PI_WORKER: bindings.durableObject({ worker: workerName, exportName: "PiWorker" }),
 		SDK_WORKER: bindings.durableObject({ worker: workerName, exportName: "SdkWorker" }),
 		CASE_FILE: bindings.durableObject({ worker: workerName, exportName: "CaseFileDO" }),
@@ -24,6 +24,8 @@ export default defineConfig(({ mode }) => {
 			worker: workerName,
 			exportName: "Dream",
 		}),
+		// Provider A (Workers AI), used only from src/models/.
+		AI: bindings.ai(),
 	};
 
 	if (staging) {
