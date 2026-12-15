@@ -1,20 +1,16 @@
 import type { ApiProvider, ProviderOptions, ProviderResponse } from "promptfoo";
-import { createModels } from "@earendil-works/pi-ai";
-import { groqProvider } from "@earendil-works/pi-ai/providers/groq";
 import { obj, str } from "@earendil-works/pi-schema";
 import { spendOnSupplies } from "../src/supplies";
+import { createCompleter, type CompleteContext } from "../src/models/complete";
 
-const models = createModels();
-const groq = groqProvider();
-// All calls go through AI Gateway when its base URL is set (step 29).
-const gatewayBase = process.env.AI_GATEWAY_BASE_URL;
-const gatewayToken = process.env.AI_GATEWAY_AUTH_TOKEN;
-models.setProvider({
-  ...groq,
-  ...(gatewayBase ? { baseUrl: gatewayBase } : {}),
-  ...(gatewayBase && gatewayToken
-    ? { headers: { ...(groq.headers ?? {}), "cf-aig-authorization": `Bearer ${gatewayToken}` } }
-    : {}),
+// Every model call goes through the port (src/models/complete.ts): this
+// file only builds the prompt and scores the answer.
+const completer = createCompleter({
+  apiKey: process.env.GROQ_API_KEY,
+  gatewayBaseUrl: process.env.AI_GATEWAY_BASE_URL,
+  gatewayAuthToken: process.env.AI_GATEWAY_AUTH_TOKEN,
+  tenant: "eval",
+  duty: "supplies",
 });
 
 const tools = [
@@ -43,32 +39,34 @@ export default class WorkerProvider implements ApiProvider {
 
   async callApi(prompt: string): Promise<ProviderResponse> {
     const modelId = this.config.model as string;
-    const model = models.getModel("groq", modelId);
-    if (!model) return { error: `model not found in the Groq catalog: ${modelId}` };
+    if (!completer.hasModel(modelId)) {
+      return { error: `model not found in the Groq catalog: ${modelId}` };
+    }
 
-    const context: any = {
+    const messages: unknown[] = [{ role: "user", content: prompt, timestamp: Date.now() }];
+    const context = {
       systemPrompt: SYSTEM,
-      messages: [{ role: "user", content: prompt, timestamp: Date.now() }],
+      messages,
       tools,
-    };
+    } as unknown as CompleteContext;
 
     let input = 0;
     let output = 0;
     let cost = 0;
 
     for (let round = 0; round < 3; round++) {
-      const message = await models.complete(model, context);
+      const message = await completer.complete(modelId, context);
       input += message.usage?.input ?? 0;
       output += message.usage?.output ?? 0;
       cost += message.usage?.cost?.total ?? 0;
-      context.messages.push(message);
+      messages.push(message);
 
       const calls = message.content.filter((block: any) => block.type === "toolCall") as any[];
       if (calls.length === 0) break;
 
       for (const call of calls) {
         const text = JSON.stringify(spendOnSupplies(call.arguments.month));
-        context.messages.push({
+        messages.push({
           role: "toolResult",
           toolCallId: call.id,
           toolName: call.name,
@@ -79,7 +77,7 @@ export default class WorkerProvider implements ApiProvider {
       }
     }
 
-    const answer = context.messages
+    const answer = messages
       .filter((message: any) => message.role === "assistant")
       .flatMap((message: any) =>
         message.content.filter((block: any) => block.type === "text").map((block: any) => block.text),

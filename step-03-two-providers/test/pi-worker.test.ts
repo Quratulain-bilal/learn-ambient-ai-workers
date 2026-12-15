@@ -1,5 +1,5 @@
 import { env, runInDurableObject } from "cloudflare:test";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "../src/models/faux";
 import { describe, expect, it } from "vitest";
 import {
   PiWorker,

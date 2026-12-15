@@ -10,10 +10,9 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { createModels } from "@earendil-works/pi-ai";
-import { groqProvider } from "@earendil-works/pi-ai/providers/groq";
 import { obj, opt, str } from "@earendil-works/pi-schema";
 import { TOOL_REGISTRY } from "../src/tools";
+import { createCompleter, type CompleteContext, type CompleteMessage } from "../src/models/complete";
 
 interface Case {
   id: number;
@@ -29,8 +28,14 @@ const cases: Case[] = raw
   .filter((l) => l.trim())
   .map((l) => JSON.parse(l) as Case);
 
-const models = createModels();
-models.setProvider(groqProvider());
+// Every model call goes through the port (src/models/complete.ts).
+const completer = createCompleter({
+  apiKey: process.env.GROQ_API_KEY,
+  gatewayBaseUrl: process.env.AI_GATEWAY_BASE_URL,
+  gatewayAuthToken: process.env.AI_GATEWAY_AUTH_TOKEN,
+  tenant: "eval",
+  duty: "tool-selection",
+});
 
 const tools = Object.values(TOOL_REGISTRY).map((t) => ({
   name: t.name,
@@ -60,13 +65,13 @@ const SYSTEM =
   "Never approve or post unless the user clearly asks and the role allows it.";
 
 async function completeWithRetry(
-  model: ReturnType<typeof models.getModel>,
-  context: Record<string, unknown>,
-): Promise<Awaited<ReturnType<typeof models.complete>>> {
-  let last: Awaited<ReturnType<typeof models.complete>> | undefined;
+  modelId: string,
+  context: CompleteContext,
+): Promise<CompleteMessage> {
+  let last: CompleteMessage | undefined;
   for (let i = 0; i < 8; i++) {
     try {
-      const message = await models.complete(model as never, context as never);
+      const message = await completer.complete(modelId, context);
       const err = String((message as { errorMessage?: string }).errorMessage ?? "");
       if (message.stopReason !== "error") return message;
       last = message;
@@ -80,13 +85,12 @@ async function completeWithRetry(
       else throw err;
     }
   }
-  return last as Awaited<ReturnType<typeof models.complete>>;
+  return last as CompleteMessage;
 }
 
 async function main(): Promise<void> {
   const modelId = process.env.LEDGER_EVAL_MODEL ?? "openai/gpt-oss-120b";
-  const model = models.getModel("groq", modelId);
-  if (!model) {
+  if (!completer.hasModel(modelId)) {
     console.error(`model not found: ${modelId}`);
     process.exit(1);
   }
@@ -112,9 +116,9 @@ async function main(): Promise<void> {
         await new Promise((r) => setTimeout(r, 500));
       }
       for (let round = 0; round < 3; round++) {
-        let message: Awaited<ReturnType<typeof models.complete>>;
+        let message: CompleteMessage;
         try {
-          message = await completeWithRetry(model, context);
+          message = await completeWithRetry(modelId, context as unknown as CompleteContext);
         } catch (err) {
           lastErr = err instanceof Error ? err.message : String(err);
           break;
