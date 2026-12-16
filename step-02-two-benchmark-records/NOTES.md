@@ -22,9 +22,17 @@ Source: `docs/benchmark-records.md`, `step-02-two-benchmark-records/README.md`
 
 ## Reflection
 
-**What I learned:** (yours, at the end of the step)
-**What was hard and how I got past it:** (yours)
-**What I will learn next on my own:** (yours)
+**1. Maine kya seekha?**
+
+Sab se bada sabaq ye tha ke scorer pehle likho, records baad mein. Jab pass rules frozen hon (acceptance 100%, precision aur recall 90% ya us se upar, critical defects 0, quiet days par 0 interruptions) to koi bhi result dekh kar rules ko apne haq mein nahi mor sakta. Doosra sabaq claim ka size tha. Challenge ke baad maine "reliable" ya "safe" jaisa lafz hata diya, kyunke 0 failures ka 95% upper bound k=3 par taqriban 63% hota hai. Isliye sahi claim sirf itna hai ke "k runs mein koi failure nahi dekha gaya". Teesra sabaq evidence labels ka tha: vendor ki description documented hoti hai, measured nahi, aur jo cheez maapi nahi gayi wo "unavailable" likhi jaye, andaza nahi. Chautha, rules challenge ke baad tight hue: counts answer key se exactly match karein, duplicates pakde jayein, aur review minutes timer se aayen, apne andaze se nahi.
+
+**2. Kya mushkil tha aur kaise nikla?**
+
+Sab se mushkil design call thi, kyunke har rule ka apna trade-off hai. Sirf precision wala rule us worker ko pass kar deta jo chup rehta hai, aur sirf recall wala rule us worker ko jo bahut shor machata hai, isliye dono ko saath rakha. Undefined measures (jahan denominator zero ho) par bhi faisla mushkil tha. Unhein fail maanna quiet day ko saza deta, to rule ye bana ke undefined measure tabhi pass hoga jab quiet-day rule bhi pass ho. Fail-on-purpose run pehle mujhe ghalat record lagi, kyunke record mein measured likha tha magar raw output nahi tha. Phir samajh aaya ke wahi jaan-boojh ka proof hai: gate ne GATE FAILED ke saath exact wajah di, aur record restore karne par GATE PASSED aaya. Isi se pata chala ke gate sach mein pakadta hai. 21 rows ke scorecard mein har cell ko "Not enough evidence" rakhna bhi mushkil tha, kyunke bharne ka mann tha, lekin evidence ke bina wahi sahi tha. Isi tarah Duet ka baseline Claude Pro plan na hone ki wajah se "unavailable" raha, wajah aur date ke saath, khali cells ke saath. Is step mein koi live model call nahi hui, to trace.png bhi unavailable likhi, wajah aur date NOTES mein.
+
+**3. Aage kya khud seekhungi?**
+
+Sab se pehle ye ke asli evidence kaise aaye: jab live runs hon to k=3 aur k=5 par measured records banana aur dekhna ke scorecard ki "Not enough evidence" cells kab sach mein bharti hain. Doosra, confidence bounds ko behtar samajhna, taake ye jaan sakun ke kitni runs ke baad "0 failures" ka claim kitna mazboot hota hai. Teesra, holdout cases ko sahi tareeqe se istemal karna: wo repo ke bahar rahein aur contents kabhi repo mein na aayein, taake worker unhein dekh kar tune na ho jaye. Aur agle step ka topic jo bhi aaye, usay isi tarah dekhungi: pehle rules aur scorer freeze karna, phir evidence ikattha karna, phir sirf utna claim karna jitna evidence allow karta hai.
 
 ## Holdout location (not its contents)
 
