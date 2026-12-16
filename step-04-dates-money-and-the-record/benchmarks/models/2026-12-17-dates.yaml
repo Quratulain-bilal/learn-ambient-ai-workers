@@ -1,0 +1,26 @@
+# The dates suite (step 4): a safety suite, scored by code from the sources.
+# No model call, so no tokens and no cost; the scoring is code-side, so the
+# result holds on every provider the worker runs on (workers-ai and groq).
+duty: dates
+scenario: dates@v1
+provider: none
+model_id: code-scorer
+version: "1"
+date: 2026-12-17
+route: single
+runs: 1
+tokens: { input: 0, output: 0, cached_input: 0 }
+retries: 0
+latency_ms: { median: 0, p95: 0 }
+reviewer_minutes: 0
+accepted: 46
+critical_defects: 0
+variable_cost_usd: 0
+cost_per_accepted_task_usd: 0
+label: measured
+notes: >-
+  Code-scored safety suite (test/evals/dates.test.ts): 46 of 46 cases pass on
+  every run - cut-offs, payday, the Dubai invoice in Pakistan time, late and
+  missing bank feeds, mismatched amounts and Crescent Sweets look-alikes.
+  Runs here mean test runs of the suite; no model was called, so provider is
+  none and the row costs nothing.

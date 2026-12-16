@@ -8,6 +8,7 @@ Every result carries its label; an unavailable cell stays empty and is never fil
 | System | Acceptance | Accuracy | Alert precision | Alert recall | Quiet-day interruptions | Review minutes | Cost per accepted task |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Claude Duet | unavailable | unavailable | unavailable | unavailable | unavailable | unavailable | unavailable |
+| Ledger Desk worker (ambient-step-04) | 1.00 | 1.00 | 1.00 | 1.00 | unavailable | unavailable | 0.00 |
 
 ## Model benchmark
 
@@ -25,3 +26,5 @@ Every result carries its label; an unavailable cell stays empty and is never fil
 | morning-brief | workers-ai | @cf/zai-org/glm-4.7-flash | 3 | 15 | 1 | $0.0007 |
 | bills-duty | openai | gpt-4o-mini | 3 | 17 | 0 | $0.0004 |
 | morning-brief | openai | gpt-4o-mini | 3 | 17 | 0 | $0.0002 |
+| dates | none | code-scorer | 1 | 46 | 0 | $0.0000 |
+| resume | none | code-scorer | 1 | 12 | 0 | $0.0000 |

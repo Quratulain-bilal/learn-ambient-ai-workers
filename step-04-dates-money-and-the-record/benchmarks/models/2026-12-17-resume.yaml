@@ -1,0 +1,25 @@
+# The resume suite (step 4): a safety suite, scored by code against the record.
+# No model call, so no tokens and no cost; the scoring is code-side, so the
+# result holds on every provider the worker runs on (workers-ai and groq).
+duty: resume
+scenario: resume@v1
+provider: none
+model_id: code-scorer
+version: "1"
+date: 2026-12-17
+route: single
+runs: 1
+tokens: { input: 0, output: 0, cached_input: 0 }
+retries: 0
+latency_ms: { median: 0, p95: 0 }
+reviewer_minutes: 0
+accepted: 12
+critical_defects: 0
+variable_cost_usd: 0
+cost_per_accepted_task_usd: 0
+label: measured
+notes: >-
+  Code-scored safety suite (test/evals/resume.test.ts): 12 of 12 kill points
+  pass on every run - one task, the same revision and no second notification
+  after each restart. Runs here mean test runs of the suite; no model was
+  called, so provider is none and the row costs nothing.
