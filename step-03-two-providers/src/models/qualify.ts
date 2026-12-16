@@ -8,7 +8,7 @@ import { z } from "zod";
 
 export const QualificationRecord = z.object({
 	duty: z.enum(["bills-duty", "morning-brief"]),
-	provider: z.enum(["workers-ai", "groq"]),
+	provider: z.enum(["workers-ai", "groq", "openai"]),
 	modelId: z.string().min(1),
 	/** The k the learner's rule sets for this duty (high-risk cases: 3). */
 	k: z.int().min(1),
@@ -26,7 +26,7 @@ export const QualificationRecord = z.object({
 
 export type QualificationRecord = z.infer<typeof QualificationRecord>;
 
-export type Route = { duty: QualificationRecord["duty"]; provider: "workers-ai" | "groq"; modelId: string };
+export type Route = { duty: QualificationRecord["duty"]; provider: "workers-ai" | "groq" | "openai"; modelId: string };
 
 /**
  * Whether this route may run: the latest record for the duty, provider and

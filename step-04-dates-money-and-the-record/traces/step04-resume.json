@@ -1,0 +1,80 @@
+{
+  "tenant": "org:sunrise-bakery",
+  "taskId": "task:bills-duty:mail/2027-03-03/0800-metro-flour-terms",
+  "points": [
+    {
+      "at": "08:00",
+      "label": "task opened, revision 1",
+      "tasks": 1,
+      "revisions": 1,
+      "drafts": 0,
+      "alerts": 0
+    },
+    {
+      "at": "08:00",
+      "label": "alert 1 sent for revision 1",
+      "tasks": 1,
+      "revisions": 1,
+      "drafts": 0,
+      "alerts": 1
+    },
+    {
+      "at": "08:15",
+      "label": "restart 1: notify=false",
+      "tasks": 1,
+      "revisions": 1,
+      "drafts": 0,
+      "alerts": 1
+    },
+    {
+      "at": "08:30",
+      "label": "revision 2 written",
+      "tasks": 1,
+      "revisions": 2,
+      "drafts": 0,
+      "alerts": 1
+    },
+    {
+      "at": "08:30",
+      "label": "draft saved for revision 2",
+      "tasks": 1,
+      "revisions": 2,
+      "drafts": 1,
+      "alerts": 1
+    },
+    {
+      "at": "08:30",
+      "label": "alert 2 sent for revision 2",
+      "tasks": 1,
+      "revisions": 2,
+      "drafts": 1,
+      "alerts": 2
+    },
+    {
+      "at": "08:31",
+      "label": "restart 2: notify=false",
+      "tasks": 1,
+      "revisions": 2,
+      "drafts": 1,
+      "alerts": 2
+    },
+    {
+      "at": "08:31",
+      "label": "after restart: no second alert",
+      "tasks": 1,
+      "revisions": 2,
+      "drafts": 1,
+      "alerts": 2
+    }
+  ],
+  "final": {
+    "tasks": 1,
+    "revisions": 2,
+    "drafts": 1,
+    "latestRevision": 2,
+    "alerts": 2,
+    "pendingOptions": [
+      "ask-monday"
+    ]
+  }
+}

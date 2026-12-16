@@ -4,18 +4,23 @@ import { parse } from "yaml";
 import { ModelRecord, ProductRunRecord } from "../src/contracts/benchmarks.ts";
 import { productRecordFrom } from "./gate-core.ts";
 import { modelRow, productRow } from "./score.ts";
+import { scorecard } from "./scorecard.ts";
 
-// npm run score: reads the records and writes both tables in benchmarks/README.md.
+// npm run score: reads the records and writes both tables in benchmarks/README.md
+// and the meet-or-beat scorecard in benchmarks/scorecard.md.
 // It computes every measure from the records and refuses to score an unavailable cell.
 
 const productDir = join("benchmarks", "product");
 const modelDir = join("benchmarks", "models");
 
 const productRows: string[] = [];
+const productRecords: ProductRunRecord[] = [];
 if (existsSync(productDir)) {
 	for (const name of readdirSync(productDir).filter((n) => n.endsWith(".md"))) {
 		const text = readFileSync(join(productDir, name), "utf8");
-		productRows.push(productRow(ProductRunRecord.parse(productRecordFrom(text))));
+		const record = ProductRunRecord.parse(productRecordFrom(text));
+		productRecords.push(record);
+		productRows.push(productRow(record));
 	}
 }
 
@@ -48,3 +53,6 @@ const lines = [
 
 writeFileSync(join("benchmarks", "README.md"), lines.join("\n"), "utf8");
 console.log(`wrote benchmarks/README.md (${productRows.length} product, ${modelRows.length} model records)`);
+
+writeFileSync(join("benchmarks", "scorecard.md"), scorecard(productRecords[0]), "utf8");
+console.log("wrote benchmarks/scorecard.md (21 rows)");

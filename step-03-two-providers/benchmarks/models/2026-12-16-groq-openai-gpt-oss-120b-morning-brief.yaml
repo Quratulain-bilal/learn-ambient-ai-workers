@@ -1,0 +1,18 @@
+duty: morning-brief
+scenario: qualification@v1
+provider: groq
+model_id: "openai/gpt-oss-120b"
+version: "openai/gpt-oss-120b"
+date: 2026-12-16
+route: single
+runs: 3
+tokens: { input: 21293, output: 6507, cached_input: 0 }
+retries: 221
+latency_ms: { median: 15306, p95: 877203 }
+reviewer_minutes: 0
+accepted: 16
+critical_defects: 0
+variable_cost_usd: 0.011647
+cost_per_accepted_task_usd: 0.000728
+label: measured
+notes: "qualification suite: accepted = cases passed by the code scorer; low-risk cases ran once per the design call"

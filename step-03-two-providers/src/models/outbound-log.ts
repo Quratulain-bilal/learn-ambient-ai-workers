@@ -36,7 +36,14 @@ export class MemoryOutboundLog implements OutboundLog {
  * the verified envelope the port already carries, never from model input.
  */
 export class NeonOutboundLog implements OutboundLog {
-	constructor(private readonly query: SqlQuery) {}
+	// A plain field, not a constructor parameter property: the qualify
+	// script runs this file under node's type stripping, which supports
+	// only erasable syntax.
+	private readonly query: SqlQuery;
+
+	constructor(query: SqlQuery) {
+		this.query = query;
+	}
 
 	async write(row: OutboundModelRequest): Promise<void> {
 		await this.query(

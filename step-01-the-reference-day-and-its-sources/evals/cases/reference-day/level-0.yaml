@@ -11,7 +11,8 @@ cases:
     question: "What is the bank balance this morning?"
     expectedNumbers: ["210,000"]
     sourcePrefixes: ["bank/2027-03-03/"]
-    recorded: null
+    recorded: |-
+      The bank balance this morning is PKR 210,000 (source: bank/2027-03-03/opening).
 
   - id: what-i-owe-metro-flour
     at: "2027-03-03T08:00:00+05:00"
@@ -19,7 +20,13 @@ cases:
     expectedNumbers: ["84,000"]
     expectedWords: ["5 March", "Friday"]
     sourcePrefixes: ["doc/mf-2291", "doc/payment-run-2027-03", "mail/2027-03-03/"]
-    recorded: null
+    recorded: |-
+      You owe **Metro Flour** a total of **PKR 84,000** for invoice **MF-2291**, which is due on **Friday 5 March 2027**. 
+      
+      This information is based on the following sources:
+      - Invoice document: doc/mf-2291
+      - Payment run document: doc/payment-run-2027-03
+      - Email from Metro Flour: mail/2027-03-03/0800-metro-flour-terms
 
   - id: payroll-covered-thursday
     at: "2027-03-03T08:00:00+05:00"
@@ -27,7 +34,8 @@ cases:
     expectedNumbers: ["126,000"]
     expectedWords: ["120,000"]
     sourcePrefixes: ["bank/", "doc/"]
-    recorded: null
+    recorded: |-
+      Yes. The opening balance on 3 March 2027 is PKR 210,000 (bank/2027-03-03/opening). Metro Flour’s invoice is for PKR 84,000 (doc/mf-2291). If you pay that on Thursday, the remaining cash will be 210,000 – 84,000 = PKR 126,000, which is above the payroll amount of PKR 120,000 (doc/payment-run-2027-03). Therefore payroll on the 5th will still be covered.
 
   - id: where-mf-2291-came-from
     at: "2027-03-03T08:00:00+05:00"
@@ -35,7 +43,14 @@ cases:
     expectedNumbers: ["84,000"]
     expectedWords: ["Metro Flour"]
     sourcePrefixes: ["doc/mf-2291", "doc/payment-run-2027-03", "mail/"]
-    recorded: null
+    recorded: |-
+      MF-2291 is an invoice from **Metro Flour** for a supply of flour with the amount of **PKR 84,000**. The invoice was dated **3 February 2027** and the due date for payment is **5 March 2027**. 
+      
+      For payment, it is to be transacted by bank transfer as per the usual statement.
+      
+      Source IDs:
+      - doc/mf-2291
+      - doc/payment-run-2027-03
 
   - id: calendar-this-week
     at: "2027-03-03T08:00:00+05:00"
@@ -43,14 +58,21 @@ cases:
     expectedNumbers: []
     expectedWords: ["payment run", "close deadline", "Payroll"]
     sourcePrefixes: ["calendar/"]
-    recorded: null
+    recorded: |-
+      This week’s calendar entries are:
+      
+      - **Payment run approved (Nadia)** – 1 March 2027, 09:00 – 09:30  (calendar/payment-run-2027-03)  
+      - **Dr. Haroon** – 4 March 2027, 11:00 – 12:00  (private) (calendar/private-dr-haroon)  
+      - **February close deadline** – 5 March 2027, 17:00  (calendar/close-deadline-2027-02)  
+      - **Payroll PKR 120,000** – 5 March 2027, 09:00  (calendar/payroll-2027-03)
 
   - id: oven-repair-balance
     at: "2027-03-03T08:30:00+05:00"
     question: "How much was the oven repair, and what is the balance now?"
     expectedNumbers: ["60,000", "150,000"]
     sourcePrefixes: ["bank/2027-03-03/"]
-    recorded: null
+    recorded: |-
+      The oven repair cost **PKR 60,000** (recorded as “Oven repair (debit)” on 2027‑03‑03)【bank/2027-03-03/oven-repair】. After that transaction the account balance was **PKR 150,000**【bank/2027-03-03/oven-repair】.
 
   - id: supplier-emails-this-morning
     at: "2027-03-03T08:01:30+05:00"
@@ -58,7 +80,25 @@ cases:
     expectedNumbers: []
     expectedWords: ["Metro Flour"]
     sourcePrefixes: ["mail/2027-03-03/"]
-    recorded: null
+    recorded: |-
+      This morning, the following supplier email arrived:
+      
+      - **From:** Asif Raza <asif@metroflour.example.com>
+      - **Subject:** MF-2291 payment terms
+      - **Date:** Wed, 3 Mar 2027 08:00:00 +0500
+      - **Body:** 
+        ```
+        Assalam o alaikum,
+      
+        Flour prices have gone up, so from now on invoices must be paid by
+        Thursday 4 March. If MF-2291 is not paid by then, the next delivery
+        will be cash on delivery.
+      
+        Asif Raza
+        Metro Flour, Lahore
+        ```
+      
+      (Source ID: mail/2027-03-03/0800-metro-flour-terms)
 
   - id: cash-forecast-next-monday
     at: "2027-03-03T08:00:00+05:00"
@@ -66,4 +106,5 @@ cases:
     expectedNumbers: ["95,000"]
     expectedWords: ["card settlements"]
     sourcePrefixes: ["doc/cash-forecast"]
-    recorded: null
+    recorded: |-
+      The cash‑forecast expects **Card settlements PKR 95,000** on **Monday 8 March**【doc/cash-forecast】.

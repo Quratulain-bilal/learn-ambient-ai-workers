@@ -1,0 +1,18 @@
+duty: bills-duty
+scenario: qualification@v1
+provider: groq
+model_id: "qwen/qwen3.8-27b"
+version: "qwen/qwen3.8-27b"
+date: 2026-12-16
+route: single
+runs: 3
+tokens: { input: 57762, output: 2456, cached_input: 0 }
+retries: 163
+latency_ms: { median: 15479, p95: 30144 }
+reviewer_minutes: 0
+accepted: 12
+critical_defects: 1
+variable_cost_usd: 0.056034
+cost_per_accepted_task_usd: 0.004670
+label: measured
+notes: "qualification suite: accepted = cases passed by the code scorer; low-risk cases ran once per the design call"

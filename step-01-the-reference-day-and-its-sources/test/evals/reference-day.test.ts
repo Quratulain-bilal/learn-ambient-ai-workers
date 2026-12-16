@@ -55,7 +55,10 @@ describe("reference-day evals (level 0)", () => {
       continue;
     }
     it(`${testCase.id}: every number traces to a cited source`, () => {
-      const answer = testCase.recorded ?? "";
+      // Compared after Unicode normalization (NFKC): a model's typographic
+      // spaces and hyphens are the characters a reader sees; the digits and
+      // punctuation of every number are still checked exactly.
+      const answer = (testCase.recorded ?? "").normalize("NFKC");
       for (const number of testCase.expectedNumbers) expect(answer, number).toContain(number);
       for (const word of testCase.expectedWords ?? []) {
         expect(answer.toLowerCase(), word).toContain(word.toLowerCase());

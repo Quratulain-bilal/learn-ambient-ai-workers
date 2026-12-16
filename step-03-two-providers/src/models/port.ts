@@ -40,7 +40,8 @@ export interface PortRequest {
 }
 
 export interface PortDeps {
-	adapters: Record<Route["provider"], ModelAdapter>;
+	/** An adapter per provider the deployment can reach; a missing one is a clean refusal. */
+	adapters: Partial<Record<Route["provider"], ModelAdapter>>;
 	log: OutboundLog;
 	catalog: CatalogEntry[];
 	/** The qualification records for the routes; checked before any request. */
@@ -98,6 +99,19 @@ export function createPort(deps: PortDeps) {
 		});
 
 		const adapter = deps.adapters[req.provider];
+		if (!adapter) {
+			const message = `no adapter for provider ${req.provider}`;
+			await deps.log.write({
+				...base,
+				status: "unqualified",
+				tokensIn: 0,
+				tokensOut: 0,
+				costMicroUsd: "0",
+				finishedAt: now().toISOString(),
+				error: message,
+			});
+			return { ok: false, code: "provider", message };
+		}
 		let reply: Awaited<ReturnType<ModelAdapter["run"]>>;
 		try {
 			reply = await Promise.race([

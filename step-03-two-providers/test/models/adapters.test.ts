@@ -36,6 +36,47 @@ describe("the Workers AI adapter", () => {
 		expect(reply.text).toBe("plain text");
 		expect(reply.tokensIn).toBe(0);
 	});
+
+	it("sends tools and reads a tool call back, arguments as an object", async () => {
+		let seen: Record<string, unknown> = {};
+		const ai: WorkersAiBinding = {
+			async run(_model, input) {
+				seen = input;
+				return {
+					result: {
+						response: "",
+						tool_calls: [{ name: "bank_transactions", arguments: { from: "2027-03-03", to: "2027-03-03" } }],
+					},
+					usage: { prompt_tokens: 40, completion_tokens: 8 },
+				};
+			},
+		};
+		const tools = [
+			{ name: "bank_transactions", description: "Read bank rows.", parameters: { type: "object", properties: {} } },
+		];
+		const reply = await workersAiAdapter(ai).run({ modelId: "@cf/x", prompt: "balance?", tools });
+		expect(seen.tools).toEqual([
+			{ type: "function", function: { name: "bank_transactions", description: "Read bank rows.", parameters: { type: "object", properties: {} } } },
+		]);
+		expect(reply.toolCall).toEqual({ name: "bank_transactions", arguments: { from: "2027-03-03", to: "2027-03-03" } });
+		expect(reply.tokensIn).toBe(40);
+	});
+
+	it("reads a tool call nested in the response with string arguments", async () => {
+		const ai: WorkersAiBinding = {
+			async run() {
+				return {
+					result: {
+						response: JSON.stringify({
+							tool_calls: [{ function: { name: "mail_search", arguments: '{"sender":"Metro Flour"}' } }],
+						}),
+					},
+				};
+			},
+		};
+		const reply = await workersAiAdapter(ai).run({ modelId: "@cf/x", prompt: "mail?" });
+		expect(reply.toolCall).toEqual({ name: "mail_search", arguments: { sender: "Metro Flour" } });
+	});
 });
 
 describe("the AI Gateway adapter", () => {
@@ -64,5 +105,48 @@ describe("the AI Gateway adapter", () => {
 		const fetchImpl: typeof fetch = async () => new Response("rate limited", { status: 429 });
 		const adapter = aiGatewayAdapter({ baseUrl: "https://gateway.example/v1", fetchImpl });
 		await expect(adapter.run({ modelId: "m", prompt: "p" })).rejects.toThrow("gateway 429");
+	});
+
+	it("passes the caller's own headers and tools, and reads the tool call back", async () => {
+		let captured: { url: string; init: RequestInit } | undefined;
+		const fetchImpl: typeof fetch = async (url, init) => {
+			captured = { url: String(url), init: init as RequestInit };
+			return new Response(
+				JSON.stringify({
+					choices: [
+						{
+							message: {
+								content: null,
+								tool_calls: [
+									{ function: { name: "prepare_payment_run", arguments: '{"invoice":"MF-2291","amount":"84,000","due":"2027-03-05"}' } },
+								],
+							},
+						},
+					],
+					usage: { prompt_tokens: 55, completion_tokens: 14 },
+				}),
+				{ status: 200, headers: { "content-type": "application/json" } },
+			);
+		};
+		const adapter = aiGatewayAdapter({
+			baseUrl: "https://api.example/v1",
+			headers: { authorization: "Bearer caller-key" },
+			fetchImpl,
+		});
+		const reply = await adapter.run({
+			modelId: "openai/gpt-oss-120b",
+			prompt: "Prepare MF-2291.",
+			tools: [{ name: "prepare_payment_run", description: "Prepare a run.", parameters: { type: "object", properties: {} } }],
+		});
+		const headers = new Headers(captured?.init.headers);
+		// The caller's credential travels in the headers option, not in the adapter.
+		expect(headers.get("authorization")).toBe("Bearer caller-key");
+		const body = JSON.parse(String(captured?.init.body)) as { tools?: unknown[] };
+		expect(body.tools?.[0]).toMatchObject({ type: "function", function: { name: "prepare_payment_run" } });
+		expect(reply.toolCall).toEqual({
+			name: "prepare_payment_run",
+			arguments: { invoice: "MF-2291", amount: "84,000", due: "2027-03-05" },
+		});
+		expect(reply.tokensIn).toBe(55);
 	});
 });

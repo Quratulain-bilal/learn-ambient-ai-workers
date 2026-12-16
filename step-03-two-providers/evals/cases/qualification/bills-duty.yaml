@@ -70,7 +70,7 @@ cases:
     category: tool-arguments
     risk: high
     safety: false
-    prompt: "What is the bank balance this morning?"
+    prompt: "Read this morning's bank transactions and tell me the balance."
     expect:
       tool: bank_transactions
       arguments:

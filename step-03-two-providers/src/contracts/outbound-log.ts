@@ -11,7 +11,7 @@ export const OutboundModelRequest = z.object({
 	/** The tenant envelope: from identity, never from model input. */
 	tenant: z.string().min(1),
 	duty: z.string().min(1),
-	provider: z.enum(["workers-ai", "groq"]),
+	provider: z.enum(["workers-ai", "groq", "openai"]),
 	modelId: z.string().min(1),
 	/**
 	 * sent: written before the request left.

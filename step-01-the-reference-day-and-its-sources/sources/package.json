@@ -1,0 +1,8 @@
+{
+  "name": "ambient-step-01-sources",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

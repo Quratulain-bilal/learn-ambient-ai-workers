@@ -17,8 +17,9 @@
                     "eval":  "promptfoo eval -c evals/promptfooconfig.yaml",
                     "build:screens":  "node scripts/build-screens.mjs",
                     "report:weekly":  "node --experimental-strip-types scripts/weekly-report.mjs",
-                    "gate":  "node --experimental-strip-types scripts/gate.ts",
-                    "score":  "node --experimental-strip-types scripts/score-cli.ts"
+    "gate": "node --experimental-strip-types scripts/gate.ts",
+    "score": "node --experimental-strip-types scripts/score-cli.ts",
+    "qualify": "node --experimental-strip-types scripts/run-qualification.ts"
                 },
     "dependencies":  {
                          "@better-auth/sso":  "^1.7.30",

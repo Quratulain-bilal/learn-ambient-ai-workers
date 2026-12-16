@@ -6,7 +6,7 @@ import { z } from "zod";
 // is a result. Prices are US dollars per million tokens.
 
 export const CatalogEntry = z.object({
-	provider: z.enum(["workers-ai", "groq"]),
+	provider: z.enum(["workers-ai", "groq", "openai"]),
 	modelId: z.string().min(1),
 	version: z.string().min(1).describe("release date or version as the vendor prints it"),
 	inputPerMillion: z.number().nonnegative(),
@@ -86,6 +86,18 @@ export const catalog: CatalogEntry[] = [
 		source: "https://console.groq.com/docs/models",
 		checkedOn: "2026-12-15",
 		notes: "preview tier: may be withdrawn at short notice",
+	},
+	{
+		provider: "openai",
+		modelId: "gpt-4o-mini",
+		version: "2024-07-18",
+		inputPerMillion: 0.15,
+		outputPerMillion: 0.6,
+		capabilities: { toolCalling: true, structuredOutput: true },
+		label: "documented",
+		source: "https://developers.openai.com/api/docs/pricing",
+		checkedOn: "2026-12-16",
+		notes: "served as gpt-4o-mini-2024-07-18 behind the alias; no gpt-oss model is on OpenAI's own API",
 	},
 ];
 

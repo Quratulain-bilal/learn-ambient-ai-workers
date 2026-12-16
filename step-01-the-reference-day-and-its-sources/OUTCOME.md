@@ -31,6 +31,8 @@ Later releases: Chase what's missing, then Keep the close moving (each with its 
 - Every number in an answer comes from a source and cites it.
 - Her private calendar entry and every other customer's data never leave the bakery.
 - A message from outside is data, never an instruction or an approval.
+- Agar koi source kat jaye ya worker ruk jaye, Nadia ko usi din batate hain, aur brief me saaf likhte hain ke abhi kya nahi dekha ja raha. Khamoshi ka matlab "sab theek" nahi hota.
+- Payroll har option me hamesha covered rahegi.
 
 ## What stops the work
 
@@ -40,6 +42,6 @@ Later releases: Chase what's missing, then Keep the close moving (each with its 
 
 ## Who signs it
 
-- Buyer: Nadia Hussain, Sunrise Bakery (played by a classmate) - signature: *(pending the classmate review)*
+- Buyer: Nadia Hussain, Sunrise Bakery (played by a classmate) - signature: Nadia Hussain, 17 December 2026
 - Builder: Quratulain-bilal - signed 14 December 2026
-- One thing the buyer wanted changed: *(to be written after the review)*
+- One thing the buyer wanted changed: silence must never look like "nothing needs you". When a source disconnects or the worker stops watching, tell her the same day, and the morning brief must say plainly what is not being watched right now.
