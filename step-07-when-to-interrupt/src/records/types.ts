@@ -128,6 +128,32 @@ export interface OpenTaskResult {
   readonly revision: TaskRevision;
 }
 
+/** One alert's whole write: a task (opened or revised), its revision, the draft and the inbox entry. */
+export interface SaveAlertInput {
+  /** The task is new: claim its event and open it. */
+  readonly open?: OpenTaskInput;
+  /** The task exists: append this revision to it. */
+  readonly revision?: {
+    readonly orgId: string;
+    readonly taskId: string;
+    readonly options: readonly TaskOption[];
+    readonly rejected: readonly RejectedOption[];
+    readonly reason: string;
+    readonly draftId?: string;
+    readonly at: string;
+  };
+  readonly draft: Draft;
+  readonly entry: InboxEntry;
+}
+
+export interface SaveAlertResult {
+  readonly created: boolean;
+  readonly task: AmbientTask;
+  readonly revision: TaskRevision;
+  readonly draft: Draft;
+  readonly entry: InboxEntry;
+}
+
 export interface RecordStore {
   /** Claim an event once per tenant and duty; a duplicate resumes its task. */
   openTaskFromEvent(input: OpenTaskInput): Promise<OpenTaskResult>;
@@ -146,6 +172,11 @@ export interface RecordStore {
     draft: Draft,
     entry: InboxEntry,
   ): Promise<{ draft: Draft; entry: InboxEntry }>;
+  /**
+   * One alert, one transaction: the task (opened or revised), its revision,
+   * the draft and the inbox entry commit together or none of them does.
+   */
+  saveAlert(input: SaveAlertInput): Promise<SaveAlertResult>;
   markRevisionNotified(input: {
     orgId: string;
     taskId: string;

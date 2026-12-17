@@ -41,7 +41,28 @@ function harness(): Harness {
     lease: new MemoryLeaseStore(),
     records: new MemoryRecordStore(),
     actionKeys: new MemoryActionKeyStore(),
-    runDuty: async () => {},
+    runDuty: async ({ tasks, at }) =>
+      tasks.map(({ task, nextRevision }) => ({
+        taskId: task.taskId,
+        draft: {
+          orgId: task.orgId,
+          draftId: `draft:${task.taskId}:${nextRevision}`,
+          taskId: task.taskId,
+          revision: nextRevision,
+          recipient: "supplier@metroflour.test",
+          body: "Draft reply prepared by the duty run.",
+          status: "pending" as const,
+          createdAt: at,
+          updatedAt: at,
+        },
+        entry: {
+          orgId: task.orgId,
+          entryId: `entry:${task.taskId}:${nextRevision}`,
+          taskId: task.taskId,
+          revision: nextRevision,
+          createdAt: at,
+        },
+      })),
     notify: ({ orgId }) => {
       notifications.push(orgId);
     },

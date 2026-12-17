@@ -97,8 +97,29 @@ async function runIntake(c: Case): Promise<IntakeRun> {
     records,
     actionKeys: new MemoryActionKeyStore(),
     isUrgent: () => c.urgent === true,
-    runDuty: async () => {
+    runDuty: async ({ tasks, at }) => {
       modelCalls += 1;
+      return tasks.map(({ task, nextRevision }) => ({
+        taskId: task.taskId,
+        draft: {
+          orgId: task.orgId,
+          draftId: `draft:${task.taskId}:${nextRevision}`,
+          taskId: task.taskId,
+          revision: nextRevision,
+          recipient: "supplier@metroflour.test",
+          body: "Draft reply prepared by the duty run.",
+          status: "pending" as const,
+          createdAt: at,
+          updatedAt: at,
+        },
+        entry: {
+          orgId: task.orgId,
+          entryId: `entry:${task.taskId}:${nextRevision}`,
+          taskId: task.taskId,
+          revision: nextRevision,
+          createdAt: at,
+        },
+      }));
     },
     notify: (input) => {
       notifiedNow += 1;

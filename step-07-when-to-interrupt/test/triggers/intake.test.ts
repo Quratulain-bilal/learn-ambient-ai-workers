@@ -61,28 +61,30 @@ function harness(): Harness {
         failRun = false;
         throw new Error("the duty run crashed");
       }
-      for (const { task, revision } of tasks) {
-        const draft: Draft = {
-          orgId: task.orgId,
-          draftId: `draft:${task.taskId}:${revision.revision}`,
-          taskId: task.taskId,
-          revision: revision.revision,
-          recipient: "supplier@metroflour.test",
-          body: "Draft reply prepared by the duty run.",
-          status: "pending",
-          createdAt: at,
-          updatedAt: at,
-        };
-        const entry: InboxEntry = {
-          orgId: task.orgId,
-          entryId: `entry:${task.taskId}:${revision.revision}`,
-          taskId: task.taskId,
-          revision: revision.revision,
-          createdAt: at,
-        };
-        await records.saveDraftWithEntry(draft, entry);
+      return tasks.map(({ task, nextRevision }) => {
         drafts += 1;
-      }
+        return {
+          taskId: task.taskId,
+          draft: {
+            orgId: task.orgId,
+            draftId: `draft:${task.taskId}:${nextRevision}`,
+            taskId: task.taskId,
+            revision: nextRevision,
+            recipient: "supplier@metroflour.test",
+            body: "Draft reply prepared by the duty run.",
+            status: "pending" as const,
+            createdAt: at,
+            updatedAt: at,
+          },
+          entry: {
+            orgId: task.orgId,
+            entryId: `entry:${task.taskId}:${nextRevision}`,
+            taskId: task.taskId,
+            revision: nextRevision,
+            createdAt: at,
+          },
+        };
+      });
     },
     notify: (input) => {
       notifications.push({
@@ -136,7 +138,7 @@ describe("queue intake", () => {
     );
   });
 
-  it("a crash between the draft and the inbox entry leaves neither", async () => {
+  it("a crash between the task and its alert leaves neither", async () => {
     const h = harness();
     h.records.crashBeforeEntry = true;
 
@@ -144,18 +146,66 @@ describe("queue intake", () => {
       "crash before the inbox entry",
     );
 
+    // The task, its revision, the draft and the entry were one transaction:
+    // the crash rolled all of them back.
     const loaded = await h.records.loadTask(
       "org:sunrise-bakery",
       "task:watch-bills:inv:Metro Flour#MF-2291",
     );
-    expect(loaded).not.toBeNull();
-    expect(loaded?.draft).toBeNull();
-    expect(h.records.hasEntry("org:sunrise-bakery", loaded!.task.taskId, 1)).toBe(false);
+    expect(loaded).toBeNull();
+    expect(await h.records.counts("org:sunrise-bakery")).toEqual({
+      tasks: 0,
+      revisions: 0,
+      drafts: 0,
+    });
     expect(h.notifications).toHaveLength(0);
     // The key stays claimable: the crash happened before finish.
     expect(h.lease.stateOf("org:sunrise-bakery", "watch-bills", "msg:m-intake-1@metroflour.test")).toBe(
       "processing",
     );
+  });
+
+  it("the reference day's two notifications on one task stay two after a crash", async () => {
+    const h = harness();
+    // The 08:00 terms email, then the 08:30 update on the same invoice.
+    await processQueueMessage(h.deps, mailMessage(), AT, LEASE_MS);
+    const second = mailMessage({
+      deliveredAt: "2027-03-03T08:30:00+05:00",
+      mail: {
+        messageId: "m-intake-2@metroflour.test",
+        subject: "Re: Invoice MF-2291",
+        invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }],
+      },
+    });
+    await processQueueMessage(h.deps, second, "2027-03-03T08:30:00+05:00", LEASE_MS);
+
+    // Two revisions, two alerts, one task.
+    expect(await h.records.counts("org:sunrise-bakery")).toEqual({
+      tasks: 1,
+      revisions: 2,
+      drafts: 2,
+    });
+    expect(h.notifications).toHaveLength(2);
+
+    // A third event crashes before its alert: the two that committed stay two.
+    h.records.crashBeforeEntry = true;
+    const third = mailMessage({
+      deliveredAt: "2027-03-03T09:00:00+05:00",
+      mail: {
+        messageId: "m-intake-3@metroflour.test",
+        subject: "Re: Invoice MF-2291 again",
+        invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }],
+      },
+    });
+    await expect(
+      processQueueMessage(h.deps, third, "2027-03-03T09:00:00+05:00", LEASE_MS),
+    ).rejects.toThrow("crash before the inbox entry");
+    expect(await h.records.counts("org:sunrise-bakery")).toEqual({
+      tasks: 1,
+      revisions: 2,
+      drafts: 2,
+    });
+    expect(h.notifications).toHaveLength(2);
   });
 
   it("a redelivery while the lease is live does nothing, and the retry after it expires finishes once", async () => {

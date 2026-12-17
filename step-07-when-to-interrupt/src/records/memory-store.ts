@@ -8,6 +8,8 @@ import {
   type OpenTaskInput,
   type OpenTaskResult,
   type RecordStore,
+  type SaveAlertInput,
+  type SaveAlertResult,
   type TaskRevision,
 } from "./types.ts";
 
@@ -172,6 +174,50 @@ export class MemoryRecordStore implements RecordStore {
       throw error;
     }
     return { draft: structuredClone(draft), entry: structuredClone(entry) };
+  }
+
+  async saveAlert(input: SaveAlertInput): Promise<SaveAlertResult> {
+    assertOrg(input.draft.orgId);
+    // The same trick as the draft and the entry, one level up: stage every
+    // write, and put the record back exactly as it was on any failure, so a
+    // crash between the task and its alert leaves neither.
+    const snapshot = {
+      events: new Map(this.events),
+      tasks: new Map(this.tasks),
+      revisions: new Map(this.revisions),
+      drafts: new Map(this.drafts),
+      entries: new Map(this.entries),
+    };
+    const restore = (): void => {
+      for (const [name, saved] of Object.entries(snapshot) as Array<[keyof typeof snapshot, Map<string, unknown>]>) {
+        const target = this[name] as Map<string, unknown>;
+        target.clear();
+        for (const [k, v] of saved) target.set(k, v);
+      }
+    };
+    try {
+      let created = false;
+      let task: AmbientTask;
+      let revision: TaskRevision;
+      if (input.open) {
+        const opened = await this.openTaskFromEvent(input.open);
+        created = opened.created;
+        task = opened.task;
+        revision = opened.revision;
+      } else if (input.revision) {
+        const loaded = await this.loadTask(input.revision.orgId, input.revision.taskId);
+        if (!loaded) throw new Error("no task with that ID for this tenant");
+        task = loaded.task;
+        revision = await this.appendRevision(input.revision);
+      } else {
+        throw new Error("saveAlert needs either an open task or a revision");
+      }
+      const saved = await this.saveDraftWithEntry(input.draft, input.entry);
+      return { created, task, revision, draft: saved.draft, entry: saved.entry };
+    } catch (error) {
+      restore();
+      throw error;
+    }
   }
 
   private entryFor(orgId: string, taskId: string, revision: number): InboxEntry | null {

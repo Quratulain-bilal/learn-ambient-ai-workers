@@ -9,7 +9,7 @@ import { z } from "zod";
 import { SourceEvent, sourceEventIdOf } from "./dedupe.ts";
 import { actionKeyFor, type ActionKeyStore } from "./action-keys.ts";
 import { isQuiet, localParts, quietEndsAt, type QuietHours } from "./schedule.ts";
-import { taskIdFor, type AmbientTask, type RecordStore, type TaskRevision } from "../records/types.ts";
+import { taskIdFor, type AmbientTask, type Draft, type InboxEntry, type RecordStore, type TaskRevision } from "../records/types.ts";
 
 /** What the sources Worker puts on the queue. */
 export const QueueMessage = SourceEvent.extend({
@@ -105,15 +105,17 @@ export interface IntakeDeps {
   readonly records: RecordStore;
   readonly actionKeys: ActionKeyStore;
   /**
-   * The duty run for one event: it prepares the work and writes each draft
-   * with its inbox entry. One run per event - the stand-in for where the
-   * model is called, so tests can count model calls without a key.
+   * The duty run for one event: it prepares the work and returns one alert
+   * (draft and inbox entry) per task it touched. It writes nothing itself -
+   * the intake saves each alert with its task and revision in one
+   * transaction. One run per event: the stand-in for where the model is
+   * called, so tests can count model calls without a key.
    */
   readonly runDuty?: (input: {
-    tasks: Array<{ task: AmbientTask; revision: TaskRevision }>;
+    tasks: Array<{ task: AmbientTask; revision: TaskRevision | null; nextRevision: number }>;
     message: QueueMessage;
     at: string;
-  }) => Promise<void>;
+  }) => Promise<Array<{ taskId: string; draft: Draft; entry: InboxEntry }>>;
   readonly notify?: (input: {
     orgId: string;
     sourceEventId: string;
@@ -252,38 +254,88 @@ export async function processQueueMessage(
   let tasksOpened = 0;
   let tasksRevised = 0;
 
+  // What each task key is right now, read-only: nothing is written until the
+  // alert is ready, so the task and its alert go in together.
+  const prepared: Array<{
+    taskKey: string;
+    taskId: string;
+    loaded: Awaited<ReturnType<RecordStore["loadTask"]>>;
+    nextRevision: number;
+  }> = [];
   for (const taskKey of taskKeysFor(message, sourceEventId)) {
-    const opened = await deps.records.openTaskFromEvent({
-      orgId: message.orgId,
-      dutyId: message.dutyId,
-      dutyVersion: message.dutyVersion,
-      sourceEventId: taskKey,
-      taskId: taskIdFor(message.dutyId, taskKey),
-      summary,
-      options: [],
-      rejected: [],
-      reason: "opened by the queue intake",
-      at: now,
+    const taskId = taskIdFor(message.dutyId, taskKey);
+    const loaded = await deps.records.loadTask(message.orgId, taskId);
+    prepared.push({
+      taskKey,
+      taskId,
+      loaded,
+      nextRevision: loaded?.revision ? loaded.revision.revision + 1 : 1,
     });
-    if (opened.created) tasksOpened += 1;
-    else tasksRevised += 1;
-    const revision = opened.created
-      ? opened.revision
-      : await deps.records.appendRevision({
-          orgId: message.orgId,
-          taskId: opened.task.taskId,
-          options: [],
-          rejected: [],
-          reason: "a new event reached this task",
-          at: now,
-        });
-    touched.push({ task: opened.task, revision });
   }
 
+  const openInput = (taskKey: string, taskId: string) => ({
+    orgId: message.orgId,
+    dutyId: message.dutyId,
+    dutyVersion: message.dutyVersion,
+    sourceEventId: taskKey,
+    taskId,
+    summary,
+    options: [] as const,
+    rejected: [] as const,
+    reason: "opened by the queue intake",
+    at: now,
+  });
+  const appendInput = (taskId: string) => ({
+    orgId: message.orgId,
+    taskId,
+    options: [] as const,
+    rejected: [] as const,
+    reason: "a new event reached this task",
+    at: now,
+  });
+
   let modelCalls = 0;
-  if (deps.runDuty && touched.length > 0) {
+  if (deps.runDuty && prepared.length > 0) {
     modelCalls += 1; // counted before the run: a crashed run still spent a call
-    await deps.runDuty({ tasks: touched, message, at: now });
+    const outputs = await deps.runDuty({
+      tasks: prepared.map((p) => ({
+        task: p.loaded?.task ?? previewTask(p.taskId, p.taskKey, message, summary, now),
+        revision: p.loaded?.revision ?? null,
+        nextRevision: p.nextRevision,
+      })),
+      message,
+      at: now,
+    });
+    for (const p of prepared) {
+      const out = outputs.find((o) => o.taskId === p.taskId);
+      if (!out) continue;
+      if (out.draft.revision !== p.nextRevision || out.entry.revision !== p.nextRevision) {
+        throw new Error("the duty run's alert must belong to the revision it is opening");
+      }
+      // One transaction: the task (opened or revised), its revision, the
+      // draft and the inbox entry - a crash leaves none of them.
+      const saved = await deps.records.saveAlert({
+        ...(p.loaded ? { revision: appendInput(p.taskId) } : { open: openInput(p.taskKey, p.taskId) }),
+        draft: out.draft,
+        entry: out.entry,
+      });
+      if (saved.created) tasksOpened += 1;
+      else tasksRevised += 1;
+      touched.push({ task: saved.task, revision: saved.revision });
+    }
+  } else {
+    // No duty run to prepare an alert: the task records still move.
+    for (const p of prepared) {
+      if (p.loaded) {
+        const revision = await deps.records.appendRevision(appendInput(p.taskId));
+        tasksRevised += 1;
+        touched.push({ task: p.loaded.task, revision });
+      } else {
+        const opened = await deps.records.openTaskFromEvent(openInput(p.taskKey, p.taskId));
+        tasksOpened += 1;
+        touched.push({ task: opened.task, revision: opened.revision });
+      }
+    }
   }
 
   // One notification per event, one action key, however many tasks it touched.
@@ -429,4 +481,26 @@ export class HeldNotifications {
     }
     return flushed;
   }
+}
+
+/** The task a new event will open, as the run sees it before it is saved. */
+function previewTask(
+  taskId: string,
+  taskKey: string,
+  message: QueueMessage,
+  summary: string,
+  at: string,
+): AmbientTask {
+  return {
+    orgId: message.orgId,
+    taskId,
+    dutyId: message.dutyId,
+    dutyVersion: message.dutyVersion,
+    eventKey: `${message.dutyId}|${taskKey}`,
+    status: "awaiting_decision",
+    summary,
+    openedAt: at,
+    updatedAt: at,
+    restarts: 0,
+  };
 }
