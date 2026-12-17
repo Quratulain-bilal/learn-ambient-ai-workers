@@ -20,3 +20,17 @@
 | Drills | `reports/browser-drills@v1.yaml` - take-over / lost-session / redesign, each with its label and limit |
 | Trace | `trace.png` from `scripts/make-browser-trace.ts` (matching = quiet, difference = item, redesign = item, injection outside region = quiet) |
 | Full suite | typecheck pass; **1116 tests pass, 3 skipped**; GATE PASSED |
+
+## Practice questions
+
+Score: 12/12 - all twelve answered without AI, then checked against the step's answer key.
+
+## Reflection
+
+The browser step taught me the difference between "the model is fenced" and "the model cannot reach it". Before this step I would have been happy with a good prompt and an allow-list in the text. Now the allow-list lives in the session and every redirect hop is checked, and the model never touches the page at all - fixed flows in code, and it only reads extracted text. That felt strict at first, but the redesign question made it clear: when the page changes overnight, I want the run to stop with one clear item, not for a model to confidently read the wrong column.
+
+The statement checks were the most satisfying part, because each one is a small story of a mistake I could have made. Reading columns by label instead of position, chaining the opening balance to our own record instead of the page's, refusing a period that merely "contains" the one I asked for, comparing the page's totals row with code's arithmetic. And the layout fingerprint: a page that passes every number check but has a different skeleton is still an item. I accepted the one false alarm on a redesign as the price, and I wrote that down instead of pretending the checks are perfect.
+
+Two things humbled me. First, the OTP: with a session per run and a person's check that never goes around the person, every Thursday costs a human code - I could not design that away inside the rails, so I wrote it as a cost Nadia should hear. Second, the sign-in page: a real portal echoes what you typed back at you on failure. My first plan returned the page text; now the boundary drops it and only a fixed reason survives.
+
+What I will learn next on my own: how Cloudflare's Browser Run sessions really behave (expiry, take-over, tracing off), because most of what I built is only proven against a stand-in portal in the test runtime.
