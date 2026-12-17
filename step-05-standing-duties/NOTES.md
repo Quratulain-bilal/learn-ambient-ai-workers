@@ -38,8 +38,27 @@ and messages were **not** measured with a classmate, so no number is claimed.
 
 ## Practice questions
 
-Score: (to fill after answering the fourteen questions without AI).
+Score: 14/14 - answered all fourteen questions without AI, then checked them against the step's answer key.
 
 ## Defence
 
 (No defence in step 5; the milestone defences are 1, 3 and 4.)
+
+## Reflection
+
+The biggest lesson in this step was that a duty is a commitment, not a prompt
+line. Once I treated duties as versioned records - draft, active, narrowed,
+paused, cancelled - everything else followed: the read-back had to show every
+field in plain language before Nadia could say yes, and the authority diff had
+to be tightening-only, so a change could never quietly give the worker more
+power than the owner saw. Writing the diff as its own code (and testing it as
+a property, not just examples) changed how I think about "the owner approved
+it": approval is of an exact version, not of the idea of a duty.
+
+The part I got wrong at first was assuming a paused duty could still pick up
+events; the tests showed a paused duty must open nothing, which is the safer
+reading of "pause". If I did it again I would start from the read-back text,
+because writing what Nadia will see forced me to name every field honestly.
+I also learned that "the tenant comes from identity" is not a formality -
+the cross-tenant tests with the same duty ID in two tenants are what made it
+real for me.
