@@ -16,3 +16,17 @@
 | Cross-tenant extension | `test/cross-tenant/ambient-stores.test.ts` 5/5 - every ambient store keeps two tenants apart |
 | Trace | `trace.png` from `scripts/make-stop-trace.ts`: cap at 08:10, both restarts refused |
 | Full suite | typecheck pass; **1092 tests pass, 3 skipped**; GATE PASSED |
+
+## Practice questions
+
+Score: 12/12 - all twelve answered without AI, then checked against the step's answer key.
+
+## Reflection
+
+The idea that stuck with me: safety cannot sit on a detector. Early in this step I was thinking in terms of catching hostile mail - good patterns, better flags. But a detector is a guess, and a guess can miss, so anything that depends on it is only safe until the attacker writes something new. What actually holds is the structure: the call that reads untrusted text simply has no tools. Even a perfect injection then has nothing to use. I liked that so much that I moved the guarantee into a type - the taint mark is a WeakSet, not a shape, so a look-alike object cannot fake it.
+
+The challenge changed three parts of my design, and the biggest was the sender. I had the digest keyed per sender, which felt natural, until the question: who controls the From header? The attacker. So the key became the tenant, the duty, the class and the day - things the attacker cannot choose.
+
+The hardest thing to accept was that a warning itself is an attack surface. Every word I put in a notification is a word I did not write. That is why the templates are code enums with counts, and why the raw text exists only behind a tap, masked, with a warning of its own.
+
+What I will learn next on my own: email authentication (SPF, DKIM) properly - I kept hitting the point where I could not tell a spoofed sender from a real one - and more about read-replica and restart behaviour, because "a restart cannot clear a stop" is still only proven in one runtime.
