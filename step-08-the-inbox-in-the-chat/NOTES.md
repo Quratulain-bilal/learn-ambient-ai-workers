@@ -15,3 +15,7 @@
 | Quiet-day evidence | `run.md` + `trace.png` from `scripts/make-inbox-trace.ts` (owner 9 fields, accountant 8, viewer board only) |
 | Product record | `benchmarks/product/2026-12-17-inbox.md` - reviewMinutes unavailable with the reason (no classmate session); screenshot evidence unavailable in this environment |
 | Full suite | typecheck pass; **979 tests pass, 3 skipped**; GATE PASSED; arch PASS |
+
+## Practice questions
+
+Score: 12/12 - all twelve answered without AI, then checked against the step's answer key.
