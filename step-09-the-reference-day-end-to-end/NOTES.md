@@ -23,3 +23,13 @@ Defence 2 (milestone 2) video: recorded draft at `D:\ambient_ai_workers\defence-
 ## Practice questions
 
 Score: 13/13 - all thirteen answered without AI, then checked against the step's answer key.
+
+## Reflection
+
+Sab se bara sabak is step ka: replay purane cases dekhta hai, aaj ki sachai nahi. Jab main expiry par soch rahi thi, mujhe laga 180 din kaafi hain. Phir sawal aya ke agar Metro Flour ki terms kal badal jayein to kaun pakdega? Koi nahi. Isi liye use-time check ab mere design ka dil hai: correction har baar lagne se pehle taaza sources se guzarti hai, aur source jeet jata hai. "Always" ka matlab hamesha nahi hota, ye bhi yahin samajh aya.
+
+Doosri cheez: yaad rakhna bhi code ka kaam hai. Free text correction asani se chhupa hua prompt ban jati hai. Typed classes mein rakhne se har correction ko naam dena padta hai - aur jo naam nahi de sakte, wo note hai, memory nahi.
+
+Mushkil hissa wo numbers the jo main measure nahi kar payi: live tokens, matched run, review time. Unhe bharna aasan tha, lekin main ne khali chhora, wajah ke saath. 1003 tests pass hone ke baad bhi sab se zyada bharosa mujhe isi baat par hai ke jo nahi naapa, wo likha nahi.
+
+Aage main khud se RLS aur Neon ki per-tenant patterns gehri padhna chahti hoon, kyunke ab mere paas do tenants aur private data hain, aur ek leak sab kuch khatam kar dega.
