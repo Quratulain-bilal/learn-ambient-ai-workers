@@ -15,3 +15,8 @@ Figures to check (from the reference day): the balance 210,000; MF-2291 84,000; 
 **What I learned:** (yours, at the end of the step)
 **What was hard and how I got past it:** (yours)
 **What I will learn next on my own:** (yours)
+
+## Practice questions
+
+Score: 12/12 - all twelve answered without AI, then checked against the step's answer key.
+
