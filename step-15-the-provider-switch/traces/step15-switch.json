@@ -1,0 +1,26 @@
+[
+  {
+    "label": "checkpoint hash (same for both)",
+    "value": "22ef8273d65209da"
+  },
+  {
+    "label": "markers in the checkpoint (tc-123, draft)",
+    "value": "false"
+  },
+  {
+    "label": "A allowed: requests built",
+    "value": "1"
+  },
+  {
+    "label": "B prohibited: refused before build",
+    "value": "1"
+  },
+  {
+    "label": "B prohibited: requests built",
+    "value": "0"
+  },
+  {
+    "label": "B adapter constructor ran",
+    "value": "false"
+  }
+]
