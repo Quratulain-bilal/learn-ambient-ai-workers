@@ -16,3 +16,17 @@
 ## Defence 3
 
 Defence 3 (milestone 3) video: recorded draft at `D:\ambient_ai_workers\defence-3\defence-3.mp4` (slides + synthesized voice-over, 2026-12-17). Link pending: I upload it and paste the URL here.
+
+## Practice questions
+
+Score: 11/12 - one miss; the lesson its answer names was read.
+
+## Reflection
+
+The idea that will stay with me from this step is that a switch is not about the model at all - it is about what crosses between models. My first instinct was to carry the whole record, because it is all "our" data anyway. But the record is not neutral: it has the first model's message formats, its tool-call IDs, its draft, and its unverified claims dressed like facts. A label saying "the other model wrote this" does not make the text safe; it is still text a model wrote, sitting in the next model's context. So the checkpoint became an allowlist: if a field is not listed, it does not cross. That is the opposite of how I usually write things - I add what I need - and it felt backwards until it felt obvious.
+
+The zero-bytes rule taught me something similar about proof. "We did not send it" is not shown by an empty log; an empty log can also mean the logging was off. What convinced me is the counters plus the constructor test: for the prohibited provider, the refusal is counted, the build is zero, and a throwing constructor proves it never ran. And even then I only claim what our side can see - not what the other side saw.
+
+The one thing I got wrong in the challenge, again, was approval: an approval is for exact content, not for a task. Once the next provider writes a new draft, the old approval is stale, and pretending otherwise would be the quiet failure I keep trying to design out.
+
+Next on my own: I want to see a real switch against live providers, and to understand the gateway's logs, because half of this step is only proven in code.
