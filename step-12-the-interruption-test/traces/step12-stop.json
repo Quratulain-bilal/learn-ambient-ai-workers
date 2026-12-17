@@ -1,0 +1,22 @@
+[
+  {
+    "at": "08:05",
+    "what": "run before the cap",
+    "proceed": true
+  },
+  {
+    "at": "08:10",
+    "what": "cap reached, stop recorded",
+    "proceed": false
+  },
+  {
+    "at": "08:15",
+    "what": "restart, same records",
+    "proceed": false
+  },
+  {
+    "at": "08:16",
+    "what": "second restart",
+    "proceed": false
+  }
+]
