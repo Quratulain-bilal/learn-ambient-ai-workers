@@ -14,7 +14,19 @@
     }
   },
   "triggers": {
-    "crons": ["0 6 1 * *", "0 7 * * 1", "0 8 * * 1", "0 9 * * 1", "0 3 * * *"]
+    "crons": ["0 6 1 * *", "0 7 * * 1", "0 8 * * 1", "0 9 * * 1", "0 3 * * *", "30 2 * * *"]
+  },
+  "queues": {
+    "producers": [
+      { "binding": "SOURCE_EVENTS", "queue": "ambient-step-06-source-events" }
+    ],
+    "consumers": [
+      {
+        "queue": "ambient-step-06-source-events",
+        "max_retries": 3,
+        "dead_letter_queue": "ambient-step-06-source-events-dlq"
+      }
+    ]
   },
   "durable_objects": {
     "bindings": [
@@ -53,6 +65,10 @@
       {
         "name": "BRIEF_STORE",
         "class_name": "BriefDO"
+      },
+      {
+        "name": "DUTY_RUN",
+        "class_name": "DutyRunDO"
       }
     ]
   },
@@ -96,6 +112,10 @@
     {
       "tag": "v7",
       "new_sqlite_classes": ["AuthStoreDO"]
+    },
+    {
+      "tag": "v8",
+      "new_sqlite_classes": ["DutyRunDO"]
     }
   ]
 }

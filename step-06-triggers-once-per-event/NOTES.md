@@ -26,3 +26,44 @@ deduplicated before any model call.
 | --- | --- |
 | Baseline after copying step 05 | typecheck pass; 878 tests pass, 3 skipped; GATE PASSED; arch PASS |
 | Neon branch | `ambient-step-06` = `br-quiet-cell-bew8ido8`, child of `ambient-step-05` (`br-hidden-mouse-be7p7vh5`): 29 tables inherited, endpoint `ep-noisy-truth-bepq4mxm` (pooled), connection in `.dev.vars` |
+| `dedupe` suite (item 2) | 19 cases, 20 tests pass: `src/triggers/dedupe.ts`, `evals/cases/dedupe/dedupe.yaml`, `test/evals/dedupe.test.ts`, report in `evals/cases/dedupe/REPORT.md` |
+| Queue intake (item 3) | `src/triggers/intake.ts` (lease, one run per event, one action-keyed notification, held notifications), `src/triggers/action-keys.ts`; `test/triggers/intake.test.ts` 9/9 (double delivery, crash between draft and entry leaves neither, lease machine, 2 invoices 2 tasks 1 ping, revision) |
+| Neon wiring | `src/records/tenant-neon.ts` (org_id is the first parameter, asserted; D4 in `docs/debt-audit.md`), `src/triggers/lease-neon.ts` (event_leases, `xmax = 0` claim), `migrations/0049_step06_triggers.sql`; `test/triggers/neon-wiring.test.ts` 8/8 recorded, no network. Probe finding: the `neondb_owner` connection bypasses RLS, so in production the first-parameter tenant check is the wall (documented, not hidden) |
+| `triggers` suite (item 4) | 17 cases, 18 tests pass: `src/triggers/schedule.ts` (07:30 PKT fires, catch-up one run per duty, quiet window), quiet gate + `HeldNotifications` in intake, `evals/cases/triggers/triggers.yaml`, `test/evals/triggers.test.ts`, report in `evals/cases/triggers/REPORT.md` |
+| Approval wait (item 4) | `src/triggers/duty-run-do.ts` (`DutyRunDO`, alarm-based wait), wrangler v8 migration + `DUTY_RUN` binding; `test/triggers/acceptance.test.ts` 6/6 - the DO has `storage.getAlarm()` set for `now + 24h` (it sleeps; no timer in memory), the approval resumes it and clears the alarm, a wrong action key cannot, and an alarm-first wait ends `timedOut` |
+| Reference day 07:30 and 08:01 (item 6) | turned on in the `triggers` suite: `reference-day-0730-brief-arrives-once` (redelivery is a duplicate) and `reference-day-0801-duplicate-and-routine-open-nothing-new` (duplicate opens no second task; a routine receipt opens no task, no run and no ping) |
+| Full suite after all items | typecheck pass; **939 tests pass, 3 skipped**; GATE PASSED; arch PASS |
+
+### Idle cost - one tenant, one simulated week (item 5)
+
+**Setup.** Sunrise Bakery, the week of 2027-03-01 to 07: the 07:30 brief each day, delivered twice (the queue may), and 30 routine receipts a day - 224 deliveries - measured by `scripts/measure-idle-week.ts` against the real intake (memory lease, record store and action keys; a counted stand-in for the model). Run 2026-12-17: **7 model calls** (one per brief run; the redeliveries and the 210 receipts cost none), **7 tasks, 7 notifications, 10 ms of processing for the whole week** (0.04 ms per delivery).
+
+**What it costs.** A day when nothing happens costs one brief run and nothing else: no source event reaches a model (practice question 7: small, because most events end before any model call). The 224 deliveries a week are far under the Workers free tier (100,000 requests a day, documented), so the platform cost at this size is $0; the only model cost is the 7 brief runs, whose token price is not measured here (faux model, no key) - recorded as a count, not a dollar figure.
+
+**Does the Durable Object sleep while it waits?** Yes, and it is measured: `test/triggers/acceptance.test.ts` starts a 24-hour approval wait and finds `storage.getAlarm()` set to exactly `now + 24h` - the wait lives in storage, not in a process - then grants the approval: the run resumes and the alarm is deleted. The code has no `setTimeout` wait path to warn about. Honest limit: the runtime's "stays in memory" warning itself cannot be captured inside vitest; the alarm is the evidence that nothing stays.
+
+## Reflection
+
+What this step changed in my head: "once per event" is not one rule, it is one
+key per source, and the key has to be the thing the source actually promises -
+the Message-ID, the bank's own reference, the series' original start - never
+anything a model read out of the content. Writing the identity code first and
+the task attachment second made that split obvious: an event can be one and
+still become several tasks (two invoices in one email), and the notification
+follows the event, not the tasks.
+
+The challenge on my design call was the most useful part. "A pair my rule
+calls the same but Nadia would call different" forced me to see that a
+calendar series ID alone would collapse four Mondays into one event, and the
+reverse pair made me keep two same-day bank rows apart even when amount and
+payee match - a lost payment is worse than a duplicate task. I also learned
+to distrust my own silence: an unverifiable row must be reported the same day,
+because "no notification" must never read as "all fine".
+
+The honest gap I wrote down and did not close: a forwarded email gets a new
+Message-ID, so the invoice number stops a second task but the notification
+half is still untested. I would rather leave that written open than pretend
+it is handled.
+| Idle cost per tenant per day | from the week above: **1.4 ms** of code time a day (10 ms / 7) and **1 brief run** a day - no source event reaches a model on a quiet day. Recorded in `benchmarks/product/2026-12-17-duplicates.md` and in the model rows' notes |
+| Dead-letter queue | consumer `ambient-step-06-source-events` sets `max_retries: 3` and `dead_letter_queue: ambient-step-06-source-events-dlq` (`wrangler.jsonc`) |
+| Cross-tenant queue | `test/triggers/cross-tenant.test.ts` 2/2: Crescent Sweets' identical-looking email opens its own task, and a message whose tenant does not match its source acts only on the tenant it names |

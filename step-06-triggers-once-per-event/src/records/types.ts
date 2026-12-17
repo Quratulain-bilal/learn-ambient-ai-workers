@@ -89,6 +89,15 @@ export interface LoadedTask {
   readonly draft: Draft | null;
 }
 
+/** The work-list entry that shows a draft to its one reviewer (step 6). */
+export interface InboxEntry {
+  readonly orgId: string;
+  readonly entryId: string;
+  readonly taskId: string;
+  readonly revision: number;
+  readonly createdAt: string;
+}
+
 /** A task ID is deterministic from the tenant, the duty and the source event. */
 export function taskIdFor(dutyId: string, sourceEventId: string): string {
   return `task:${dutyId}:${sourceEventId}`;
@@ -132,6 +141,11 @@ export interface RecordStore {
     at: string;
   }): Promise<TaskRevision>;
   saveDraft(draft: Draft): Promise<Draft>;
+  /** The draft and its inbox entry are saved together or not at all. */
+  saveDraftWithEntry(
+    draft: Draft,
+    entry: InboxEntry,
+  ): Promise<{ draft: Draft; entry: InboxEntry }>;
   markRevisionNotified(input: {
     orgId: string;
     taskId: string;

@@ -1,0 +1,20 @@
+[
+  {
+    "at": "2027-03-03T08:00:00+05:00",
+    "label": "08:00 email (processed)",
+    "modelCalls": 1,
+    "tasks": 1
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "label": "08:01 same Message-ID (duplicate)",
+    "modelCalls": 1,
+    "tasks": 1
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "label": "08:01 routine receipt (processed)",
+    "modelCalls": 1,
+    "tasks": 1
+  }
+]

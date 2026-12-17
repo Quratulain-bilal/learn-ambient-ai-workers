@@ -53,10 +53,23 @@ import { checkPaid, type PaidAction } from "./billing/index.ts";
 import { handlePlansCheckout, handleStripeWebhook, plansPageHtml } from "./billing/routes.ts";
 import { StripeBillingPort } from "./billing/stripe.ts";
 import { ReviewDraftDO } from "./screens/review-draft-do";
+import type { DutyRunDO } from "./triggers/duty-run-do";
 import type { DraftStore, ReviewDraft } from "./screens/draft";
 import { MemoryTaskStore, type TaskRecord, type TaskStore } from "./long-work/tasks";
 import { MemoryEventLog, MemoryEventQueue, publishCloseEvent, type EventLog } from "./long-work/events";
 import type { WorkflowStarter } from "./start-once";
+import { MemoryRecordStore } from "./records/memory-store";
+import { NeonRecordStore } from "./records/neon-store";
+import { neonTenantSql } from "./records/tenant-neon";
+import type { RecordStore } from "./records/types";
+import { MemoryActionKeyStore } from "./triggers/action-keys";
+import {
+  MemoryLeaseStore,
+  processQueueMessage,
+  type LeaseStore,
+  type QueueMessage,
+} from "./triggers/intake";
+import { NeonLeaseStore } from "./triggers/lease-neon";
 
 export { PiWorker } from "./pi-worker";
 export { SdkWorker } from "./sdk-worker";
@@ -69,6 +82,7 @@ export { BriefDO } from "./brief/store-do";
 export { CoordinatorDO } from "./coordinator-do";
 export { ReviewDraftDO } from "./screens/review-draft-do";
 export { AuthStoreDO } from "./auth/store-do";
+export { DutyRunDO } from "./triggers/duty-run-do";
 
 type WorkflowBinding = {
   create: (options: { id: string; params?: unknown }) => Promise<{ id: string; status?: string }>;
@@ -94,6 +108,8 @@ type Env = {
   OUTREACH_STORE?: DurableObjectNamespace<OutreachDO>;
   /** The weekly metrics brief (step 42): one Durable Object, all isolates. */
   BRIEF_STORE?: DurableObjectNamespace<BriefDO>;
+  /** A duty run waiting for an approval on an alarm (step 6): one per run. */
+  DUTY_RUN?: DurableObjectNamespace<DutyRunDO>;
   /** WhatsApp Cloud API for delivering the brief (step 42); all optional. */
   WHATSAPP_ACCESS_TOKEN?: string;
   WHATSAPP_PHONE_ID?: string;
@@ -123,6 +139,8 @@ type Env = {
   LOAD_SEED?: string;
   /** Neon connection string (a Worker secret): the DSoR door's real SqlQuery. */
   NEON_DATABASE_URL?: string;
+  /** The sources Worker's events, delivered at least once (step 6). */
+  SOURCE_EVENTS?: Queue<QueueMessage>;
 };
 
 /**
@@ -239,6 +257,17 @@ const neonQuery =
 const usageStore: UsageStore = loadEnv.NEON_DATABASE_URL
   ? new NeonUsageStore(neonHttpQuery(loadEnv.NEON_DATABASE_URL))
   : new MemoryUsageStore();
+
+// Queue intake (step 6): with a connection string the lease and the record
+// live in Neon (migrations 0048/0049), so a restart keeps the claim; without
+// one the memory stores stand in, the same honest-local rule as above. The
+// lease is what makes an at-least-once redelivery safe to ignore.
+const sourceSql = loadEnv.NEON_DATABASE_URL ? neonHttpQuery(loadEnv.NEON_DATABASE_URL) : null;
+const sourceLease: LeaseStore = sourceSql ? new NeonLeaseStore(sourceSql) : new MemoryLeaseStore();
+const sourceRecords: RecordStore = sourceSql
+  ? new NeonRecordStore(neonTenantSql(sourceSql))
+  : new MemoryRecordStore();
+const sourceActionKeys = new MemoryActionKeyStore();
 
 /**
  * Step 35's load seed, awaited from inside the request handler. Workers
@@ -1209,6 +1238,25 @@ export default {
       "skipped",
       result.skipped.length,
     );
+  },
+
+  // The queue intake (step 6): dedupe and the lease run before anything
+  // else. A throw leaves the batch unacked, and the retry after the lease
+  // expires finishes the work once instead of doing it twice.
+  async queue(batch: MessageBatch<QueueMessage>): Promise<void> {
+    for (const message of batch.messages) {
+      await processQueueMessage(
+        {
+          lease: sourceLease,
+          records: sourceRecords,
+          actionKeys: sourceActionKeys,
+          notify: ({ orgId, sourceEventId }) => console.log("notify", orgId, sourceEventId),
+          report: ({ orgId, message: text, day }) => console.warn("report", day, orgId, text),
+        },
+        message.body,
+        new Date().toISOString(),
+      );
+    }
   },
 };
 

@@ -15,4 +15,4 @@ critical_defects: 0
 variable_cost_usd: 0.024240
 cost_per_accepted_task_usd: 0.001426
 label: measured
-notes: "qualification suite: accepted = cases passed by the code scorer; low-risk cases ran once per the design call"
+notes: "qualification suite: accepted = cases passed by the code scorer; low-risk cases ran once per the design call; step 6 triggers: 218 deliveries (a duplicate email, 7 duplicate brief deliveries, 210 routine receipts) stopped before any model call; idle week 10 ms of code time (scripts/measure-idle-week.ts)"

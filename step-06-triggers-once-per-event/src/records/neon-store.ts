@@ -1,6 +1,7 @@
 import {
   type AmbientTask,
   type Draft,
+  type InboxEntry,
   type LoadedTask,
   type OpenTaskInput,
   type OpenTaskResult,
@@ -234,6 +235,68 @@ export class NeonRecordStore implements RecordStore {
         [draft.orgId, draft.taskId, draft.revision],
       );
       return toDraft(prior[0]);
+    });
+  }
+
+  async saveDraftWithEntry(
+    draft: Draft,
+    entry: InboxEntry,
+  ): Promise<{ draft: Draft; entry: InboxEntry }> {
+    if (
+      draft.orgId !== entry.orgId ||
+      draft.taskId !== entry.taskId ||
+      draft.revision !== entry.revision
+    ) {
+      throw new Error("the inbox entry must belong to the draft's tenant, task and revision");
+    }
+    // One transaction: the draft and its inbox entry commit together or
+    // neither does, so a crash between them leaves nothing half-written.
+    return this.run(draft.orgId, async (query) => {
+      await query(
+        `insert into drafts
+           (org_id, draft_id, task_id, revision, recipient, body, status, created_at, updated_at)
+         values ($1, $2, $3, $4, $5, $6, $7, $8::timestamptz, $9::timestamptz)
+         on conflict (org_id, task_id, revision) do nothing`,
+        [
+          draft.orgId,
+          draft.draftId,
+          draft.taskId,
+          draft.revision,
+          draft.recipient,
+          draft.body,
+          draft.status,
+          draft.createdAt,
+          draft.updatedAt,
+        ],
+      );
+      await query(
+        `insert into inbox_entries (org_id, entry_id, task_id, revision, created_at)
+         values ($1, $2, $3, $4, $5::timestamptz)
+         on conflict (org_id, task_id, revision) do nothing`,
+        [entry.orgId, entry.entryId, entry.taskId, entry.revision, entry.createdAt],
+      );
+      const drafts = await query<Row>(
+        `select ${DRAFT_COLUMNS} from drafts
+          where org_id = $1 and task_id = $2 and revision = $3`,
+        [draft.orgId, draft.taskId, draft.revision],
+      );
+      const entries = await query<Row>(
+        `select org_id, entry_id, task_id, revision, created_at from inbox_entries
+          where org_id = $1 and task_id = $2 and revision = $3`,
+        [entry.orgId, entry.taskId, entry.revision],
+      );
+      const savedEntry = entries[0];
+      if (!savedEntry) throw new Error("the inbox insert returned no row");
+      return {
+        draft: toDraft(drafts[0]),
+        entry: {
+          orgId: String(savedEntry.org_id),
+          entryId: String(savedEntry.entry_id),
+          taskId: String(savedEntry.task_id),
+          revision: Number(savedEntry.revision),
+          createdAt: String(savedEntry.created_at),
+        },
+      };
     });
   }
 

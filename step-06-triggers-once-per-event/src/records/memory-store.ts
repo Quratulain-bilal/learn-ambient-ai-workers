@@ -3,6 +3,7 @@ import {
   type AmbientTask,
   type Draft,
   type EventKey,
+  type InboxEntry,
   type LoadedTask,
   type OpenTaskInput,
   type OpenTaskResult,
@@ -20,6 +21,9 @@ export class MemoryRecordStore implements RecordStore {
   private readonly tasks = new Map<string, AmbientTask>();
   private readonly revisions = new Map<string, TaskRevision>();
   private readonly drafts = new Map<string, Draft>();
+  private readonly entries = new Map<string, InboxEntry>();
+  /** Test fault: crash after the draft is written, before the inbox entry. */
+  crashBeforeEntry = false;
 
   private key(orgId: string, id: string): string {
     return `${orgId}\u0000${id}`;
@@ -131,6 +135,56 @@ export class MemoryRecordStore implements RecordStore {
     if (prior) return prior;
     this.drafts.set(this.key(draft.orgId, draft.draftId), structuredClone(draft));
     return structuredClone(draft);
+  }
+
+  async saveDraftWithEntry(
+    draft: Draft,
+    entry: InboxEntry,
+  ): Promise<{ draft: Draft; entry: InboxEntry }> {
+    assertOrg(draft.orgId);
+    assertOrg(entry.orgId);
+    if (draft.orgId !== entry.orgId || draft.taskId !== entry.taskId || draft.revision !== entry.revision) {
+      throw new Error("the inbox entry must belong to the draft's tenant, task and revision");
+    }
+    if (!this.tasks.has(this.key(draft.orgId, draft.taskId))) {
+      throw new Error("no task with that ID for this tenant");
+    }
+    const priorEntry = this.entryFor(draft.orgId, draft.taskId, draft.revision);
+    if (priorEntry) {
+      const priorDraft =
+        this.draftFor(draft.orgId, draft.taskId, draft.revision) ??
+        (() => {
+          this.drafts.set(this.key(draft.orgId, draft.draftId), structuredClone(draft));
+          return structuredClone(draft);
+        })();
+      return { draft: priorDraft, entry: priorEntry };
+    }
+    // Stage the draft first; a crash before the entry rolls it back, so a
+    // crash between the two writes leaves neither.
+    const draftKey = this.key(draft.orgId, draft.draftId);
+    const existed = this.drafts.has(draftKey);
+    this.drafts.set(draftKey, structuredClone(draft));
+    try {
+      if (this.crashBeforeEntry) throw new Error("crash before the inbox entry");
+      this.entries.set(this.key(entry.orgId, entry.entryId), structuredClone(entry));
+    } catch (error) {
+      if (!existed) this.drafts.delete(draftKey);
+      throw error;
+    }
+    return { draft: structuredClone(draft), entry: structuredClone(entry) };
+  }
+
+  private entryFor(orgId: string, taskId: string, revision: number): InboxEntry | null {
+    for (const entry of this.entries.values()) {
+      if (entry.orgId === orgId && entry.taskId === taskId && entry.revision === revision) {
+        return structuredClone(entry);
+      }
+    }
+    return null;
+  }
+
+  hasEntry(orgId: string, taskId: string, revision: number): boolean {
+    return this.entryFor(orgId, taskId, revision) !== null;
   }
 
   async markRevisionNotified(input: {
