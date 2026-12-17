@@ -1,0 +1,12 @@
+[
+  {
+    "label": "clear winner",
+    "value": "promote",
+    "detail": "wins 6 losses 0 ties 24"
+  },
+  {
+    "label": "cheaper but payment loss",
+    "value": "keep-incumbent",
+    "detail": "wins 6 losses 1 - gate 3: 1 losses in payment"
+  }
+]

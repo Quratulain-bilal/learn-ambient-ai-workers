@@ -6,4 +6,10 @@
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | Routes: promotion rule, restore rule (revised after challenge) | Class label holdout se (ground truth), har class ka minimum (payment/payroll 10, baaqi 5), chhoti class ke wins faisle mein nahi losses hamesha. Routing class code se, classifier sirf escalate, unknown = sakht, escalation cap ke baad code-only. pass^k per-case; payment/payroll losses 0; baaqi losses < wins aur <= 10% N. Cost farq max(15%, noise band). Shadow customer ki allowed list ke andar, consent alag flag, synthetic week alag ginti, promote per-customer. Re-promotion naya league run + cooldown (14d), soft triggers do consecutive windows, hard triggers foran. Gates: critical defects 0 of N; pass^k; per-class; qualification floor. Min 30 holdout cases warna incumbent | Me | Asymmetry: nuqsan hamesha ginta hai, faida nahi; classifier sirf sakht taraf; shadow zero-bytes rule todta nahi | Holdout source, class fields, consent shape, thresholds pilot se |
 
-## Results
+## Results| Class and routing | `src/routing/class.ts` (code class, classifier escalates only, escalation cap), `src/routing/router.ts` (order: tenant, allowed, qualified, budget; payment/payroll always the incumbent; failover only pre-approved) |
+| Handoff | `src/routing/handoff.ts` - allowlist, IDs and code-verified values only, content hash |
+| League and restore | `src/routing/league.ts` - pass^k per case, gates (critical defects, per-class with payment/payroll 0 losses), cost by max(15%, noise), restore asymmetry (hard at once, soft two windows), re-promotion cooldown + fresh run |
+| `routes` suite | 18 cases / 18 tests pass (report in `evals/cases/routes/REPORT.md`) |
+| League record | `reports/league@v1.yaml` - clear winner promoted; cheaper with one payment loss kept out; shadow unavailable with reason |
+| Trace | `trace.png` from `scripts/make-league-trace.ts` |
+| Full suite | typecheck pass; **1186 tests pass, 3 skipped**; GATE PASSED |
