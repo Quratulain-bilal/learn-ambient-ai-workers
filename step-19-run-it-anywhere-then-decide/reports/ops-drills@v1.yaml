@@ -1,0 +1,42 @@
+# Operations drills - step 19
+
+Recorded 18 December 2026. Each with a short incident note: what broke, how we
+knew, what changed, what was checked after. Code-level unless a deployment was
+needed (then unavailable, with the reason).
+
+```yaml
+record: ops-drills
+version: 1
+date: 2026-12-18
+drills:
+  - drill: provider down
+    label: measured (code)
+    what_broke: "the primary route failed"
+    how_we_knew: "the failover case: an item is raised, never silence"
+    what_changed: "failover only to a pre-approved route; the checkpoint stays neutral"
+    what_was_checked: "no prohibited provider got bytes (counters: refused 1, built 0); duty/role/approval diff empty"
+  - drill: key revoked
+    label: measured (code)
+    what_broke: "the customer's key was revoked"
+    how_we_knew: "the next request is refused with credential_revoked"
+    what_changed: "the duty is blocked and an item is raised"
+    what_was_checked: "no key in any sink (canary grep); no further request built"
+  - drill: restore from export
+    label: measured (code)
+    what_broke: "a customer moved to a second account"
+    how_we_knew: "the export's approvals are void and grants inactive"
+    what_changed: "restore requires the owner's verified yes per duty and per grant"
+    what_was_checked: "no approval restored; grant active only after its own confirmation; canary key 0 in the export"
+  - drill: budget cap
+    label: measured (code)
+    what_broke: "the monthly allowance was reached"
+    how_we_knew: "the same-day item and the deferred count in the brief"
+    what_changed: "non-urgent work defers; urgent runs flagged with its own cap"
+    what_was_checked: "a restart does not reset the count (the record is keyed by company and month)"
+  - drill: stop button
+    label: unavailable
+    note: "needs a running pilot; the stop is a record every run reads (tested as a stop record), but the button itself is not deployed here"
+  - drill: bad deploy rollback
+    label: unavailable
+    note: "needs a deployment; the route-config-only principle is tested, a rollback is not run here"
+```

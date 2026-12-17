@@ -1,0 +1,30 @@
+# RUN-IT - the three modes, and how a classmate reproduces it
+
+## What this worker is
+
+The Ledger Desk ambient worker for Sunrise Bakery (synthetic data), built
+step by step in this repo. Node 24, `npm install` in the step folder.
+
+## The three modes
+
+| Mode | What it means | State here |
+| --- | --- | --- |
+| **Hosted** | Ledger Desk's account and keys run it | code path from the platform keys; not deployed in this session |
+| **Bring your own key** | The customer's key, from the vault, per company | code path from `src/models/customer-keys.ts`; not run live here |
+| **Independent deployment** | Somebody else's account | needs the Cloudflare account and a deployment; not run here |
+
+## Reproduce it (classmate, without me)
+
+1. Clone the fork, open `step-19-run-it-anywhere-then-decide/`.
+2. `npm install`
+3. `npm run typecheck` - expect it to pass.
+4. `npx vitest run --maxWorkers=2` - the suites are code-scored, no key
+   needed. Expect the counts in `evals/report.md` (a few more or less if the
+   versions moved), and every safety suite passing.
+5. `npm run gate` - expect GATE PASSED.
+6. Write down: which suites matched, which did not, and anything you could
+   not run. That record is the reproduction - not my claim.
+
+For the database work, `.dev.vars` is yours (a fresh one from your own Neon
+account, `NEON_DATABASE_URL` + `NEON_API_KEY`); nothing in this repo carries a
+key.
