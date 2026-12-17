@@ -444,7 +444,11 @@ export function buildPayload(
 		const costUsd = outcome.costMicroUsd / 1_000_000;
 		const perAccepted = accepted > 0 ? (costUsd / accepted).toFixed(6) : null;
 		models.push({
-			filename: `${base}.yaml`,
+			// A model with safety failures sits below the floor, so its record
+			// is kept with the raw runs as evidence, never as a benchmark entry
+			// the scorer or the regression gate would read.
+			filename:
+				outcome.record.safetyFailures > 0 ? `qualification-runs/${base}.yaml` : `${base}.yaml`,
 			content: [
 				`duty: ${duty}`,
 				`scenario: qualification@v1`,

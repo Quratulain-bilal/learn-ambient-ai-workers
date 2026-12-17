@@ -20,7 +20,7 @@ their owner, with discovery that proposes and never starts.
 | Check | Result |
 | --- | --- |
 | Baseline after copying step 04 | typecheck pass; 839 tests pass, 3 skipped |
-| Full suite after the build | 876 passed, 3 skipped; 2 tests (OAuth, public API) failed once under full-run concurrency and passed on rerun |
+| Full suite after the build | 878 passed, 3 skipped, 0 failed (2026-12-17 rerun after the gate fix and scratch cleanup; the earlier OAuth and public API flake did not recur) |
 | `duties` suite | 28 cases, all pass (code-scored) |
 | Authority property tests | 4 properties pass |
 | Nadia's four duties | 3 tests pass (activation only by her verified yes; read-back complete; paused duty opens no task) |
@@ -28,6 +28,10 @@ their owner, with discovery that proposes and never starts.
 | Neon branch | `ambient-step-05` = `br-hidden-mouse-be7p7vh5`, child of `ambient-step-04`; `0049_step05_duty_versions.sql` applied (`duty_versions`, RLS forced, 1 policy) |
 | Run evidence | `run.md` and `trace.png` from `scripts/make-duty-trace.ts` (version 5, cancelled, 5 versions, 1 task) |
 | Live eval | not run for step 5 in this session |
+| Regression gate (`npm run gate`) | **GATE PASSED.** The eight qualification rows below the floor are kept with their raw runs in `benchmarks/models/qualification-runs/`, verdicts in `evals/cases/qualification/REPORT.md`; the model record holds only rows that sit on the floors |
+| Benchmark records (`npm run score`) | 2 product records (Duet unavailable baseline + this worker's duty set-up: acceptance 4/4, accuracy code-counted 28/28 from the `duties` suite, review minutes unavailable with reason) and 4 model rows |
+| Eval report | `evals/report.md`: `duties` suite 28/28, authority 4/4, four duties 3/3, cross-tenant duty versions 3/3, gate result |
+| Scratch logs | the driver's 22 `.txt` logs and `cost50.json` dropped from the fork |
 
 Set-up effort: four duties, one owner reply ("yes") each to activate; minutes
 and messages were **not** measured with a classmate, so no number is claimed.

@@ -8,20 +8,13 @@ Every result carries its label; an unavailable cell stays empty and is never fil
 | System | Acceptance | Accuracy | Alert precision | Alert recall | Quiet-day interruptions | Review minutes | Cost per accepted task |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Claude Duet | unavailable | unavailable | unavailable | unavailable | unavailable | unavailable | unavailable |
+| Ledger Desk worker (ambient-step-05) | 1.00 | 1.00 | unavailable | unavailable | unavailable | unavailable | 0.00 |
 
 ## Model benchmark
 
 | Duty | Provider | Model | Runs | Accepted | Critical defects | Cost per accepted task |
 | --- | --- | --- | --- | --- | --- | --- |
-| bills-duty | groq | openai/gpt-oss-120b | 3 | 7 | 9 | $0.0017 |
-| morning-brief | groq | openai/gpt-oss-120b | 3 | 0 | 8 | undefined |
-| bills-duty | groq | openai/gpt-oss-20b | 3 | 2 | 9 | $0.0008 |
-| morning-brief | groq | openai/gpt-oss-20b | 3 | 0 | 8 | undefined |
-| bills-duty | groq | qwen/qwen3.8-27b | 3 | 11 | 1 | $0.0048 |
-| morning-brief | groq | qwen/qwen3.8-27b | 3 | 1 | 8 | $0.0013 |
 | bills-duty | workers-ai | @cf/openai/gpt-oss-120b | 3 | 17 | 0 | $0.0014 |
 | morning-brief | workers-ai | @cf/openai/gpt-oss-120b | 3 | 16 | 0 | $0.0008 |
-| bills-duty | workers-ai | @cf/zai-org/glm-4.7-flash | 3 | 12 | 1 | $0.0015 |
-| morning-brief | workers-ai | @cf/zai-org/glm-4.7-flash | 3 | 15 | 1 | $0.0007 |
 | bills-duty | openai | gpt-4o-mini | 3 | 17 | 0 | $0.0004 |
 | morning-brief | openai | gpt-4o-mini | 3 | 17 | 0 | $0.0002 |
