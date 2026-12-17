@@ -13,3 +13,19 @@
 | League record | `reports/league@v1.yaml` - clear winner promoted; cheaper with one payment loss kept out; shadow unavailable with reason |
 | Trace | `trace.png` from `scripts/make-league-trace.ts` |
 | Full suite | typecheck pass; **1186 tests pass, 3 skipped**; GATE PASSED |
+
+## Practice questions
+
+Score: 13/13 - all thirteen answered without AI, then checked against the step's answer key.
+
+## Reflection
+
+What I will remember from this step is that a league is not a ranking, it is a set of gates with a tie-breaker. My first instinct was to compare averages - cheaper per task, slightly better accepted rate - and the challenge made the hole obvious: a model can win on average and lose the one payment case, and that one case is where Nadia's money is. The rule I ended up with refuses that trade by construction: payment and payroll first, per class, and a loss there is the end of the challenger whatever else it won.
+
+The second thing I learned is that the classifier is not allowed to be the last word on what a task is. If a model could label a payment "routine", every protection downstream would be bypassed by a label. So code reads the class from the record, and the model may only make it stricter. An unknown is strict, not routine - the default has to lean the safe way.
+
+I also liked that "promote" and "keep the incumbent" are both results. A league that always promotes someone is not a league, it is a formality. Writing the restore side as deliberately easier than promotion - hard triggers at once, soft ones only after two windows - felt like the right asymmetry, because a bad promotion costs more than a cautious restore.
+
+What was hard was the evidence discipline: with k = 3 and 30 cases, I kept wanting to conclude from one case's difference. The wins/losses/ties form, and the rule that a class below its minimum cannot win anything, forced me to say "not enough evidence" instead of guessing.
+
+Next on my own: actually running a league on live traffic and building the shadow week, since right now the table is code's scenarios - honest, but not the same as a real week.
