@@ -1,0 +1,26 @@
+[
+  {
+    "at": "2027-03-02T09:00:00+05:00",
+    "label": "bank fee 450",
+    "tier": "brief",
+    "notifications": 0
+  },
+  {
+    "at": "2027-03-02T10:00:00+05:00",
+    "label": "Gulf Pack statement, nothing overdue",
+    "tier": "brief",
+    "notifications": 0
+  },
+  {
+    "at": "2027-03-02T10:00:00+05:00",
+    "label": "tax newsletter (does not apply)",
+    "tier": "brief",
+    "notifications": 0
+  },
+  {
+    "at": "2027-03-02T10:00:00+05:00",
+    "label": "receipts x3",
+    "tier": "brief",
+    "notifications": 0
+  }
+]
