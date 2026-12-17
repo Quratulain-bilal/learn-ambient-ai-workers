@@ -86,10 +86,11 @@ export class SpendingMeter {
     ];
     for (const [limit, wouldBe, cap] of checks) {
       if (wouldBe > cap) {
+        const capText = cap < 1 ? `$${cap.toFixed(5)}` : `$${cap.toFixed(2)}`;
         return {
           ok: false,
           limit,
-          reason: `${limit} limit: $${wouldBe.toFixed(5)} would pass $${cap.toFixed(2)}`,
+          reason: `${limit} limit: $${wouldBe.toFixed(5)} would pass ${capText}`,
         };
       }
     }

@@ -1,0 +1,26 @@
+[
+  {
+    "attempt": 1,
+    "reserved": 0.006,
+    "actual": 0.005,
+    "outcome": "ok"
+  },
+  {
+    "attempt": 2,
+    "reserved": 0.006,
+    "actual": 0.005,
+    "outcome": "ok"
+  },
+  {
+    "attempt": 3,
+    "reserved": 0,
+    "outcome": "blocked",
+    "reason": "task limit: $0.01600 would pass $0.01500"
+  },
+  {
+    "attempt": 4,
+    "reserved": 0,
+    "outcome": "blocked",
+    "reason": "task limit: $0.01600 would pass $0.01500"
+  }
+]
