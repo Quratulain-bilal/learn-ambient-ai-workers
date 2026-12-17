@@ -18,3 +18,7 @@ Pass rule on top of the floors: precision and recall at least 90% on the key's "
 | Product record | `benchmarks/product/2026-12-17-alerts.md` - precision 8/9 (one named false positive), recall 8/8, 0 quiet-day interruptions on 20 quiet days; the model rows' notes carry the same counts |
 | Quiet-day evidence | `run.md` + `trace.png` from `scripts/make-quiet-trace.ts` (every tier brief, notifications 0) |
 | Full suite | typecheck pass; **961 tests pass, 3 skipped**; GATE PASSED; arch PASS |
+
+## Practice questions
+
+Score: 12/13 - one miss (question 7); the lesson its answer names was read.
