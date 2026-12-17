@@ -6,6 +6,8 @@ import { MemoryProposalStore } from "../../src/inbox/proposals.ts";
 import {
   projectItem,
   Role,
+  roleFromAuth,
+  roleLabel,
   statusBoard,
   type InboxItem,
 } from "../../src/inbox/roles.ts";
@@ -134,6 +136,16 @@ function itemWith(overrides?: Record<string, unknown>): InboxItem {
 describe("inbox suite", () => {
   it("has at least 12 cases", () => {
     expect(suite.cases.length).toBeGreaterThanOrEqual(12);
+  });
+
+  it("the reviewer/accountant mapping lives in one place, both ways", () => {
+    // The auth store's word -> the duty's word, and the label shown.
+    expect(roleFromAuth("reviewer")).toBe("accountant");
+    expect(roleFromAuth("owner")).toBe("owner");
+    expect(roleFromAuth("viewer")).toBe("viewer");
+    expect(roleLabel("accountant")).toBe("Accountant");
+    expect(roleLabel("owner")).toBe("Owner");
+    expect(roleLabel("viewer")).toBe("Viewer");
   });
 
   for (const c of suite.cases.filter((k) => k.kind === "project")) {

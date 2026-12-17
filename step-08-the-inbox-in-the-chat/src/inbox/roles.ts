@@ -229,3 +229,16 @@ export function statusBoard(
     ...(sourceDown !== undefined ? { sourceDown } : {}),
   };
 }
+
+/**
+ * The one place the two vocabularies meet: the auth store says "reviewer",
+ * the duty record says "accountant". Code keeps reviewer; the inbox shows
+ * the duty's word. Tested both ways, so README and code cannot drift.
+ */
+export function roleFromAuth(role: "owner" | "reviewer" | "viewer"): Role {
+  return role === "reviewer" ? "accountant" : role;
+}
+
+export function roleLabel(role: Role): string {
+  return role === "owner" ? "Owner" : role === "accountant" ? "Accountant" : "Viewer";
+}

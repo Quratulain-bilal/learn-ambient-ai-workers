@@ -1,0 +1,27 @@
+{
+  "points": [
+    {
+      "role": "owner",
+      "fields": 9,
+      "hasPrivateCalendar": true,
+      "hasDraft": true,
+      "itemShown": true
+    },
+    {
+      "role": "accountant",
+      "fields": 8,
+      "hasPrivateCalendar": false,
+      "hasDraft": true,
+      "itemShown": true
+    },
+    {
+      "role": "viewer",
+      "fields": 0,
+      "hasPrivateCalendar": false,
+      "hasDraft": false,
+      "itemShown": false
+    }
+  ],
+  "alert": "Watch bills: ek faisla chahiye, 15:00 se pehle. Aap ke bina kuch nahi bheja ya diya jayega. Khol kar dekhein: https://inbox.ledgerdesk.app/a/tok0paque",
+  "leaks": []
+}
