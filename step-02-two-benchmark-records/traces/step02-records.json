@@ -1,0 +1,51 @@
+[
+  [
+    "acceptance",
+    {
+      "label": "unavailable",
+      "note": "no Claude Pro plan, so no Duet access"
+    }
+  ],
+  [
+    "accuracy",
+    {
+      "label": "unavailable",
+      "note": "no Claude Pro plan, so no Duet access"
+    }
+  ],
+  [
+    "alertPrecision",
+    {
+      "label": "unavailable",
+      "note": "no Claude Pro plan, so no Duet access"
+    }
+  ],
+  [
+    "alertRecall",
+    {
+      "label": "unavailable",
+      "note": "no Claude Pro plan, so no Duet access"
+    }
+  ],
+  [
+    "quietDayInterruptions",
+    {
+      "label": "unavailable",
+      "note": "no Claude Pro plan, so no Duet access"
+    }
+  ],
+  [
+    "reviewMinutes",
+    {
+      "label": "unavailable",
+      "note": "no Claude Pro plan, so no Duet access"
+    }
+  ],
+  [
+    "costPerAcceptedTask",
+    {
+      "label": "unavailable",
+      "note": "no Claude Pro plan, so no Duet access"
+    }
+  ]
+]
