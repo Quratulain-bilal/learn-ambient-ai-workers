@@ -22,3 +22,13 @@ Pass rule on top of the floors: precision and recall at least 90% on the key's "
 ## Practice questions
 
 Score: 12/13 - one miss (question 7); the lesson its answer names was read.
+
+## Reflection
+
+Is step ne mujhe sab se zyada "measure kar ke sochein" wali aadat sikhayi. Pehle main "urgent" ko ek ehsaas ki tarah sochti thi; ab wo mere paas ek function hai: commitment risk mein hai aur 07:00 tak rukne se action ke liye kam az kam L waqt bachega ya nahi. Jab main ne apni pehli rule (deadline 07:00 se pehle) likhi thi, wo theek lag rahi thi, lekin challenge ke baad dekh ke pata chala ke wo sirf us function ka ek khaas case thi - clock ka cliff (21:58 vs 22:01) arbitrary tha, aur bachay hue waqt par faisla zyada honest hai.
+
+Sab se mushkil hissa labels tha: 20 quiet days aur 5 material days ko output dekhne se pehle label karna. Lekin yahi woh cheez hai jisne baad ke numbers ko bharosa dilaya - agar main baad mein labels badalti, to precision 8/9 ka koi matlab nahi rehta. Ye main ne seekha ke ek false positive ko chhupana nahi, naam ke saath likhna chahiye: 8/9 ek sach hai, 9/9 dikhana jhooth hota.
+
+Ek cheez jo main aage alag tarah se karungi: pehle se check karna ke mere naye rule purane step ke implemented behaviour se takrate to nahi (bank bypass wala conflict). Mujhe wahan khud se pehle pata hona chahiye tha, uske baad bataya gaya.
+
+Aage khud se main maturity scale ko gehra padhna chahti hoon - per duty level dene ka poora framework - aur MCP Apps ki standard spec, kyunke agla step inbox ka hai.
