@@ -1,0 +1,31 @@
+[
+  {
+    "use": 1,
+    "outcome": "sent"
+  },
+  {
+    "use": 2,
+    "outcome": "sent"
+  },
+  {
+    "use": 3,
+    "outcome": "sent"
+  },
+  {
+    "use": 4,
+    "outcome": "sent"
+  },
+  {
+    "use": 5,
+    "outcome": "sent"
+  },
+  {
+    "use": 6,
+    "outcome": "blocked (the daily cap is reached)",
+    "notice": "aaj ke 5 reminders ho gaye, ye rok kar rakhe gaye hain"
+  },
+  {
+    "use": 7,
+    "outcome": "blocked (the daily cap is reached)"
+  }
+]
