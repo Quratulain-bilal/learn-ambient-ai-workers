@@ -10,3 +10,17 @@
 | Workload model | `src/billing/workload.ts` - 1x/3x/10x on both axes, baseline and stress cost, two claims (cost-safety and service), price rule with a pre-written loss bound; `benchmarks/workload.md` |
 | `budget` suite | 12 cases / 13 tests pass (report in `evals/cases/budget/REPORT.md`) |
 | Price | `PRICE.md` - the buyer's calculation; two plans (Light, Standard); quiet-month statement as a fact, churn as a hypothesis |
+
+## Practice questions
+
+Score: 12/12 - all twelve answered without AI, then checked against the step's answer key.
+
+## Reflection
+
+Pricing turned out to be the step where I had to stop hiding behind one number. My first instinct was a single "contribution" figure per price point - and the challenge showed me that with an allowance cap, break-even is trivially true because the worker simply stops working. A price that looks profitable because the customer gets deferred work is not a good price, it is a small print. So I split the claim in two: cost-safety ("no loss, because the cap holds") and service ("N of M tasks completed, the rest deferred"), and I made the 10x shop's page say out loud that the Standard plan is for 3x work. Selling the cap honestly felt better than a comfortable table.
+
+The second thing I learned: an estimate is not a measurement, and a price rule that rewards estimates rewards optimism. That is why the rule now runs on a stress cost too, and why a "pass" on estimated cells is only "provisional". The measured cells are the ones allowed to say pass.
+
+The count in the record was the least glamorous and most important piece. The allowance is a row keyed by company and month, incremented by task ID - a restart reads the same row, a duplicate counts once, and there is no reset function to abuse. It is the same lesson as every earlier step, in a new place: if it matters, it lives in the record.
+
+What I will learn next on my own: how real buyers react to a quiet month's bill - whether showing "watched N, nothing needed" keeps them or not - and what the actual Containers/model costs do to these numbers.
