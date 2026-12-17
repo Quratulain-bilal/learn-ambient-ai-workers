@@ -19,3 +19,13 @@
 ## Practice questions
 
 Score: 12/12 - all twelve answered without AI, then checked against the step's answer key.
+
+## Reflection
+
+Is step ka sab se bara sabak: "chhupana" kisi widget ka kaam nahi, code ka hai. Pehle main role visibility ko UI ki tarah sochti thi (jo role, usay wo dikha do); ab wo ek projection hai jo sirf whitelisted fields *pick* karti hai - jo field list mein nahi, wo widget tak pohnchta hi nahi. Isse "widget mein chhupa diya" wali galti mumkin hi nahi rehti, aur naya role add karne par compile error aata hai jab tak usay likha na jaye. Ye mere liye "default-deny" ka asli matlab ban gaya.
+
+Challenge ne meri teen cheezein badal di aur teeno behtar thi. Sab se zyada "kuch nahi karna" wali: mera pehla design "A ya B chuno" tha, aur na-karna andheron mein chala jata tha - jab ke owner ke liye na-karna bhi ek faisla hai aur uske nateeje bataane chahiye. Dusra, viewer: main usay chhota item de rahi thi jo na kaam ka tha na dekhnay ka; ab usay sirf status board milta hai. Teesra, private calendar entry ko item ka hissa banane ki jagah flagged source row bana diya, taake item calendar ko alag se na padhe.
+
+Sab se mushkil hissa sach bolna tha: review time aur screenshots nahi ho sake, aur main ne unhe target ya andaze se nahi bhara - khali chhoda, wajah ke saath. 90 second ka target tab tak ek target hai, naap nahi, jab tak koi classmate ke saath review na kare.
+
+Aage khud se main MCP Apps ki standard spec padhna chahti hoon, aur ek review session arrange karna chahti hoon taake review minutes ka asli number aa sake.
