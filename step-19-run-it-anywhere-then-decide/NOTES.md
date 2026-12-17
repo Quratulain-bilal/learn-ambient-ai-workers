@@ -16,4 +16,20 @@
 
 ## Defence 4
 
-Defence 4 (milestone 4) video: recorded draft at `D:\ambient_ai_workers\defence-4\defence-4.mp4` (slides + synthesized voice-over, 2026-12-18). Link pending: I upload it and paste the URL here.
+Defence 4 (milestone 4) video: recorded draft at `D:\ambient_ai_workers\defence-4\defence-4.mp4` (slides + synthesized voice-over, 2026-12-18). Link: https://drive.google.com/file/d/1K-OQbXKT6SHUGYQzDluiYluSjQszMeSv/view?usp=sharing
+
+## Practice questions
+
+Score: 12/12 - all twelve answered without AI, then checked against the step's answer key.
+
+## Reflection
+
+The last step asked the only question I could not answer with code: would I stop my own thing?
+
+I noticed it while writing the release review. My first draft said "release when the pilot succeeds" - smooth, confident, and useless, because it quietly assumed the pilot would succeed. The version that survived says: release no, limited pilot yes, and here is the exact rule that can end it. Writing the stop conditions before the results is the same discipline as writing the price rule before the table or the labels before the output. It is just much less pleasant when the thing being stopped is mine.
+
+The export and restore piece changed how I think about authority. An approval is not a fact about a task, it is a fact about one exact revision in one exact place; move the task to another account and the approval is not "still valid", it is meaningless - so the export voids it, and the grant too, and the duty comes back asleep until Nadia says yes again. The thing I kept repeating to myself: carry the work, never the permission.
+
+What was hard: everything I could not measure. Live runs, Duet, review times, deployments. My instinct was to write around the holes - an estimate here, a "probably" there. The rule that saved me was boring: a cell is filled from a record or it stays empty with a reason. When I counted at the end - 2 record-backed answers, 3 estimated, 3 unavailable - the report looked thin, and I think it is the most honest page I have written in this whole project.
+
+Ambient worker ka safar yahan khatam hota hai: ek worker jo apne duties, apne records, apni identity aur apne limits ke saath chalta hai - aur ek owner jo decide karti hai ke agla qadam kya hoga. Mere liye agla qadam pilot hai, aur main usay "zaroor kamyab hoga" ke bina likh sakti hoon, shayad isi liye ke ab main ne likhna seekh liya hai.
