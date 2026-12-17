@@ -1,0 +1,21 @@
+# NOTES - step 09: The Reference Day, End to End
+
+## Decisions
+
+| Date | Decision | Options | Who | Choice and why | Revisit if |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | Memory: classes, expiry, confirm (revised after challenge) | Chaar classes: conflict resolution (do sources mein se ek, this invoice only), source priority (supplier, 90d, replay), supplier timing/terms input (max 90d), wording (sirf bahar ka draft, optional-fields enum, naya disclosure = loosening = refuse). Wording 180d; invoice: close signal ya 30d cap. Use-time check taaza sources se: conflict par correction suspend + flag. Re-confirm par taaza evidence, 3 baar ke baad naya source. Corrections company ki, provenance ke saath. Production replay sirf code, zero tokens, block sirf payroll/source-conflict/invented value | Me | Replay purane cases dekhta hai, aaj ki sachai nahi; isliye use-time check asal bachav hai | Expiry numbers pilot ke contradiction data se badlenge. Per-person memory v1 mein nahi |
+
+## Results
+| Memory module | `src/memory/corrections.ts` - chaar typed classes, scope rules, class-based expiry, exact record render, confirm (owner verified only, replay unblocked), use-time check (source wins: suspend + same-day flag), reconfirm (3 ke baad naya source), visibility (proposal: proposer+owner; confirmed: owner+accountant; viewer never), replay (code only, zero model calls, blocked only on payroll/source-conflict/invented value) |
+| `memory` suite | 22 cases / 23 tests pass: `evals/cases/memory/memory.yaml`, `test/evals/memory.test.ts`, report in `evals/cases/memory/REPORT.md` |
+| Replay harness | `scripts/replay.ts`: reference-day timeline through the real intake - 60 deliveries, 59 processed, 1 duplicate, 11 model calls for 11 task-opening events; decision log `traces/step09-decision-log.json` |
+| Trace | `trace.png` from `scripts/make-replay-trace.ts` (deliveries vs model calls per hour) |
+| Token bill | `reports/token-bill@v1.yaml`: replay count measured (11 calls); live tokens + AI Gateway reconciliation unavailable (no approved live run) |
+| Matched reference-product run | `benchmarks/product/2026-12-17-reference-day-e2e.md`: unavailable with reason (no Duet access) - comparison not claimed |
+| Reference-day suite | no pending cases: level-0 and turning-points all on, 12/12 tests pass |
+| Full suite | typecheck pass; **1003 tests pass, 3 skipped**; GATE PASSED |
+
+## Defence 2
+
+(pending: the video is mine to record; the link goes here)
