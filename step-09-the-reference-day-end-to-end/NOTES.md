@@ -19,3 +19,7 @@
 ## Defence 2
 
 Defence 2 (milestone 2) video: recorded draft at `D:\ambient_ai_workers\defence-2\defence-2.mp4` (slides + synthesized voice-over, 2026-12-17). Link pending: I upload it and paste the URL here.
+
+## Practice questions
+
+Score: 13/13 - all thirteen answered without AI, then checked against the step's answer key.
