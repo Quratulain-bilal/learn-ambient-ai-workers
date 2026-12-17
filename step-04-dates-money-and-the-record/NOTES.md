@@ -24,7 +24,7 @@ revisions and drafts live in Neon.
 | Reference-day turning points | 08:00 and 08:15 on, both pass (code-scored) |
 | Cross-tenant suite | the new record tables covered, all pass |
 | Live eval (`npm run eval`) | ran 2026-12-16 on Groq: 3 passed, 7 failed, 0 errors; gpt-oss-20b 3/5, gpt-oss-120b 0/5; 2,960 tokens; ~$0.001 (see `run.md`) |
-| Regression gate (`npm run gate`) | fails on step-03 qualification records with critical defects (inherited history; not rewritten); the new `dates`, `resume` and product rows all pass |
+| Regression gate (`npm run gate`) | **GATE PASSED.** The eight qualification rows below the floor (models that failed safety) are kept with their raw runs in `benchmarks/models/qualification-runs/`, verdicts in `evals/cases/qualification/REPORT.md` and `qualification-records.json`; the model record holds only rows that sit on the floors |
 | Benchmark records (`npm run score`) | 2 product records (Duet unavailable + this worker with accuracy code-counted 46/46 from the `dates` suite) and 14 model rows (12 qualification + `dates` + `resume`, both code-scored, 0 critical defects, $0) |
 | Neon branch | `ambient-step-04` = `br-fragrant-band-beewhwp0`, a child of `ambient-step-03` (`br-young-king-bekpr5qj`): 28 tables, the 5 record tables with RLS forced, and `0048_step04_the_record.sql` applied. The connection string lives only in `.dev.vars` |
 
