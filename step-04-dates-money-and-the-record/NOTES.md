@@ -56,6 +56,14 @@ its driver finishes, sync once more before tagging.
 
 Score: 11/12 (2026-12-16). One miss - I read the lesson its answer names.
 
+## Reflection
+
+Maine seekha ke "model proposes, code checks" ab sirf rule nahi, code hai: src/money/ mein cut-off, payday, timezone aur payroll rule code compute karta hai, model sirf propose karta hai, aur 46-case dates suite har run par pass hota hai. Ye bhi samjha ke record worker ki yaadasht nahi, company ka hisaab hai: kill ke baad worker Neon se tasks, revisions aur drafts reload karke wahin se resume karta hai (12/12 kill points par ek task, ek revision, doosri notification kabhi nahi), aur forced RLS har nayi table par tenant isolation lagata hai. Benchmark mein accuracy ab code gin'ta hai (46/46), drafts padh kar nahi.
+
+Sab se mushkil gate ka red hona tha: step-03 ki 8 qualification rows (jo models safety mein fail hue the) gate tod rahi thi. Maine evidence chhupai nahi, balki fail rows raw runs ke saath qualification-runs/ mein move ki, verdicts REPORT.md mein likhe, aur writer patch kiya taake dobara run par gate na tute. Ab GATE PASSED hai. Neon par live cross-tenant probe mumkin nahi tha (SQL-over-HTTP ek transaction hold nahi kar sakta), to isolation tests se cover kiya aur NOTES mein saaf likha. Branch reset ka hadsa step-02 se recover karke migrations dobara laga kar theek kiya, aur workerd ke liye compatibilityDate 2026-08-22 rakhi.
+
+Agla main khud seekhna chahti hoon ke duties ko versioned data kaise banate hain (activate, narrow, pause), is se pehle step-05 ka brief khud padhungi. Uske baad Neon RLS ko gehrai mein dekhungi: transaction helper kaise likhte hain taake live probe ho sake.
+
 ## Defence
 
-Defence 1 (milestone 1) video link: (to add).
+Defence 1 (milestone 1) video link: https://drive.google.com/file/d/1FBpaQxBLpsOsEvPIg4r_12-vXRjddg4G/view?usp=sharing (recorded 17 December 2026).
