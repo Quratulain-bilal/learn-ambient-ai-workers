@@ -13,3 +13,7 @@
 | Final report | `DOES-IT-PAY.md` - the eight questions: 2 record-backed, 3 estimated, 3 unavailable, each with the reason; verdict: it does not pay yet because nobody has measured it |
 | Ops drills | `reports/ops-drills@v1.yaml` - each with an incident note, deployment-dependent ones unavailable with the reason |
 | Modes | `RUN-IT.md` - the three modes and how a classmate reproduces it (not reproduced until one runs it) |
+
+## Defence 4
+
+Defence 4 (milestone 4) video: recorded draft at `D:\ambient_ai_workers\defence-4\defence-4.mp4` (slides + synthesized voice-over, 2026-12-18). Link pending: I upload it and paste the URL here.
