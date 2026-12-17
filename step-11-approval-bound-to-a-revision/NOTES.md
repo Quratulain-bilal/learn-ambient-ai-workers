@@ -13,3 +13,17 @@
 | Policy suites | `authority` 7, `approval` 6, `grants` 16 cases - 29/29 tests pass; report in `evals/cases/grants/REPORT.md` |
 | Trace | `trace.png` from `scripts/make-policy-trace.ts`: 7 grant uses, 5 sent, 6th blocked with one notice, 7th without |
 | Full suite | typecheck pass; **1059 tests pass, 3 skipped**; GATE PASSED |
+
+## Practice questions
+
+Score: 13/14 - one miss (question 10); the lesson its answer names was read.
+
+## Reflection
+
+This step made "approval" a much more exact word for me. Before, I thought of it as a yes from the right person. Now an approval is a yes to *one exact thing*: this tenant, this action, these parameters, this revision, with an expiry and a key, and if any of that moves even slightly, the yes is gone. The byte-for-byte body check in the signature taught me the same lesson from the other side: a message that says "approved" when the approved text has changed by one character is not an approval, it is a lie with good manners.
+
+The hardest part was the standing grant, because it is the one place where Nadia's earlier yes is allowed to act alone. I kept wanting to let it do a little more than a reminder - a small payment, an update to the draft - and every time the answer was the same: the risk is not in the amount, it is in what the amount touches (payroll, the cut-off). So the grant ended up with exactly one class, and the interesting work went into the checks around it instead: is the feed fresh by its own as-of time, not by when I fetched it? does the name I put in the template come from Nadia's record or from the mail? what survives a crash, an intent or a claimed success? I think the intent-then-outcome split is the best thing I built this step: it is the first time my code could honestly say "I don't know" instead of guessing.
+
+The revoke race was humbling. There is a moment where the message is already in flight and no design can pull it back - the honest thing is to record it and tell Nadia, not to pretend the revoke was instant. I would rather have that limit written down than hidden.
+
+What I will learn next on my own: how idempotency keys behave at a real provider (all my providers are still fakes in this runtime), and how RLS actually feels under a non-owner role, because so far I trust the wall mostly because I wrote the tests for it.
