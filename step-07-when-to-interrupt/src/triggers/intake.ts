@@ -121,12 +121,19 @@ export interface IntakeDeps {
   }) => void;
   /** The duty's zone and quiet hours, so the gate reads them from the duty. */
   readonly dutyContext?: (input: { orgId: string; dutyId: string }) => DutyContext | null;
+  /**
+   * Whether code judges this event urgent enough to break quiet hours.
+   * Step 7 replaced "bank events bypass quiet hours" with this test:
+   * a commitment at risk with less than L left after 07:00. Default: false.
+   */
+  readonly isUrgent?: (input: { message: QueueMessage; now: string }) => boolean;
   /** Hold a notification until quiet hours end instead of sending it now. */
   readonly holdNotification?: (input: {
     orgId: string;
     sourceEventId: string;
     tasks: Array<{ task: AmbientTask; revision: TaskRevision }>;
     until: string;
+    detectedAt: string;
   }) => void;
   readonly report?: (input: { orgId: string; message: string; day: string }) => void;
 }
@@ -295,9 +302,9 @@ export async function processQueueMessage(
       context?.tz !== undefined && context.quietHours !== undefined
         ? isQuiet(localParts(now, context.tz), context.quietHours)
         : false;
-    // The envelope promises "urgent payment alerts still reach you": bank
-    // rows are the payment alerts, everything else holds until quiet ends.
-    const urgent = message.source === "bank";
+    // Urgency is code's call (commitment at risk and little time left), never
+    // the message's source or a word in it: a supplier writing URGENT is data.
+    const urgent = deps.isUrgent?.({ message, now }) === true;
     if (quiet && !urgent && context?.tz !== undefined && context.quietHours !== undefined && deps.holdNotification) {
       deferredUntil = quietEndsAt(now, context.tz, context.quietHours);
       deps.holdNotification({
@@ -305,6 +312,7 @@ export async function processQueueMessage(
         sourceEventId,
         tasks: touched,
         until: deferredUntil,
+        detectedAt: now,
       });
     } else {
       notified = true;
@@ -355,6 +363,9 @@ export class HeldNotifications {
       sourceEventId: string;
       tasks: Array<{ task: AmbientTask; revision: TaskRevision }>;
       until: string;
+      detectedAt: string;
+      /** The held item escalates here even if no new event arrives. */
+      escalateAt?: string;
     }
   >();
 
@@ -363,6 +374,8 @@ export class HeldNotifications {
     sourceEventId: string;
     tasks: Array<{ task: AmbientTask; revision: TaskRevision }>;
     until: string;
+    detectedAt: string;
+    escalateAt?: string;
   }): void {
     const key = `${input.orgId}\u0000${input.sourceEventId}`;
     if (!this.held.has(key)) this.held.set(key, input);
@@ -372,22 +385,36 @@ export class HeldNotifications {
     return this.held.size;
   }
 
-  /** Send everything whose quiet window has ended; returns how many went out. */
+  /**
+   * Send everything that is due: the quiet window ended, or the item reached
+   * its escalate_at (deadline - L) and goes out early, still marked with the
+   * time it was detected. Returns how many went out.
+   */
   async flushDue(
     now: string,
     notify: (input: {
       orgId: string;
       sourceEventId: string;
       tasks: Array<{ task: AmbientTask; revision: TaskRevision }>;
+      detectedAt: string;
+      releasedBecause: "quiet-hours-ended" | "escalated";
     }) => void,
     markNotified?: (input: { orgId: string; taskId: string; revision: number; at: string }) => Promise<void>,
   ): Promise<number> {
     const nowMs = Date.parse(now);
     let flushed = 0;
     for (const [key, entry] of [...this.held]) {
-      if (nowMs < Date.parse(entry.until)) continue;
+      const escalated =
+        entry.escalateAt !== undefined && nowMs >= Date.parse(entry.escalateAt);
+      if (!escalated && nowMs < Date.parse(entry.until)) continue;
       this.held.delete(key);
-      notify({ orgId: entry.orgId, sourceEventId: entry.sourceEventId, tasks: entry.tasks });
+      notify({
+        orgId: entry.orgId,
+        sourceEventId: entry.sourceEventId,
+        tasks: entry.tasks,
+        detectedAt: entry.detectedAt,
+        releasedBecause: escalated ? "escalated" : "quiet-hours-ended",
+      });
       if (markNotified) {
         for (const item of entry.tasks) {
           await markNotified({

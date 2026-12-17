@@ -45,6 +45,8 @@ interface Case {
   // intake
   deliveries?: Delivery[];
   dutyContext?: { tz?: string; quietHours?: QuietHours };
+  /** Code judges the event urgent (the step-7 test); default false. */
+  urgent?: boolean;
   flushAt?: string[];
   expect: Record<string, unknown>;
 }
@@ -94,6 +96,7 @@ async function runIntake(c: Case): Promise<IntakeRun> {
     lease: new MemoryLeaseStore(),
     records,
     actionKeys: new MemoryActionKeyStore(),
+    isUrgent: () => c.urgent === true,
     runDuty: async () => {
       modelCalls += 1;
     },
@@ -109,6 +112,7 @@ async function runIntake(c: Case): Promise<IntakeRun> {
             sourceEventId: string;
             tasks: Parameters<typeof held.hold>[0]["tasks"];
             until: string;
+            detectedAt: string;
           }) => {
             deferred += 1;
             deferredUntil = input.until;

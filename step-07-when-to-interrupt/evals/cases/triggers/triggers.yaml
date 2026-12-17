@@ -153,7 +153,7 @@ cases:
       flushed: [0, 1]
       notifications: 1
 
-  - id: payment-alert-reaches-through-quiet-hours
+  - id: bank-alert-is-held-through-quiet-hours-by-default
     kind: intake
     deliveries:
       - now: "2027-03-03T17:30:00Z" # 22:30 PKT, quiet
@@ -166,6 +166,37 @@ cases:
           bank:
             reference: "TXN-9931"
             rowId: "row-9931"
+            amountMinor: 6000000
+            payee: "Oven Repair Co"
+            date: "2027-03-03"
+    dutyContext:
+      tz: Asia/Karachi
+      quietHours: { start: "22:00", end: "07:00" }
+    flushAt: ["2027-03-04T02:00:00Z"]
+    expect:
+      statuses: [processed]
+      tasksOpened: 1
+      notifiedNow: 0
+      deferred: 1
+      deferredUntil: "2027-03-04T02:00:00.000Z"
+      modelCalls: 1
+      flushed: [1]
+      notifications: 1
+
+  - id: bank-alert-breaks-quiet-hours-only-when-code-says-urgent
+    kind: intake
+    urgent: true
+    deliveries:
+      - now: "2027-03-03T17:30:00Z" # 22:30 PKT, quiet
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: bank
+          deliveredAt: "2027-03-03T17:30:00Z"
+          bank:
+            reference: "TXN-9932"
+            rowId: "row-9932"
             amountMinor: 6000000
             payee: "Oven Repair Co"
             date: "2027-03-03"
