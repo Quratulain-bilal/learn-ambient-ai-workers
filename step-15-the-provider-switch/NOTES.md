@@ -12,3 +12,7 @@
 | `keys` + `switch` suites | 19 cases / 23 tests pass; report in `evals/cases/switch/REPORT.md` |
 | Trace | `trace.png` from `scripts/make-switch-trace.ts`: one checkpoint hash for both providers, no markers, A built 1, B refused 1 / built 0, B constructor never ran |
 | Full suite | typecheck pass; **1168 tests pass, 3 skipped**; GATE PASSED |
+
+## Defence 3
+
+Defence 3 (milestone 3) video: recorded draft at `D:\ambient_ai_workers\defence-3\defence-3.mp4` (slides + synthesized voice-over, 2026-12-17). Link pending: I upload it and paste the URL here.
