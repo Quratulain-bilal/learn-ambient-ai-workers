@@ -15,3 +15,17 @@
 | `computer` suite | 24 cases / 26 tests pass (report in `evals/cases/computer/REPORT.md`) |
 | Between wakes | the table is in `ARCHITECTURE.md` |
 | Drills | `reports/computer-drills@v1.yaml` + `trace.png`: restart drill same workbook hash; idle drill 10 minutes billed |
+
+## Practice questions
+
+Score: 12/12 - all twelve answered without AI, then checked against the step's answer key.
+
+## Reflection
+
+This step was about a machine I do not own and cannot see, so almost everything came down to one question: what do I actually believe versus what do I hope? I wrote "andaza" next to every number, and the drills count minutes, not rupees, because I don't know the rate. That honesty felt uncomfortable at first - a cost table with no money in it - but it is the only version that would not be a lie.
+
+The best idea I got from the challenge was the machine lifetime limit. I had been thinking of limits per run, and the question made me see that a background process could keep resetting "idle" forever: the run ends, the machine lives. So there are three layers now, and the one I trust most is the dumbest: the machine's absolute age.
+
+The workbook checks were where I kept finding how easy it is to believe a number. Totals matching is the weakest check there is - two wrong rows in opposite directions cancel out - so the Worker re-reads every row's amount from its own source with its own small reader. Writing that reader as deliberately separate code, and refusing a "PDF page 3" style location, felt like the difference between checking and pretending to check.
+
+What I will learn next on my own: real Containers billing and the Sandbox SDK's idle semantics - I built against my own reading of them - and how R2 manifests behave when a file is written halfway.
