@@ -67,3 +67,8 @@ it is handled.
 | Idle cost per tenant per day | from the week above: **1.4 ms** of code time a day (10 ms / 7) and **1 brief run** a day - no source event reaches a model on a quiet day. Recorded in `benchmarks/product/2026-12-17-duplicates.md` and in the model rows' notes |
 | Dead-letter queue | consumer `ambient-step-06-source-events` sets `max_retries: 3` and `dead_letter_queue: ambient-step-06-source-events-dlq` (`wrangler.jsonc`) |
 | Cross-tenant queue | `test/triggers/cross-tenant.test.ts` 2/2: Crescent Sweets' identical-looking email opens its own task, and a message whose tenant does not match its source acts only on the tenant it names |
+
+## Practice questions
+
+Score: 13/13 - all thirteen answered without AI, then checked against the step's answer key.
+
