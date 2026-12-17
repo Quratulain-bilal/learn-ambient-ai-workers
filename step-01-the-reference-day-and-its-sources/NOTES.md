@@ -118,3 +118,8 @@ Sab se mushkil baat ye thi ke real model ke level-0 answers record kiye to 8 mei
 **3. Aage kya khud seekhungi?**
 
 Sab se pehle source-down visibility, kyunke Nadia ne OUTCOME.md review karke saaf kaha ke agar koi source kat jaye to usi din bataya jaye, aur khamoshi "sab theek hai" jaisi na lage. Mujhe seekhna hai ke worker ka rukna ya source ka kat jana kaise detect aur announce hota hai, aur brief mein "ye cheez abhi nahi dekhi ja rahi" kaise likha jaye. Doosra, structured outputs, taake amounts aur source IDs model ke likhne par nahi, balki code ke bharne par chalein, aur exactness ke failures khatam hon. Teesra, agle step ka topic jo bhi aaye, usay isi tarah dekhungi: pehle key aur rules likhna, phir worker chalana, phir haath se paisay ka check karna.
+
+## Practice questions
+
+Score: 12/12 - all twelve answered without AI, then checked against the step's answer key.
+
