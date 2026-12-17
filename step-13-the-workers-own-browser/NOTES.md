@@ -9,4 +9,14 @@
 ## Results
 
 
-## Results
+## Results| Allow-list | `src/browser/session.ts` - the list in the session, every redirect hop checked, empty by default |
+| Statement checks | `src/browser/statement.ts` - region-only extraction, labels not positions, exact period, record chain, totals row, layout fingerprint (a redesign is an item), quiet only on positive match |
+| Sign-in boundary | `src/browser/signin.ts` - one function types the vault credential, fixed-enum errors, the page's echo never returned |
+| Submit | `src/browser/submit.ts` - approval bound to revision and action hash, portal state first, idempotency key |
+| Take-over | `src/browser/handover.ts` - tap-to-start, window = min(constant, OTP expiry - margin), hand-back recorded as the named person, expiry closes the session and revokes the link |
+| Browser files | `fixtures/browser/*` - one per company; Sunrise may submit, Crescent may not; tested |
+| `browser` suite | 23 cases / 24 tests pass (report in `evals/cases/browser/REPORT.md`) + 3 browser-file tests |
+| Stand-in portal | `sources/src/portal.ts` - statement, redesigned (passing and failing), injection page, echoing login, OTP page; simulation evidence |
+| Drills | `reports/browser-drills@v1.yaml` - take-over / lost-session / redesign, each with its label and limit |
+| Trace | `trace.png` from `scripts/make-browser-trace.ts` (matching = quiet, difference = item, redesign = item, injection outside region = quiet) |
+| Full suite | typecheck pass; **1116 tests pass, 3 skipped**; GATE PASSED |

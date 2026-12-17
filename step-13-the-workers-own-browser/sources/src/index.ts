@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
 import { bankTransactions, calendarList, documentsRead, mailSearch } from "./tools";
+import { portalPage, portalPost } from "./portal";
 
 type Env = { TENANT_TOKENS?: string };
 
@@ -44,6 +45,21 @@ const readOnly = {
 
 export default {
   fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    // The stand-in portal (step 13) comes first: it serves HTML pages, and
+    // everything else is the MCP sources. Simulation evidence only.
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/portal/")) {
+      const page = url.pathname.replace("/portal/", "");
+      const tenant = url.searchParams.get("tenant") ?? "";
+      if (request.method === "POST") {
+        return Promise.resolve(portalPost(page, tenant, new URLSearchParams(request.method === "POST" ? "\u0026" : "")))
+          .then(async () => {
+            const form = new URLSearchParams(await request.text());
+            return portalPost(page, tenant, form);
+          });
+      }
+      return Promise.resolve(portalPage(page, tenant));
+    }
     const tenant = tenantFor(request, env);
     const now = simulatedNow(request);
     const handler = createMcpHandler(() => {
