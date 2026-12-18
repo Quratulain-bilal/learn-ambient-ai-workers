@@ -21,8 +21,14 @@ the evidence that exists - and left empty where it does not.
    documented only.
 6. **What if inference costs double?** The stress multiplier (2x) in the price
    rule: contribution rechecked at the doubled cost, `estimated`.
-7. **How many customers to break even?** **Unavailable.** The fixed costs
-   (hosting, monitoring, support, my own time) are not in this repo's records.
+7. **How many customers to break even?** **Unavailable as a number - it is
+   the formula waiting for its inputs.** Break-even = fixed costs per month
+   divided by contribution per customer. Fixed costs (hosting, monitoring,
+   support, my own time) are not in this repo's records, and the contribution
+   (0.75 dollars a month at 3x with the 2-dollar placeholder price) moves with
+   the real workload. The shape, labelled an estimate: at 50 dollars a month
+   fixed it is 67 shops, at 500 dollars it is 667 - neither is a result, only
+   what the division gives once the inputs are real.
 8. **Would a real customer keep paying after the pilot?** **Unavailable.** The
    pilot has not run; `PILOT.md` says what it would measure.
 
