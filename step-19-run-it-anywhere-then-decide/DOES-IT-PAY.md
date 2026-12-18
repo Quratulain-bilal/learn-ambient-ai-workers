@@ -21,26 +21,28 @@ the evidence that exists - and left empty where it does not.
    documented only.
 6. **What if inference costs double?** The stress multiplier (2x) in the price
    rule: contribution rechecked at the doubled cost, `estimated`.
-7. **How many customers to break even?** **Unavailable as a number - it is
-   the formula waiting for its inputs.** Break-even = fixed costs per month
-   divided by contribution per customer. Fixed costs (hosting, monitoring,
-   support, my own time) are not in this repo's records, and the contribution
-   (0.75 dollars a month at 3x with the 2-dollar placeholder price) moves with
-   the real workload. The shape, labelled an estimate: at 50 dollars a month
-   fixed it is 67 shops, at 500 dollars it is 667 - neither is a result, only
-   what the division gives once the inputs are real.
+7. **How many customers to break even?** Break-even = fixed costs per month
+   divided by contribution per customer, on the numbers we have. Fixed costs
+   (`estimate`): hosting 0 dollars (Cloudflare and Neon run on their free
+   plans), plus support and my own time - 4 hours a month at 2,000 PKR an
+   hour = 8,000 PKR a month. At an assumed 280 PKR per dollar that is about
+   28.6 dollars a month. Contribution per shop (`estimated`, $2 placeholder
+   price): 0.90 at 1x, 0.75 at 3x, 0.65 at 10x. So break-even is about **32
+   shops at 1x, 39 at 3x, 45 at 10x**. Every input is an estimate: the
+   hosting cost is real (free plans) but the price and the workload are
+   placeholders until the pilot.
 8. **Would a real customer keep paying after the pilot?** **Unavailable.** The
    pilot has not run; `PILOT.md` says what it would measure.
 
-Count: 2 answers with record-backed content, 3 estimated or partially
-estimated, 3 unavailable - each with its reason.
+Count: 2 answers with record-backed content, 4 estimated (hosting is free,
+the rest estimates), 2 unavailable - each with its reason.
 
 ## The doubled-price margin
 
 At twice the model prices the margin at 3x shrinks by the task cost share. The
 price rule already demands contribution at the stress cost, so the plan that
 passes it survives the doubling by construction - but on `estimated` numbers
-only. Break-even is not computed: the fixed costs are unknown.
+only. Break-even is about 39 shops at 3x (question 7), on estimates.
 
 ## The verdict the numbers support
 
