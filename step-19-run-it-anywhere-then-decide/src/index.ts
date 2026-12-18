@@ -601,6 +601,14 @@ export default {
       return handleRegister(request, oauthStoreFor(env));
     }
     if (url.pathname === "/authorize") {
+      // No web session yet: send the person to sign in, and back here after.
+      // The connector's window shows this page, so it must carry the form.
+      if (request.method === "GET" && !(await sessionFromRequest(request, env))) {
+        return Response.redirect(
+          `${url.origin}/sign-in?next=${encodeURIComponent(url.pathname + url.search)}`,
+          302,
+        );
+      }
       return handleAuthorize(request, oauthStoreFor(env), env, async (companyId, userId) => {
         const resolved = await resolveTenant(
           { userId, activeCompanyId: companyId },
@@ -922,7 +930,8 @@ export default {
       return env.AUTH_STORE.get(env.AUTH_STORE.idFromName("auth")).fetch(request);
     }
     if (url.pathname === "/sign-in" && request.method === "GET") {
-      return new Response(signInHtml(), {
+      const next = url.searchParams.get("next");
+      return new Response(signInHtml(next ?? undefined), {
         headers: { "content-type": "text/html; charset=utf-8" },
       });
     }
@@ -935,6 +944,9 @@ export default {
       const form = await request.formData();
       const email = String(form.get("email") ?? "");
       const password = String(form.get("password") ?? "");
+      const rawNext = String(form.get("next") ?? "/");
+      // Only a path on this site: never an open redirect.
+      const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
       const auth = env.AUTH_STORE.get(env.AUTH_STORE.idFromName("auth"));
       const internal = await auth.fetch(
         new Request(`${url.origin}/api/auth/sign-in/email`, {
@@ -953,7 +965,7 @@ export default {
           headers: { "content-type": "text/html; charset=utf-8" },
         });
       }
-      const headers = new Headers({ location: "/" });
+      const headers = new Headers({ location: next });
       for (const cookie of internal.headers.getSetCookie()) headers.append("set-cookie", cookie);
       return new Response(null, { status: 303, headers });
     }

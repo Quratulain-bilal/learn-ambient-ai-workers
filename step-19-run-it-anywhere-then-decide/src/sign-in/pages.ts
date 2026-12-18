@@ -4,7 +4,7 @@
  * the session is a cookie, and the API and MCP connector accept it.
  */
 
-export function signInHtml(): string {
+export function signInHtml(next?: string): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -65,6 +65,7 @@ export function signInHtml(): string {
     <!-- Server-rendered first: works even where inline scripts do not run
          (some connector sign-in windows); the script below enhances it. -->
     <form method="post" action="/sign-in">
+      ${next ? `<input type="hidden" name="next" value="${next.replace(/"/g, "&quot;")}">` : ""}
       <label for="email">Email</label>
       <input id="email" name="email" type="email" autocomplete="email" required>
       <label for="password">Password</label>
