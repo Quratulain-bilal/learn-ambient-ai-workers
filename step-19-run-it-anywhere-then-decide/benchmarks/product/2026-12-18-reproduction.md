@@ -2,11 +2,10 @@
 
 Recorded 18 December 2026. Zubaisha ran the step from the fork alone, on her
 own clone and account. This is a suite-level reproduction, not a matched
-product comparison: the measures below are the ones a reproduction can
-produce, and the interaction measures are marked unavailable with the reason.
+product comparison: the interaction measures are unavailable with their
+reasons, and the raw suite result is kept in `reports/reproduction@v1.yaml`.
 
 ```yaml
-record: product-benchmark
 scenario: classmate-reproduction
 scenarioVersion: run-it@v1
 keyVersion: reference-day@v2
@@ -17,24 +16,21 @@ authority:
   - read the synthetic sources
   - run the tests; nothing sent, nothing paid
 date: 2026-12-18
-region: PK
 plan: her own Cloudflare and Neon accounts
-versions: {}
+region: PK
 connectors:
   - none (the suites are code-scored, no provider key)
 rawOutput: reports/reproduction@v1.yaml
 measures:
   acceptance:
-    label: measured
-    value: "the commands she ran all pass: npm install, typecheck, vitest, gate"
-    by: Zubaisha
+    label: unavailable
+    note: "a suite reproduction, not a task run: no tasks were accepted or rejected"
   accuracy:
-    label: measured
-    value: "121 of 124 suites match; 0 failed (1214 passed, 3 skipped)"
-    by: Zubaisha
+    label: unavailable
+    note: "the benchmark's accuracy counts defects in task outputs; the suite result is in the raw output (121 of 124 suites match, 0 failed)"
   alertPrecision:
     label: unavailable
-    note: "not an interaction run: no alerts or owner sessions in a suite reproduction"
+    note: "not an interaction run: no alerts or owner sessions"
   alertRecall:
     label: unavailable
     note: "same reason"
@@ -43,18 +39,14 @@ measures:
     note: "same reason"
   reviewMinutes:
     label: unavailable
-    note: "not timed by her, so no number is claimed"
+    note: "not timed, so no number is claimed"
   costPerAcceptedTask:
     label: unavailable
     note: "her own account; no cost recorded"
-  crossTenant:
-    label: measured
-    value: "included in her full-suite run and passing"
-    by: Zubaisha
 gap: a deployment in her own account and the live hosted/BYOK modes were not part of the reproduction
 owner: Quratulain-bilal
-nextAction: keep the live modes documented in RUN-IT.md and evals/report.md; re-run the reproduction after any suite changes
-decision: accepted as measured evidence - the step runs from the fork alone
+nextAction: re-run the reproduction after any suite changes; the live modes stay documented in RUN-IT.md
+decision: accepted as evidence that the step runs from the fork alone
 ```
 
 Her own words and the raw commands are kept in `reports/reproduction@v1.yaml`.

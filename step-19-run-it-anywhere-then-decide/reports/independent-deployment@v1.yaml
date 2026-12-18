@@ -1,0 +1,45 @@
+# Independent deployment - attempt
+
+Zubaisha's record, 18 December 2026, given back as she wrote it. It is an
+attempt, not a deployment: no Cloudflare login, no Neon or OpenAI credentials
+in her workspace, so nothing was deployed. The gate failure she hit was in
+this repo's own benchmark record (a format error, fixed on 19 December 2026);
+her blocked vitest run was her environment (the AI binding needs Cloudflare
+auth for its remote proxy) - the same suite passed with a temporary config
+that omitted the binding.
+
+```yaml
+record: independent-deployment
+date: "2026-12-18"
+status: incomplete
+intended_deployer: Zubaisha
+deployed_by: null
+deployment_url: null
+source: Quratulain-bilal/learn-ambient-ai-workers
+branch: main
+commit: "3ce32c1887a099adc1191428ffcb77f9739ffa8a"
+tag: step-19-done
+commands:
+  - { command: npm install, result: PASS }
+  - { command: npm run typecheck, result: PASS }
+  - command: npx vitest run --maxWorkers=2
+    result: BLOCKED
+    detail: "No tests executed. 125 worker startup errors. Cloudflare remote proxy authentication failed."
+  - command: npx vitest run --maxWorkers=2 --config vitest.offline.config.ts
+    result: PASS
+    detail: "1215 passed, 3 skipped. Temporary config omitted the AI binding. Worker export analysis emitted access warnings."
+  - command: npm run gate
+    result: FAIL
+    detail: "benchmarks/product/2026-12-18-reproduction.md has string acceptance and accuracy values where numbers are required, plus unsupported keys by, crossTenant, record and versions."
+  - { command: npm run deploy, result: NOT_RUN }
+  - { command: MCP tool call (get_close_status), result: NOT_RUN }
+not_run:
+  - GitHub fork and Pull origin
+  - Neon project setup and .dev.vars
+  - Cloudflare login, queue creation and secret updates
+  - Deployment and cron verification
+  - Sign-in HTTP check, sign-up and company creation
+  - MCP get_close_status
+not_run_reason: "Fork access unavailable. Cloudflare CLI reported no login. Neon and OpenAI credentials unavailable in this workspace."
+label: partial local checks by Codex
+```

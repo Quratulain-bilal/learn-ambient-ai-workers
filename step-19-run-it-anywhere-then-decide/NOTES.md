@@ -33,6 +33,7 @@
 | Defence 4 video (2026-12-18) | 3:03, 1280x720, h264+aac - https://drive.google.com/file/d/1K-OQbXKT6SHUGYQzDluiYluSjQszMeSv/view?usp=sharing |
 | Evals in the three modes (2026-12-18) | `evals/report.md`: hosted = full suite locally + the deployed worker live through the MCP connector; BYOK = the `keys`/`switch` suites, no live customer-key session; independent = Zubaisha's reproduction. Cross-tenant: 27 tests pass locally and were included in her run; a live cross-tenant run against a deployment is not possible (the tests run the Worker in-process) |
 | Benchmark record - reproduction (2026-12-18) | `benchmarks/product/2026-12-18-reproduction.md` - the classmate reproduction as a product record (measured, by Zubaisha; interaction measures unavailable with reasons) |
+| Independent deployment attempt (2026-12-18) | Zubaisha: no Cloudflare login, no Neon or OpenAI credentials in her workspace - nothing deployed (record: `reports/independent-deployment@v1.yaml`). Her vitest run was blocked by her environment (the AI binding's remote proxy needs Cloudflare auth); with the binding omitted the suite passed: 1215 passed, 3 skipped. Her gate run failed on this repo's product-record format (string values, unsupported keys) - fixed: the record now follows the schema and `npm run gate` passes |
 
 ## Practice questions
 
