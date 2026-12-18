@@ -25,16 +25,18 @@ pilot: a new protocol and a new consent. The pilot comes after the bootcamp
 - **Legal review** by an informed person (lawyer or accountant) before the
   pilot - not my decision.
 
-## The window (written now)
+## The scope and the window (written now)
 
-- **Window = 7 days**, with at least **20 accepted tasks** and **2 customers**.
-  Below that a window is "not enough evidence": it never counts as a pass, and
-  only hard (safety) triggers apply. If the numbers cannot be reached, the
-  window becomes 14 days - decided before the pilot, not during.
+- **Pilot scope = four weeks and twenty consenting shops** (the brief's scope:
+  twenty consenting shops, four weeks). Each shop is checked separately; one
+  shop above a threshold is its own flag and item, never averaged away.
+- **The check window = 7 days** (reviewed weekly, four times over the four
+  weeks), with at least **20 accepted tasks** in it. Below that a window is
+  "not enough evidence": it never counts as a pass, and only hard (safety)
+  triggers apply. If the numbers cannot be reached, the window becomes 14 days
+  - decided before the pilot, not during.
 - An outlier is **labelled, never removed**: it stays in the count.
-- Each customer is checked separately as well as the window's aggregate; a
-  customer above the threshold is its own flag and item.
-- The window passes only when every customer is inside the limit - or the
+- The window passes only when every shop is inside the limit - or the
   reason is recorded and a second person has seen it. "A reason was found" is
   not an auto-pass.
 

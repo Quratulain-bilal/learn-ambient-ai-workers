@@ -34,3 +34,12 @@ label: measured (by Zubaisha, reported by her)
 Her own words: "121 of 124 suites match (pass hue) - koi failed suite nahi... Na chal sake: 3 live suites... Iske alava live deployment modes, classmate reproduction, pilot aur defence video bhi nahi chalate - ye repo mein documented gaps hain."
 
 This is the reproduction record the protocol asks for: someone else ran it, and what she could not run is listed, not hidden.
+
+## Reconciliation (19 December 2026)
+
+Her run was on commit `3ce32c1` and said 1214 passed, 3 skipped. The final
+commit was re-run here on 19 December 2026: **1215 passed, 3 skipped, 0
+failed** (and `npm run gate` passes). The difference is one test: the
+connector-identity regression test was added after her run. The independent
+deployment record (`reports/independent-deployment@v1.yaml`) says 1215
+passed offline - the same final-commit count, not a contradiction.
