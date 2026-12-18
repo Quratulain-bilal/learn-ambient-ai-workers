@@ -32,9 +32,13 @@ suite:
     result: PASS
     detail: "1215 passed, 3 skipped"
   label: measured (by Zubaisha, reported by her)
+final_commit_rerun:
+  ran_by: Quratulain (this record's author - not Zubaisha)
+  result: "1215 passed, 3 skipped, 0 failed; npm run gate passes"
+  note: "the same count as her offline run, on the current commit"
 not_given:
-  - the install, typecheck and gate results on the final commit
-not_given_reason: "not sent; her earlier run's results (on the previous commit) are in the history below - the gate failure there was this repo's record format, fixed since"
+  - the install, typecheck and gate results on the final commit, from Zubaisha herself
+not_given_reason: "not sent by her; the rerun above is the author's, clearly labelled, and is not her reproduction"
 label: measured (the URL check, from here); her deployment reported by her
 ```
 
