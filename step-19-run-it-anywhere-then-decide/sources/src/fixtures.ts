@@ -1,18 +1,14 @@
 import { parse } from "yaml";
 import { Timeline } from "../../src/contracts/fixtures";
+import manifest from "./fixture-manifest.json";
 
 type TimelineType = ReturnType<typeof Timeline.parse>;
 
-// Every fixture file, as raw text, bundled at build time (no filesystem in Workers).
-const loaded = import.meta.glob("../../fixtures/**/*", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
-
-const files = new Map(
-  Object.entries(loaded).map(([path, text]) => [path.replace(/^\.\.\/\.\.\//, ""), text]),
-);
+// Every fixture file, as raw text, bundled at build time (no filesystem in
+// Workers). A generated JSON manifest replaces import.meta.glob, which the
+// deploy build left untransformed. Regenerate with `npm run fixtures:manifest`
+// (or automatically: it is the `predeploy` script).
+const files = new Map(Object.entries(manifest as Record<string, string>));
 
 /** Every scenario timeline in the repo, with its folder. */
 function timelines(): { dir: string; timeline: TimelineType }[] {

@@ -8,7 +8,9 @@
                 },
     "scripts":  {
                     "dev":  "cf dev",
-                    "deploy":  "cf deploy",
+                    "fixtures:manifest": "node scripts/make-sources-manifest.mjs",
+    "predeploy": "node scripts/make-sources-manifest.mjs",
+    "deploy":  "cf deploy",
                     "deploy:staging":  "cf deploy --mode staging",
                     "test":  "vitest run",
                     "test:watch":  "vitest",
