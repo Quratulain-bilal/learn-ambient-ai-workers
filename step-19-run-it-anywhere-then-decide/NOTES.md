@@ -30,7 +30,7 @@
 | Blind sample - deployed vs Duet (2026-12-18) | `blind-sample/pairs-deployed/` - 7 pairs (deployed worker vs Claude Duet), masked, A/B flipped from seed 13; key sealed (`blind-sample-key-deployed.json`, gitignored), hash committed: `446003ad...`. Ready for scoring per `blind-sample/pairs-deployed/README.md` |
 | Identity fix (2026-12-18) | `identity_missing` root cause: OAuth bearer path never loaded membership from the persistent AuthStore DO - only the isolate's memory store (populated by web sign-in). Fixed: `AuthStoreDO.grantRole()` re-reads membership from the auth store on every token use; door's `recheckAuthority` now checks the same membership store the tenant module uses. Regression test: `test/oauth/connector-identity.test.ts` (fails without fix, passes with). Deployed. |
 | Authority fix (2026-12-18) | `authority_failed` root cause: fake adapter's `recheckAuthority` checked its own in-memory member map (only `slice-owner` seeded). Fixed: `createFakeDoor` accepts an optional `hasMember` callback; `index.ts` passes `membershipStore.get` so the door checks the same store the tenant module resolves from. Deployed. |
-| Defence 4 video (2026-12-18) | Assembled from segments: `D:\ambient_ai_workers\defence-4\defence-4.mp4` (3:03, 1280x720, h264+aac). |
+| Defence 4 video (2026-12-18) | 3:03, 1280x720, h264+aac - https://drive.google.com/file/d/1K-OQbXKT6SHUGYQzDluiYluSjQszMeSv/view?usp=sharing |
 
 ## Practice questions
 
