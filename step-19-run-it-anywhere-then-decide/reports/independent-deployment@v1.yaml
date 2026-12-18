@@ -24,9 +24,17 @@ mcp_tool_call:
   output: "Close for 2026-10: not_started"
   label: measured (by Zubaisha on her deployment, reported by her)
   matches: "the same output our own deployment gives for a fresh company"
+suite:
+  standard_run:
+    result: BLOCKED
+    detail: "125 startup errors, no tests executed - Cloudflare auth/filesystem restrictions in her environment"
+  offline_run:
+    result: PASS
+    detail: "1215 passed, 3 skipped"
+  label: measured (by Zubaisha, reported by her)
 not_given:
-  - the commands run in her workspace (install, typecheck, suite, gate)
-not_given_reason: "not sent with the link; nothing is filled in from a guess"
+  - the install, typecheck and gate results on the final commit
+not_given_reason: "not sent; her earlier run's results (on the previous commit) are in the history below - the gate failure there was this repo's record format, fixed since"
 label: measured (the URL check, from here); her deployment reported by her
 ```
 
