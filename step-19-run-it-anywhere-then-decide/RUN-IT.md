@@ -9,9 +9,9 @@ step by step in this repo. Node 24, `npm install` in the step folder.
 
 | Mode | What it means | State here |
 | --- | --- | --- |
-| **Hosted** | Ledger Desk's account and keys run it | code path from the platform keys; not deployed in this session |
-| **Bring your own key** | The customer's key, from the vault, per company | code path from `src/models/customer-keys.ts`; not run live here |
-| **Independent deployment** | Somebody else's account | needs the Cloudflare account and a deployment; not run here |
+| **Hosted** | Ledger Desk's account and keys run it | deployed: https://ambient-step-19-worker.cloud-afternoon.workers.dev; exercised live through the MCP connector (7 tasks) |
+| **Bring your own key** | The customer's key, from the vault, per company | code path from `src/models/customer-keys.ts`; covered by the `keys` and `switch` suites; not run live (no customer key in this session) |
+| **Independent deployment** | Somebody else's account | the suites were reproduced by Zubaisha on her own account (`reports/reproduction@v1.yaml`); a deployment in her account was not done |
 
 ## Reproduce it (classmate, without me)
 

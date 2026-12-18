@@ -31,6 +31,8 @@
 | Identity fix (2026-12-18) | `identity_missing` root cause: OAuth bearer path never loaded membership from the persistent AuthStore DO - only the isolate's memory store (populated by web sign-in). Fixed: `AuthStoreDO.grantRole()` re-reads membership from the auth store on every token use; door's `recheckAuthority` now checks the same membership store the tenant module uses. Regression test: `test/oauth/connector-identity.test.ts` (fails without fix, passes with). Deployed. |
 | Authority fix (2026-12-18) | `authority_failed` root cause: fake adapter's `recheckAuthority` checked its own in-memory member map (only `slice-owner` seeded). Fixed: `createFakeDoor` accepts an optional `hasMember` callback; `index.ts` passes `membershipStore.get` so the door checks the same store the tenant module resolves from. Deployed. |
 | Defence 4 video (2026-12-18) | 3:03, 1280x720, h264+aac - https://drive.google.com/file/d/1K-OQbXKT6SHUGYQzDluiYluSjQszMeSv/view?usp=sharing |
+| Evals in the three modes (2026-12-18) | `evals/report.md`: hosted = full suite locally + the deployed worker live through the MCP connector; BYOK = the `keys`/`switch` suites, no live customer-key session; independent = Zubaisha's reproduction. Cross-tenant: 27 tests pass locally and were included in her run; a live cross-tenant run against a deployment is not possible (the tests run the Worker in-process) |
+| Benchmark record - reproduction (2026-12-18) | `benchmarks/product/2026-12-18-reproduction.md` - the classmate reproduction as a product record (measured, by Zubaisha; interaction measures unavailable with reasons) |
 
 ## Practice questions
 
