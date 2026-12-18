@@ -61,7 +61,17 @@ export function signInHtml(): string {
 <main class="card">
   <h1>Ledger Desk</h1>
   <p class="sub">Bookkeeping and the monthly close for small businesses.</p>
-  <div id="view">Loading…</div>
+  <div id="view">
+    <!-- Server-rendered first: works even where inline scripts do not run
+         (some connector sign-in windows); the script below enhances it. -->
+    <form method="post" action="/sign-in">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" minlength="8" required>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+  </div>
 </main>
 <footer>
   <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/support">Support</a>

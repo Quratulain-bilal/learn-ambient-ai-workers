@@ -926,6 +926,37 @@ export default {
         headers: { "content-type": "text/html; charset=utf-8" },
       });
     }
+    if (url.pathname === "/sign-in" && request.method === "POST") {
+      // The no-JS path: a plain form post, relayed to the auth store, whose
+      // cookies come back on the redirect. The JS card uses the API directly.
+      if (!env.AUTH_STORE || !env.BETTER_AUTH_SECRET) {
+        return json(503, { error: "sign-in is not configured on this deployment" });
+      }
+      const form = await request.formData();
+      const email = String(form.get("email") ?? "");
+      const password = String(form.get("password") ?? "");
+      const auth = env.AUTH_STORE.get(env.AUTH_STORE.idFromName("auth"));
+      const internal = await auth.fetch(
+        new Request(`${url.origin}/api/auth/sign-in/email`, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            origin: url.origin,
+            ...(request.headers.get("cookie") ? { cookie: request.headers.get("cookie") as string } : {}),
+          },
+          body: JSON.stringify({ email, password }),
+        }),
+      );
+      if (!internal.ok) {
+        return new Response(signInHtml(), {
+          status: 401,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      }
+      const headers = new Headers({ location: "/" });
+      for (const cookie of internal.headers.getSetCookie()) headers.append("set-cookie", cookie);
+      return new Response(null, { status: 303, headers });
+    }
     if (url.pathname === "/" && request.method === "GET") {
       return Response.redirect(`${url.origin}/sign-in`, 302);
     }
