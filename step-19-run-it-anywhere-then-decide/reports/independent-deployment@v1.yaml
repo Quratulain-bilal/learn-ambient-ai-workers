@@ -6,9 +6,10 @@ Ledger Desk sign-in page.
 
 Her first record (18 December 2026, kept below for history) said the deployment
 could not be done - no Cloudflare login, no Neon or OpenAI credentials in her
-workspace at that time. The deployment link arrived afterwards. What is verified
-now is only the URL; the commands she ran on it and an MCP tool call are not in
-this record yet, so they are marked not given rather than filled in.
+workspace at that time. The deployment link arrived afterwards, and an MCP tool
+call on it returned "Close for 2026-10: not_started" - the same output our own
+deployment gives for a fresh company. The commands she ran in her workspace
+are not in this record, so they are marked not given rather than filled in.
 
 ```yaml
 record: independent-deployment
@@ -18,10 +19,14 @@ deployed_by: Zubaisha
 deployment_url: https://ambient-step-19-worker.mcp-step01.workers.dev
 verified_from_here:
   - "GET the URL: the Ledger Desk sign-in page is served"
+mcp_tool_call:
+  tool: get_close_status
+  output: "Close for 2026-10: not_started"
+  label: measured (by Zubaisha on her deployment, reported by her)
+  matches: "the same output our own deployment gives for a fresh company"
 not_given:
   - the commands run in her workspace (install, typecheck, suite, gate)
-  - an MCP tool call (get_close_status) on her deployment
-not_given_reason: "the link arrived without the run details; nothing is filled in from a guess"
+not_given_reason: "not sent with the link; nothing is filled in from a guess"
 label: measured (the URL check, from here); her deployment reported by her
 ```
 
