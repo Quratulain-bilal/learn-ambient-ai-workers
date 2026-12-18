@@ -31,3 +31,5 @@ only rows that sit on the floors.
 
 `npm run eval` ran 2026-12-16 on Groq direct: 3 passed, 7 failed, 0 errors
 (the promptfoo config still holds the step-02 supplies questions; see `run.md`).
+
+Investigated 19 December 2026: the live eval measured the two Groq models on the Academy's supplies questions (the copied step-02 config, see model-trial.yaml), not on this step's dates or money duties - so 3 of 10 says something about those models on that old question set, nothing about the step-4 code, whose suites pass 46/46 and 12/12. The numbers stay as measured; a meaningful re-run needs this step's questions in the config and a Groq key (not available now), and neither model is promoted on the old result.
