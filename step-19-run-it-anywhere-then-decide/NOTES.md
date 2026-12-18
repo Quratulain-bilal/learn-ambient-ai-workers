@@ -37,3 +37,6 @@ Ambient worker ka safar yahan khatam hota hai: ek worker jo apne duties, apne re
 ## Exam gate (the final readiness check)
 
 Not sat yet: the two full mocks (Full Mock A, then Full Mock B after it passes) and the booking decision are still pending - the gate is 94 of 125 on Mock A, then 100 of 125 on Mock B, no domain below 70%, then the decision written here. One lesson carried over from the Academy submission: the mocks must not be sat on the same day (the step asks for at least three days between them), and every document that reports them (a booking note, a sitting note) must agree with the other - a mismatch between two files cost marks there even when the sitting itself was honest.
+| Deployment (2026-12-18) | `ambient-step-19-worker` deployed: https://ambient-step-19-worker.cloud-afternoon.workers.dev (200, sign-in page). Queues created: `ambient-step-19-source-events` + `-dlq` |
+| Crons on the deployment | **Could not register**: the account is at the Workers Free limit of 5 cron triggers (from other projects). Needs the Workers Paid plan. The worker runs; scheduled duties would not fire |
+| Sources worker deploy | **Failed at runtime**: the deployed bundle leaves `import.meta.glob` untransformed ("(intermediate value).glob is not a function"). Open item: bundle a fixture manifest instead of glob for a deployed sources worker |
