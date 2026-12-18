@@ -2,6 +2,12 @@ import { cloudflareTest } from "@cloudflare/vitest-pool-workers";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  // The OAuth flow test takes about a second alone but over five under a
+  // full parallel run on a loaded machine; the 5s default made it flaky.
+  // A timeout is a cap, not a delay: passing runs are not slowed down.
+  test: {
+    testTimeout: 30000,
+  },
   plugins: [
     cloudflareTest({
       wrangler: { configPath: "./wrangler.jsonc" },
