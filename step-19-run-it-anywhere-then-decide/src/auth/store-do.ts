@@ -4,8 +4,10 @@ import {
   activeRole,
   createAuth,
   freshAuthDb,
+  orgRoleToRole,
   sessionFromAuth,
   type Auth,
+  type Role,
 } from "../auth.ts";
 
 export interface ResolvedAuthSession {
@@ -108,5 +110,25 @@ export class AuthStoreDO extends DurableObject<AuthStoreEnv> {
       await this.save();
       return null;
     }
+  }
+
+  /**
+   * Membership for an OAuth access token (the MCP connector). The grant
+   * names the company, but the role is re-read from the same member table
+   * sign-in writes - the isolate's memory store only sees web sign-ins that
+   * happened in that isolate, which is how a connector got
+   * `identity_missing` on a fresh isolate. Fail closed: no row, no role.
+   */
+  async grantRole(userId: string, companyId: string): Promise<Role | null> {
+    const db = await this.load();
+    const rows = (db.member ?? []) as Array<{
+      userId?: string;
+      organizationId?: string;
+      role?: string;
+    }>;
+    const hit = rows.find(
+      (m) => m.userId === userId && m.organizationId === companyId,
+    );
+    return hit ? orgRoleToRole(String(hit.role ?? "")) : null;
   }
 }

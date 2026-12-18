@@ -57,12 +57,15 @@ function buildPort(options: CreateDoorOptions): LedgerPort {
   }
 }
 
-/** Convenience: a test door on the fake adapter with a member registered. */
+/** Convenience: a test door on the fake adapter with a member registered.
+ * Pass `hasMember` in the live product so the door re-checks authority in
+ * the one membership store the tenant module uses, not a second copy. */
 export function createFakeDoor(
   company: { companyId: string; userId: string; role: TenantContext["role"] },
   controls?: Control[],
+  hasMember?: (companyId: string, userId: string) => Promise<boolean>,
 ): { door: DsorDoor; adapter: FakeLedgerAdapter } {
-  const adapter = new FakeLedgerAdapter();
+  const adapter = new FakeLedgerAdapter(hasMember);
   adapter.addMember(company.companyId, company.userId, company.role);
   const door = new DsorDoor({ port: adapter, controls });
   return { door, adapter };

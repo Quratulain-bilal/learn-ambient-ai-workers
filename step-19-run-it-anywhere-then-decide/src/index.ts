@@ -178,8 +178,10 @@ function currentDrafts(): DraftStore | undefined {
   return undefined;
 }
 
-/** Process-scoped stores for the slice; Neon tables replace them after step 20. */
-const membershipStore = new MemoryMembershipStore();
+/** Process-scoped stores for the slice; Neon tables replace them after step 20.
+ * Exported so the connector-identity test can forget a membership the way a
+ * fresh isolate would (it never saw the web sign-in that created it). */
+export const membershipStore = new MemoryMembershipStore();
 /**
  * OAuth clients, codes and tokens for the connector. In production OAuthStoreDO
  * (durable, shared by every isolate); memory is the local stand-in in tests.
@@ -202,6 +204,11 @@ const eventQueue = new MemoryEventQueue(eventLog);
 const sliceDoor = createFakeDoor(
   { companyId: "co-demo-shop", userId: "slice-owner", role: "owner" },
   defaultControls(() => false),
+  // The door re-checks authority in the same membership store the tenant
+  // module resolves from - one source, so a connector token and a web
+  // session are recognised alike and a removed member is refused here.
+  (companyId, userId) =>
+    membershipStore.get(companyId, userId).then((m) => m !== null),
 );
 // Made-up October 2026 lines so the review screen has something to show.
 // Synthetic vendors only â€” never real people or customer data.
@@ -526,6 +533,23 @@ async function sessionFromRequest(request: Request, env: Partial<Env> | undefine
     // the browser, bound to one company and user).
     const grant = await oauthStoreFor(env).validate(auth.slice("Bearer ".length));
     if (grant) {
+      // The grant names the company; the membership is re-checked in the
+      // auth store (the one place sign-in writes it) and cached here the
+      // same way a cookie session caches it. Without this the door sees a
+      // company the isolate's memory has never heard of - `identity_missing`.
+      const authStore = env?.AUTH_STORE;
+      if (authStore) {
+        try {
+          const role = await authStore
+            .get(authStore.idFromName("auth"))
+            .grantRole(grant.userId, grant.companyId);
+          if (role) {
+            membershipStore.add(grant.companyId, grant.userId, role);
+          }
+        } catch {
+          // No store or no row: resolveTenant refuses below (fail closed).
+        }
+      }
       return { userId: grant.userId, activeCompanyId: grant.companyId };
     }
     // Fail closed: unsigned demo tokens only when the operator opts in.
@@ -603,13 +627,29 @@ export default {
     if (url.pathname === "/authorize") {
       // No web session yet: send the person to sign in, and back here after.
       // The connector's window shows this page, so it must carry the form.
-      if (request.method === "GET" && !(await sessionFromRequest(request, env))) {
+      // The demo page (staging only) still renders without a session: it
+      // carries its own identity fields, and the tests drive it that way.
+      const session = await sessionFromRequest(request, env);
+      if (request.method === "GET" && !session && env?.OAUTH_DEMO !== "1") {
         return Response.redirect(
           `${url.origin}/sign-in?next=${encodeURIComponent(url.pathname + url.search)}`,
           302,
         );
       }
-      return handleAuthorize(request, oauthStoreFor(env), env, async (companyId, userId) => {
+      // On Allow, the identity comes from the verified session - never from
+      // the form, which cannot carry it (only the demo page had text fields).
+      let authorizeRequest = request;
+      if (request.method === "POST" && session) {
+        const form = new URLSearchParams(await request.text());
+        form.set("companyId", session.activeCompanyId ?? "");
+        form.set("userId", session.userId);
+        authorizeRequest = new Request(request.url, {
+          method: "POST",
+          headers: { "content-type": "application/x-www-form-urlencoded" },
+          body: form.toString(),
+        });
+      }
+      return handleAuthorize(authorizeRequest, oauthStoreFor(env), env, async (companyId, userId) => {
         const resolved = await resolveTenant(
           { userId, activeCompanyId: companyId },
           memberships,

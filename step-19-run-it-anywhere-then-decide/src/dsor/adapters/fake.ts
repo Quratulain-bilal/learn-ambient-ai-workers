@@ -52,6 +52,13 @@ const emptyState = (): CompanyState => ({
 export class FakeLedgerAdapter implements LedgerPort {
   readonly adapterId = "fake";
   private readonly state = new Map<string, CompanyState>();
+  private readonly hasMemberCheck:
+    | ((companyId: string, userId: string) => Promise<boolean>)
+    | undefined;
+
+  constructor(hasMember?: (companyId: string, userId: string) => Promise<boolean>) {
+    this.hasMemberCheck = hasMember;
+  }
 
   /** Test helper: register a member so recheckAuthority can succeed. */
   addMember(companyId: string, userId: string, role: TenantContext["role"]): void {
@@ -77,6 +84,13 @@ export class FakeLedgerAdapter implements LedgerPort {
   }
 
   async recheckAuthority(ctx: TenantContext): Promise<boolean> {
+    // The live product checks the SAME membership store the tenant module
+    // resolved from (one source: a connector token and a web session are
+    // recognised alike, and a removed member is refused here). Tests that
+    // build their own adapter keep the local member map.
+    if (this.hasMemberCheck) {
+      return this.hasMemberCheck(ctx.companyId, ctx.userId);
+    }
     return this.forCtx(ctx).members.has(ctx.userId);
   }
 
