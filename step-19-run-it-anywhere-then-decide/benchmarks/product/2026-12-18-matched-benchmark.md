@@ -1,8 +1,10 @@
 # Product record: the matched reference benchmark
 
-Recorded 18 December 2026. The protocol is committed; the matched runs are
-not possible in this session (no Duet access), so every reference-side cell is
-unavailable with its reason - never filled from a vendor's description.
+Recorded 18 December 2026. The protocol is committed; the matched
+reference-day runs are not possible in this session (Duet answered the seven
+chat tasks only, `reports/duet-run@v1.yaml` - it never ran the reference
+day), so every comparison cell is unavailable with its reason - never filled
+from a vendor's description.
 
 ```yaml
 scenario: matched-reference-benchmark
@@ -22,7 +24,7 @@ rawOutput: benchmarks/scorecard.md
 measures:
   acceptance:
     label: unavailable
-    note: "no reference-product access: the matched runs did not happen"
+    note: "no matched reference-day run: Duet answered the seven chat tasks only"
   accuracy:
     label: unavailable
     note: "same reason"

@@ -48,9 +48,9 @@ label: measured (by the user, reported in chat; screenshots said to exist)
 It is the reference side of the comparison: what a capable general assistant
 did with the same tasks.
 
-It is **not** yet a matched comparison: our worker's answers to the same
-seven chat tasks do not exist in this session. Our real outputs are the
-reference day's brief, alert and update records and the code-generated
-responses; a blind sample needs both sides' answers to the same task. Until
-our side runs the same tasks (a live run, needs budget), the pairs cannot be
-made - and they are not invented.
+It is **not** a matched reference-day comparison: Duet answered the seven
+chat tasks, but never the reference day's scenario (the brief, the alerts,
+the approvals against the answer key). Our deployed worker's answers to the
+same seven tasks now exist too (`blind-sample/deployed/`), so the masked
+pairs are generated (`blind-sample/pairs-deployed/`, key sealed) and wait
+for a blind scorer - the scores are never invented.

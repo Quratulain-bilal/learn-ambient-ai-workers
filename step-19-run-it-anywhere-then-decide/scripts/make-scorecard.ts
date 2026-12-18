@@ -20,7 +20,7 @@ interface Row {
   evidence: string;
 }
 
-const OUR_SIDE_UNAVAILABLE = "a matched Duet run (no reference-product access in this session)";
+const OUR_SIDE_UNAVAILABLE = "a matched Duet run on the reference day (Duet answered the seven chat tasks only)";
 
 const rows: Row[] = [
   { n: 1, capability: "Watches without being asked", ours: "trigger layer with dedupe (measured, code)", verdict: "Not enough evidence", evidence: OUR_SIDE_UNAVAILABLE },
