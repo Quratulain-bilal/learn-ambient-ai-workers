@@ -1,8 +1,34 @@
-# Independent deployment - attempt
+# Independent deployment
 
-Zubaisha's record, 18 December 2026, given back as she wrote it. It is an
-attempt, not a deployment: no Cloudflare login, no Neon or OpenAI credentials
-in her workspace, so nothing was deployed. The gate failure she hit was in
+Zubaisha's deployment, 18 December 2026: https://ambient-step-19-worker.mcp-step01.workers.dev
+(her own Cloudflare account and subdomain). Checked from here: the URL serves the
+Ledger Desk sign-in page.
+
+Her first record (18 December 2026, kept below for history) said the deployment
+could not be done - no Cloudflare login, no Neon or OpenAI credentials in her
+workspace at that time. The deployment link arrived afterwards. What is verified
+now is only the URL; the commands she ran on it and an MCP tool call are not in
+this record yet, so they are marked not given rather than filled in.
+
+```yaml
+record: independent-deployment
+date: "2026-12-18"
+status: deployed
+deployed_by: Zubaisha
+deployment_url: https://ambient-step-19-worker.mcp-step01.workers.dev
+verified_from_here:
+  - "GET the URL: the Ledger Desk sign-in page is served"
+not_given:
+  - the commands run in her workspace (install, typecheck, suite, gate)
+  - an MCP tool call (get_close_status) on her deployment
+not_given_reason: "the link arrived without the run details; nothing is filled in from a guess"
+label: measured (the URL check, from here); her deployment reported by her
+```
+
+## Her first record, as she wrote it
+
+It is an attempt, not a deployment: no Cloudflare login, no Neon or OpenAI
+credentials in her workspace at that time. The gate failure she hit was in
 this repo's own benchmark record (a format error, fixed on 19 December 2026);
 her blocked vitest run was her environment (the AI binding needs Cloudflare
 auth for its remote proxy) - the same suite passed with a temporary config
