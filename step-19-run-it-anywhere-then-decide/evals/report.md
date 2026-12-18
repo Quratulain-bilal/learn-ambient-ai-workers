@@ -27,4 +27,4 @@ result does not depend on which model or provider runs the worker.
   reproduced" until one runs it.
 - The pilot: it comes after the bootcamp; `PILOT.md` is the protocol, not a
   result.
-- Defence 4: a narrated draft is made; the final video is the learner's.
+- Defence 4: the video link is in NOTES.md (recorded draft, uploaded by the learner).

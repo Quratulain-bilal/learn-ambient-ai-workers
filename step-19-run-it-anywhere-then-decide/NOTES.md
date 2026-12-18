@@ -33,3 +33,7 @@ The export and restore piece changed how I think about authority. An approval is
 What was hard: everything I could not measure. Live runs, Duet, review times, deployments. My instinct was to write around the holes - an estimate here, a "probably" there. The rule that saved me was boring: a cell is filled from a record or it stays empty with a reason. When I counted at the end - 2 record-backed answers, 3 estimated, 3 unavailable - the report looked thin, and I think it is the most honest page I have written in this whole project.
 
 Ambient worker ka safar yahan khatam hota hai: ek worker jo apne duties, apne records, apni identity aur apne limits ke saath chalta hai - aur ek owner jo decide karti hai ke agla qadam kya hoga. Mere liye agla qadam pilot hai, aur main usay "zaroor kamyab hoga" ke bina likh sakti hoon, shayad isi liye ke ab main ne likhna seekh liya hai.
+
+## Exam gate (the final readiness check)
+
+Not sat yet: the two full mocks (Full Mock A, then Full Mock B after it passes) and the booking decision are still pending - the gate is 94 of 125 on Mock A, then 100 of 125 on Mock B, no domain below 70%, then the decision written here. One lesson carried over from the Academy submission: the mocks must not be sat on the same day (the step asks for at least three days between them), and every document that reports them (a booking note, a sitting note) must agree with the other - a mismatch between two files cost marks there even when the sitting itself was honest.
