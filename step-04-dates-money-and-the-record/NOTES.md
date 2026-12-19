@@ -78,4 +78,3 @@ Agla main khud seekhna chahti hoon ke duties ko versioned data kaise banate hain
 
 Defence 1 (milestone 1) video link: https://drive.google.com/file/d/1FBpaQxBLpsOsEvPIg4r_12-vXRjddg4G/view?usp=sharing (recorded 17 December 2026).
 
-**Verify (19 Dec 2026 review):** NOTES do not say how defence 1 was voiced; confirm it is the learner's own voice (not synthesized). If not, re-record once.

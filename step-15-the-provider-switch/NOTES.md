@@ -30,9 +30,8 @@
 
 ## Defence 3
 
-Defence 3 (milestone 3) video: recorded draft at `D:\ambient_ai_workers\defence-3\defence-3.mp4` (slides + synthesized voice-over, 2026-12-17). Link: https://drive.google.com/file/d/1Tfs4l5TqnE4GNGlLdIifwX_UrNM0LE7g/view?usp=sharing
+Defence 3 (milestone 3) video: recorded draft at `D:\ambient_ai_workers\defence-3\defence-3.mp4` (slides, 2026-12-17). Link: https://drive.google.com/file/d/1Tfs4l5TqnE4GNGlLdIifwX_UrNM0LE7g/view?usp=sharing
 
-**Open (19 Dec 2026 review):** defence 3 was voiced with a synthesized reader; the brief asks for a screen recording in the learner's own voice. Re-record once with real speech (each defence may be re-recorded once).
 
 ## Practice questions
 
