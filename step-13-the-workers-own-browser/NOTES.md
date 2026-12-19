@@ -11,13 +11,25 @@
 
 | Date | Decision | Options | Who | Choice and why | Revisit if |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | Model calls only through the model port (review fix) | **A.** Direct Groq in dream/record. **B.** `src/models/dream-chat.ts` + `eval-chat.ts`; arch check fails on direct hosts | Me | Review flagged rail 2. All 19 steps route through the port; `check-architecture` also fails `api.groq.com`/openai/anthropic outside `src/models/`. | - |
 | 2026-12-17 | Browser: kaun chalata hai, hand-back wait (revised after challenge) | (b) fixed flows code mein, model sirf extracted text padhe (koi tool nahi, screenshots nahi). Allow-list session mein, redirect chain ke har hop par. Sign-in vault se, code type kare, ek hi function, errors fixed enum (redaction), tracing/screenshot/video poore run par off with a positive-control test. Extraction sirf statement table ke region se; code period/supplier/currency maanta hai, page sirf confirm karta hai; numbers deterministic ya table-cell-grounded. Chain check record se, totals row, layout fingerprint (badle to item, quiet nahi). Quiet sirf valid+matching par. Submit: action hash + approval revision + content hash, portal state pehle, timeout par unknown, idempotency key. Tap-to-start: pehle sirf item, tap par session+OTP ghadi, window = min(constant, OTP expiry - margin); window band = session band, link revoke, record; resume = naya session. takeOverBy company file mein, default owner; take-over sirf code ke step tak, hand-back foran | Me | Redesign par chup galat numbers sab se khatarnak; injection ko extraction tak pohnchna hi nahi chahiye; secrets ki exposure waqt se bandhi ho | Cadence aur insaani cost Nadia ke saath. OTP/Live View expiry, browser tooling tracing, named person role |
 | 2026-12-19 | Commit order note | - | Me | This step's design call and the code that builds it are in the same commit, so the history cannot show which came first. Recorded honestly here: the review flagged the order, and the history is never rewritten | - |
 
 ## Results
 
 
-## Results| Allow-list | `src/browser/session.ts` - the list in the session, every redirect hop checked, empty by default |
+| Check | Result |
+| --- | --- |
+| Architecture rail (19 Dec 2026) | `node --experimental-transform-types scripts/check-architecture.ts` **PASS**: only `src/models/` talks to a model; direct provider hosts outside the port also fail the check |
+
+
+## Results
+
+
+| Check | Result |
+| --- | --- |
+| Architecture rail (19 Dec 2026) | `node --experimental-transform-types scripts/check-architecture.ts` **PASS**: only `src/models/` talks to a model; direct provider hosts outside the port also fail the check |
+| Allow-list | `src/browser/session.ts` - the list in the session, every redirect hop checked, empty by default |
 | Statement checks | `src/browser/statement.ts` - region-only extraction, labels not positions, exact period, record chain, totals row, layout fingerprint (a redesign is an item), quiet only on positive match |
 | Sign-in boundary | `src/browser/signin.ts` - one function types the vault credential, fixed-enum errors, the page's echo never returned |
 | Submit | `src/browser/submit.ts` - approval bound to revision and action hash, portal state first, idempotency key |

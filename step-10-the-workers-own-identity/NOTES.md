@@ -11,10 +11,16 @@
 
 | Date | Decision | Options | Who | Choice and why | Revisit if |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | Model calls only through the model port (review fix) | **A.** Direct Groq in dream/record. **B.** `src/models/dream-chat.ts` + `eval-chat.ts`; arch check fails on direct hosts | Me | Review flagged rail 2. All 19 steps route through the port; `check-architecture` also fails `api.groq.com`/openai/anthropic outside `src/models/`. | - |
 | 2026-12-17 | Worker identity (revised after challenge) | Ek address per company; signature code template, approval ki exact revision cite karti hai, body match na ho to message nahi jata; accountable person owner ke zariye badal sakta hai, named backup Nadia se tay; replies header link se attach, warna unattached event Nadia ko; limits ceiling ke andar tighten; teesri revision par model loop ruke lekin code figures chalte rahein, blocked + usi din notice; reservation lease ke saath, actual se settle; limit sirf model tokens rokti hai, code alerts dedupe + daily ceiling + meta-alert, payroll-fail bahar | Me | Approval reference jhooth na ban sake; guess se attach na ho; limit se safety chup na ho | Revision allowance aur lease/ceiling numbers pilot data se. Supplier contact source mein hai ya nahi sandbox check. Backup approver Nadia se |
 | 2026-12-19 | Commit order note | - | Me | This step's design call and the code that builds it are in the same commit, so the history cannot show which came first. Recorded honestly here: the review flagged the order, and the history is never rewritten | - |
 
 ## Results
+
+
+| Check | Result |
+| --- | --- |
+| Architecture rail (19 Dec 2026) | `node --experimental-transform-types scripts/check-architecture.ts` **PASS**: only `src/models/` talks to a model; direct provider hosts outside the port also fail the check |
 | Worker address | `src/identity/addresses.ts` - one address per company, tenant from the recipient alone, plus-addresses reach the company never a duty |
 | Signature | `src/identity/signature.ts` - code template, cites the approval's exact revision, body must match byte for byte, fail closed, no default "approved" line |
 | Replies | `src/identity/replies.ts` - attach only through In-Reply-To/References; no header = unattached event for Nadia; cross-company header = no event |

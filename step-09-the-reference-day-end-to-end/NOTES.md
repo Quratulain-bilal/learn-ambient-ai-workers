@@ -11,10 +11,16 @@
 
 | Date | Decision | Options | Who | Choice and why | Revisit if |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | Model calls only through the model port (review fix) | **A.** Direct Groq in dream/record. **B.** `src/models/dream-chat.ts` + `eval-chat.ts`; arch check fails on direct hosts | Me | Review flagged rail 2. All 19 steps route through the port; `check-architecture` also fails `api.groq.com`/openai/anthropic outside `src/models/`. | - |
 | 2026-12-17 | Memory: classes, expiry, confirm (revised after challenge) | Chaar classes: conflict resolution (do sources mein se ek, this invoice only), source priority (supplier, 90d, replay), supplier timing/terms input (max 90d), wording (sirf bahar ka draft, optional-fields enum, naya disclosure = loosening = refuse). Wording 180d; invoice: close signal ya 30d cap. Use-time check taaza sources se: conflict par correction suspend + flag. Re-confirm par taaza evidence, 3 baar ke baad naya source. Corrections company ki, provenance ke saath. Production replay sirf code, zero tokens, block sirf payroll/source-conflict/invented value | Me | Replay purane cases dekhta hai, aaj ki sachai nahi; isliye use-time check asal bachav hai | Expiry numbers pilot ke contradiction data se badlenge. Per-person memory v1 mein nahi |
 | 2026-12-19 | Commit order note | - | Me | This step's design call and the code that builds it are in the same commit, so the history cannot show which came first. Recorded honestly here: the review flagged the order, and the history is never rewritten | - |
 
 ## Results
+
+
+| Check | Result |
+| --- | --- |
+| Architecture rail (19 Dec 2026) | `node --experimental-transform-types scripts/check-architecture.ts` **PASS**: only `src/models/` talks to a model; direct provider hosts outside the port also fail the check |
 | Memory module | `src/memory/corrections.ts` - chaar typed classes, scope rules, class-based expiry, exact record render, confirm (owner verified only, replay unblocked), use-time check (source wins: suspend + same-day flag), reconfirm (3 ke baad naya source), visibility (proposal: proposer+owner; confirmed: owner+accountant; viewer never), replay (code only, zero model calls, blocked only on payroll/source-conflict/invented value) |
 | `memory` suite | 22 cases / 23 tests pass: `evals/cases/memory/memory.yaml`, `test/evals/memory.test.ts`, report in `evals/cases/memory/REPORT.md` |
 | Replay harness | `scripts/replay.ts`: reference-day timeline through the real intake - 60 deliveries, 59 processed, 1 duplicate, 11 model calls for 11 task-opening events; decision log `traces/step09-decision-log.json` |

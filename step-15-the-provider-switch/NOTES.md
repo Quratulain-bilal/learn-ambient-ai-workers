@@ -11,10 +11,17 @@
 
 | Date | Decision | Options | Who | Choice and why | Revisit if |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | Model calls only through the model port (review fix) | **A.** Direct Groq in dream/record. **B.** `src/models/dream-chat.ts` + `eval-chat.ts`; arch check fails on direct hosts | Me | Review flagged rail 2. All 19 steps route through the port; `check-architecture` also fails `api.groq.com`/openai/anthropic outside `src/models/`. | - |
 | 2026-12-17 | Provider switch: checkpoint, no provider, prohibited (revised after challenge) | Checkpoint = sirf code-verified IDs/values (option ID, source ID, amount, date, supplier ID), A ka claim-text nahi, label sirf audit ke liye, B source IDs se dobara nikaale. Approved draft par B ko kaam nahi (send model-free); pending approval switch par stale + naya draft + naya approval, intended aur item enum. Task record pehle likho (blocked, reason enum), phir event consume; resume task record se, idempotency key. Provider-missing = data-trust/source-down class. Prohibited: allowed-list check adapter constructor se pehle; port-boundary counters refused_before_build/requests_built; intent-before-send; ek fetch path. BYOK demo keys vault fixture mein, dono directions ka wall test + crafted key. Pairs: 4 directed (2 duties x 2), prohibited run mein B pehle A ke taur par chale | Me | Approval exact content par hai, task par nahi; label rail nahi; send ke baad log se pehle fail ka case intent se khatam | Step-04 options ka structure, event lease behaviour, fetch-wrapper lint, vault prefix shape, approval-send order |
 | 2026-12-19 | Commit order note | - | Me | This step's design call and the code that builds it are in the same commit, so the history cannot show which came first. Recorded honestly here: the review flagged the order, and the history is never rewritten | - |
 
-## Results| Checkpoint | `src/models/checkpoint.ts` - allowlist serializer: code-verified IDs and values only, no model text, no provider markers; adapter renders it; content hash |
+## Results
+
+
+| Check | Result |
+| --- | --- |
+| Architecture rail (19 Dec 2026) | `node --experimental-transform-types scripts/check-architecture.ts` **PASS**: only `src/models/` talks to a model; direct provider hosts outside the port also fail the check |
+| Checkpoint | `src/models/checkpoint.ts` - allowlist serializer: code-verified IDs and values only, no model text, no provider markers; adapter renders it; content hash |
 | Provider policy | `src/models/provider-policy.ts` - the one gate before the adapter, prohibited beats allowed, counters (`refused_before_build`, `requests_built`) |
 | Customer keys | `src/models/customer-keys.ts` - references only, vault resolve at where-used, no platform fallback, rotation grace, immediate revocation |
 | `keys` + `switch` suites | 19 cases / 23 tests pass; report in `evals/cases/switch/REPORT.md` |

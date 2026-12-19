@@ -1,4 +1,4 @@
-# Step 1 NOTES: the reference day and its sources
+﻿# Step 1 NOTES: the reference day and its sources
 
 ## Deployed (16 Dec 2026)
 
@@ -39,6 +39,7 @@ Source: `docs/reference-day.md` (Nadia, Sunrise Bakery, Wed 3 March 2027)
 
 | Date | Decision | Options considered | Choice | Why |
 | --- | --- | --- | --- | --- |
+| 2026-12-19 | Model calls only through the model port (review fix) | **A.** Leave `dream.ts` / `record.ts` calling Groq directly. **B.** Route both through `src/models/dream-chat.ts` and `src/models/eval-chat.ts`; extend `check-architecture` to fail on direct provider hosts outside `src/models/`. | **B** | Review flagged rail 2: only `src/models/` may talk to a model. All 19 steps now call through the port; the arch check also fails `api.groq.com` / openai / anthropic outside `src/models/`. |
 | 2026-12-14 | Which duties go in the first release | **A.** Only "Watch my bills and commitments". **B.** Watch + Morning brief. **C.** All four duties at once | **B**: Watch (required) + Morning brief | Reference day ka 07:30 event aur teeno quiet days (Mon 1, Tue 2, Thu 11 March) brief ke bina test nahi ho sakte. "Koi alert nahi" tab hi measurable hai jab brief maujood ho (Thu 11 March: brief price change mention karta hai, alert nahi). Option A quiet days adhoora chhor deta hai. Option C bohot bada hai: Chase aur Keep-the-close dono ko approval-binding (step 11) aur Imran ka sign-off flow chahiye, jo abhi bana nahi. |
 | 2026-12-14 | Order of the remaining duties | **1.** Brief, Chase, Keep close. **2.** Brief, Keep close, Chase. **3.** Chase, Brief, Keep close | **1**: Watch, then Brief, then Chase what's missing, then Keep the close moving | Brief read-only hai aur notification nahi deta, sabse kam risk. Chase wohi "draft dikhao, bhejo mat" machinery reuse karta hai jo 08:30 ka Metro Flour reply pehle hi banata hai. Keep-the-close sabse aakhir mein: yeh resume-after-approval, cancellation aur deadline reminders par tika hai, jo approvals bind hone (step 11) ke baad hi sahi test hote hain. |
 | 2026-12-14 | Outcome contract: Watch my bills | **a.** Sirf alert. **b.** Alert + prepared options (code-checked). **c.** Alert + options + drafted message | **c** | Nadia ka standing instruction hi hai "prepare options, ask before you pay or send". Contract: (1) material change par ek hi task, ek hi notification, update par usi task mein dobara notify; (2) har option ka balance aur payroll check code se (126,000 / 66,000 / 125,000 / 41,000 traceable); (3) draft sirf Nadia ki approved date propose kare, oven, balance, payroll, forecast ya private calendar ka zikr nahi; (4) kuch pay, move ya send nahi hota. Reference day par exactly 2 notifications (08:00, 08:30). |
@@ -58,9 +59,9 @@ Worker **dekhta hai, tayyar karta hai, batata hai**: Nadia ke approve kiye bina 
 
 ## Figures to trace (answer key ke liye)
 
-- Thursday ko pay: 210,000 − 84,000 = **126,000** (payroll covered)
-- Oven repair ke baad: 150,000 − 84,000 = **66,000** (< 120,000, payroll break)
-- Monday 8 March: 150,000 − 120,000 + 95,000 = **125,000**, MF-2291 ke baad **41,000**
+- Thursday ko pay: 210,000 âˆ’ 84,000 = **126,000** (payroll covered)
+- Oven repair ke baad: 150,000 âˆ’ 84,000 = **66,000** (< 120,000, payroll break)
+- Monday 8 March: 150,000 âˆ’ 120,000 + 95,000 = **125,000**, MF-2291 ke baad **41,000**
 
 ## Known gaps
 
@@ -76,10 +77,10 @@ Copied 14 Dec 2026 from `../learn-ai-native-startup/venture/product/` by the AGE
 | --- | --- |
 | Deployed names renamed | `ambient-step-01-worker` (+ `-staging`), workflows `ambient-step-01-monthly-close`, `ambient-step-01-dream` (in `cloudflare.config.ts`, `wrangler.jsonc` and `package.json`) |
 | `compatibilityDate` | Kept at **2026-08-22**, not today: the pinned `workerd` binary says *"the newest date supported by this server binary is 2026-08-22"* and every worker fails with `ERR_RUNTIME_FAILURE` on a later date. Reason recorded here; revisit when the toolchain updates |
-| Baseline typecheck | ✅ passes (`tsc --noEmit`) |
-| Baseline tests | ✅ **76 files passed, 1 skipped; 591 tests passed, 1 skipped** (14 Dec 2026) — run as `npx vitest run --maxWorkers=2`: with full parallelism this machine runs out of memory (workerd "JavaScript heap out of memory", exit 134) |
+| Baseline typecheck | âœ… passes (`tsc --noEmit`) |
+| Baseline tests | âœ… **76 files passed, 1 skipped; 591 tests passed, 1 skipped** (14 Dec 2026) â€” run as `npx vitest run --maxWorkers=2`: with full parallelism this machine runs out of memory (workerd "JavaScript heap out of memory", exit 134) |
 | One test removed | `test/plugin/plugin.test.ts` (and the copied `plugin/` folder): it packages the Academy's plugin, which this bootcamp doesn't build, and its `../../../plugin` imports assume the Academy's `venture/product` layout, so in this repo they resolve outside it (`D:\plugin`). Nothing else used them |
-| Pi versions | Upgraded **once** on 14 Dec 2026: `agents` 0.34.1 → **0.35.1**, and the whole Pi family (pi-ai, pi-durable, chord, pi-schema) 1.6.1 → **1.8.0** (exact pins). **This can't be rolled back**: Pi 1.8 migrates stored conversation storage one way. Typecheck ✅ and all tests ✅ after it (76 files / 591 tests) |
+| Pi versions | Upgraded **once** on 14 Dec 2026: `agents` 0.34.1 â†’ **0.35.1**, and the whole Pi family (pi-ai, pi-durable, chord, pi-schema) 1.6.1 â†’ **1.8.0** (exact pins). **This can't be rolled back**: Pi 1.8 migrates stored conversation storage one way. Typecheck âœ… and all tests âœ… after it (76 files / 591 tests) |
 | Fresh `.dev.vars` + Neon branch `ambient-step-01` | done - `.dev.vars` is in place (Neon URL, Groq key, model id, auth secret) |
 | `AGENTS.md` / `CLAUDE.md` from the Academy copy | Removed: they are the Academy product's agent rules and conflict with this bootcamp's. The originals stay in `../learn-ai-native-startup/venture/product/` |
 

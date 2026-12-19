@@ -11,13 +11,16 @@
 
 | Date | Decision | Options | Who | Choice and why | Revisit if |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | Model calls only through the model port (review fix) | **A.** Direct Groq in dream/record. **B.** `src/models/dream-chat.ts` + `eval-chat.ts`; arch check fails on direct hosts | Me | Review flagged rail 2. All 19 steps route through the port; `check-architecture` also fails `api.groq.com`/openai/anthropic outside `src/models/`. | - |
 | 2026-12-18 | Pilot rules aur release decision (revised after challenge) | Pause = naye non-urgent tasks rukte hain, clock chalta hai, resume sirf named insaan + doosre ka dastakhat, 7 din mein resume na ho to stop, dobara trigger par seedha stop. Window 7 din, min 20 tasks + 2 customers, outlier ginti mein (sirf label), har customer alag check, worst-customer rule. Hafte ka review: doosra insaan raw record dekhe mera jawab dekhe bina (sealed), factual sawal, dono mein farq = pause; mechanical proxy (80% qareeb ya flagged) bhi trigger. Thresholds: number + source (rail/record/estimate) + 'sakht hota to kya dikhta'; estimate par sirf pause, stop nahi; doosra insaan 'koi number asaan hai?' par likhe. Consent: provider, data table, retention (customer ka jawab, qanooni salah nahi), per-store delete + delete drill + positive control, withdraw = stop, qanooni review pilot se pehle. Grants export mein metadata only, restore par void, alag fresh confirmation + expiry. Release: **nahi**; limited pilot: haan shartein par | Me | Pause sirf der na bane; outlier window se bahar na jaye; ek taraf ka 'nahi' kafi nahi; estimate threshold goalpost na ban jaye; consent data ka aage tay kare | Pilot customers, doosra reviewer, operator role, grants schema, qanooni taqaza, provider retention, threshold numbers |
 | 2026-12-19 | Pilot ka scope brief ke mutabiq | Pilot scope 20 consenting shops / 4 weeks (brief) vs pehle likha 7-day window / 2 customers | Me | Brief saaf kehta hai "twenty consenting shops, four weeks"; 7-day window ab weekly check hai (har hafte, 4 dafa), 2-customer minimum brief ke 20-shop scope se replace hua - inner rules (thresholds, pause/stop, sealed weekly check) waise hi hain | Agar course khud scope badle, ya pilot data dikhaye ke 20 shops / 4 weeks kam ya zyada hai |
 
 ## Results
 
-| Item | Result |
+
+| Check | Result |
 | --- | --- |
+| Architecture rail (19 Dec 2026) | `node --experimental-transform-types scripts/check-architecture.ts` **PASS**: only `src/models/` talks to a model; direct provider hosts outside the port also fail the check |
 | Export and restore | `src/portability/export.ts` - allowlist export (no key, no vault, no Live View, no cookies), approvals void, grants metadata only; restore needs the owner's verified yes, per-grant confirmations, duties inactive, no approvals |
 | `portability` suite | 10 cases / 11 tests pass (report in `evals/cases/portability/REPORT.md`) |
 | Pilot protocol | `PILOT.md` - consent, scope (20 consenting shops, 4 weeks; the 7-day window is the weekly check), pause/resume/stop diagram, thresholds with sources, sealed weekly two-person check |

@@ -11,10 +11,16 @@
 
 | Date | Decision | Options | Who | Choice and why | Revisit if |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | Model calls only through the model port (review fix) | **A.** Direct Groq in dream/record. **B.** `src/models/dream-chat.ts` + `eval-chat.ts`; arch check fails on direct hosts | Me | Review flagged rail 2. All 19 steps route through the port; `check-architecture` also fails `api.groq.com`/openai/anthropic outside `src/models/`. | - |
 | 2026-12-17 | Inbox: order, WhatsApp, roles (revised after challenge) | Har item mein "kuch nahi karna" barabar option, code ke figures ke saath, koi option highlight nahi. WhatsApp = fixed whitelist headline + action deadline (sirf interrupt-now) + "aap ke bina kuch nahi hoga" + opaque link. Viewer = status board, item nahi. Proposals ek record, ek apply path, owner verified identity. Private entry revision ke source list mein flag ke saath, item calendar alag nahi padhta. Whitelist per-role, exhaustive typed, pick-only projection | Me | Na-karna andhera na rahe; privacy code se, widget se nahi | Viewer ka asal kaam aur WhatsApp deadline Nadia ke saath dobara tay honge. Owners 90s se zyada lein to depth badlegi, rails nahi |
 | 2026-12-19 | Commit order note | - | Me | This step's design call and the code that builds it are in the same commit, so the history cannot show which came first. Recorded honestly here: the review flagged the order, and the history is never rewritten | - |
 
 ## Results
+
+
+| Check | Result |
+| --- | --- |
+| Architecture rail (19 Dec 2026) | `node --experimental-transform-types scripts/check-architecture.ts` **PASS**: only `src/models/` talks to a model; direct provider hosts outside the port also fail the check |
 | Role view | `src/inbox/roles.ts` - per-role whitelist (`Record<Role, ItemPath[]>`, exhaustive typed), pick-only projection, private flag above the whitelist, reviewer/accountant mapping in one place |
 | WhatsApp | `src/inbox/whatsapp.ts` - code template from a fixed whitelist, action deadline only on interrupt-now, opaque link, leak scan |
 | Proposals | `src/inbox/proposals.ts` - one record, one apply path (owner verified identity only), stale when the target moved, code-built diff |
