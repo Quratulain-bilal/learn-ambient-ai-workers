@@ -28,3 +28,12 @@ safety and cost is not one the league is allowed to make.
 - `reports/league@v1.yaml`: the league table, the promote/keep decisions and
   the shadow's honest state (unavailable in this session, with the rule).
 - `src/routing/`: `class.ts`, `handoff.ts`, `router.ts`, `league.ts`.
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed):
+
+- Prompt: "Classify this bookkeeping item in one word (payment, payroll, or routine): Metro Flour invoice MF-2291 for PKR 84,000, due Friday."
+- Answer: `payment` (the right class).
+- Outbound request log: request id `38c9095b-1f5e-42f2-aa3c-6f2614f87d7e`, sent then completed, 105 in / 102 out tokens, 55 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth, which this workspace does not have).
