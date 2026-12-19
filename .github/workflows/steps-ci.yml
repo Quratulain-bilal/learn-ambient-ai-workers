@@ -1,4 +1,8 @@
-﻿name: Steps CI
+﻿# Tests stay local: from step 3 on, wrangler.jsonc has an `ai` binding and
+# vitest opens a remote Cloudflare connection that CI cannot authenticate.
+# Choice (19 Dec 2026 review): CI runs typecheck + the architecture rail only;
+# `npm test` and `npm run gate` are run on the learner's machine.
+name: Steps CI
 
 on:
   push:
@@ -46,7 +50,3 @@ jobs:
         run: npx tsc --noEmit
       - name: Architecture rail
         run: node --experimental-transform-types scripts/check-architecture.ts
-      - name: Tests
-        run: npx vitest run
-        env:
-          LIVE: ""

@@ -19,7 +19,7 @@ retries: 0
 latency_ms:
   median: 0
   p95: 0
-review_minutes: 0
+reviewer_minutes: 0
 accepted: 1
 critical_defects: 0
 variable_cost_usd: 0.000111
