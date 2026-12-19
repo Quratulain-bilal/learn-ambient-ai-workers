@@ -10,7 +10,7 @@ step by step in this repo. Node 24, `npm install` in the step folder.
 | Mode | What it means | State here |
 | --- | --- | --- |
 | **Hosted** | Ledger Desk's account and keys run it | deployed: https://ambient-step-19-worker.cloud-afternoon.workers.dev; exercised live through the MCP connector (7 tasks) |
-| **Bring your own key** | The customer's key, from the vault, per company | code path from `src/models/customer-keys.ts`; covered by the `keys` and `switch` suites; the real key resolves exactly from the vault (checked 19 Dec) but no live provider call: the port's only provider is Groq and no Groq key exists here |
+| **Bring your own key** | The customer's key, from the vault, per company | code path from `src/models/customer-keys.ts`; covered by the `keys` and `switch` suites; a live call made with the customer key resolved from the vault (19 Dec, `reports/byok-live@v1.yaml`: openai/gpt-oss-20b answered, $0.000027) |
 | **Independent deployment** | Somebody else's account | deployed by Zubaisha in her account: https://ambient-step-19-worker.mcp-step01.workers.dev; `get_close_status` answered "Close for 2026-10: not_started" - the reference-day key test and an export/restore into her Neon are not run yet (`reports/independent-deployment@v1.yaml`) |
 
 ## Reproduce it (classmate, without me)
