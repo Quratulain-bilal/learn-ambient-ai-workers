@@ -12,30 +12,32 @@
  * both, decides pass/fail against the expert's answer.
  */
 
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { CASES } from "../../test/edge-cases/cases.ts";
 import { SHARED_SKILL_MD } from "../../src/skills/shared-method.ts";
+import { ADMITTED_RULES } from "../../src/ksor/admitted.ts";
 
 /**
  * The worker reads the expert's approved KSoR rules at runtime (through the
  * KSoR surface). The free tier caps a request at 8000 tokens, so this is a
  * simple stand-in for that retrieval: the three rule documents that share
  * the most words with the case, from the admitted corpus only.
+ *
+ * The corpus is `src/ksor/admitted.ts` (generated from the venture's
+ * `ksor/knowledge/rules/` by `scripts/build-ksor.mjs`); this fork ships
+ * the admitted set, not the markdown tree.
  */
 function loadKsorRules(): Array<{ name: string; text: string; words: Set<string> }> {
-  const dir = new URL("../../../ksor/knowledge/rules/", import.meta.url);
-  return readdirSync(dir)
-    .filter((f) => f.endsWith(".md") && f !== "index.md")
-    .map((f) => {
-      const text = readFileSync(new URL(f, dir), "utf8");
-      const words = new Set(
-        text
-          .toLowerCase()
-          .split(/[^a-z0-9]+/)
-          .filter((w) => w.length > 4),
-      );
-      return { name: f, text, words };
-    });
+  return ADMITTED_RULES.map((rule) => {
+    const text = `${rule.title}\n\n${rule.description}\n\n${rule.body}`;
+    const words = new Set(
+      text
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter((w) => w.length > 4),
+    );
+    return { name: rule.id, text, words };
+  });
 }
 
 const KSOR_RULES = loadKsorRules();
