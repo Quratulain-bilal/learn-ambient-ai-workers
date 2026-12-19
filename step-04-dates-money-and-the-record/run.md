@@ -70,3 +70,12 @@ the key is not in any file of this step.
 point of the run. The alert row reaches 2 and stays there after both
 restarts: the record, not the runtime's memory, is what made the second
 alert impossible.
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed):
+
+- Prompt: "Today is Wednesday 3 March 2027. An invoice dated 4 February 2027 is on 30-day terms. What is its due date? One line."
+- Answer: Due date: 6GǻMarchGǻ2027.
+- Outbound request log: request id `7650fda8-652c-4311-97ac-e24e01f2be34`, 106/709 tokens, 273 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).
