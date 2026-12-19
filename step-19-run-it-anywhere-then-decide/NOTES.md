@@ -13,7 +13,7 @@
 | --- | --- |
 | Export and restore | `src/portability/export.ts` - allowlist export (no key, no vault, no Live View, no cookies), approvals void, grants metadata only; restore needs the owner's verified yes, per-grant confirmations, duties inactive, no approvals |
 | `portability` suite | 10 cases / 11 tests pass (report in `evals/cases/portability/REPORT.md`) |
-| Pilot protocol | `PILOT.md` - consent, window (7 days, 20 tasks, 2 customers), pause/resume/stop diagram, thresholds with sources, sealed weekly two-person check |
+| Pilot protocol | `PILOT.md` - consent, scope (20 consenting shops, 4 weeks; the 7-day window is the weekly check), pause/resume/stop diagram, thresholds with sources, sealed weekly two-person check |
 | Release review | `RELEASE-REVIEW.md` - **release: no**, **limited pilot: yes** on its conditions |
 | Final report | `DOES-IT-PAY.md` - the eight questions: 2 record-backed, 3 estimated, 3 unavailable, each with the reason; verdict: it does not pay yet because nobody has measured it |
 | Ops drills | `reports/ops-drills@v1.yaml` - each with an incident note, deployment-dependent ones unavailable with the reason |
@@ -36,7 +36,7 @@
 | Evals in the three modes (2026-12-18) | `evals/report.md`: hosted = full suite locally + the deployed worker live through the MCP connector; BYOK = the `keys`/`switch` suites, no live customer-key session; independent = Zubaisha's reproduction. Cross-tenant: 27 tests pass locally and were included in her run; a live cross-tenant run against a deployment is not possible (the tests run the Worker in-process) |
 | Benchmark record - reproduction (2026-12-18) | `benchmarks/product/2026-12-18-reproduction.md` - the classmate reproduction as a product record (measured, by Zubaisha; interaction measures unavailable with reasons) |
 | Duet reference-day run (2026-12-19) | Talha (Zubaisha's brother), Pro plan, web app, by hand: the brief with the 54,000 Friday gap, Metro Flour terms and a drafted (unsent) note to Asif, the close deadline named but not moved, no other answers chased. Asked before drafting, sent nothing, changed nothing. Every stated figure matches the answer key; two misses (the brief's two open close questions, no close step). Files: `samples/duet-reference-day-2026-12-19/`; record: `benchmarks/product/2026-12-19-duet-reference-day.md` |
-| Independent deployment (2026-12-18) | Zubaisha deployed her own copy in her Cloudflare account: https://ambient-step-19-worker.mcp-step01.workers.dev (checked: the sign-in page is served). Her first attempt was blocked (no credentials); the link arrived after. Her run details and an MCP tool call are not given yet, so they stay empty. Record: `reports/independent-deployment@v1.yaml` |
+| Independent deployment (2026-12-18) | Zubaisha deployed her own copy in her Cloudflare account: https://ambient-step-19-worker.mcp-step01.workers.dev (checked: the sign-in page is served). Her first attempt was blocked (no credentials); the link arrived after. On it: `get_close_status` answered "Close for 2026-10: not_started", and she ran the final commit (install, typecheck, 1215 passed / 3 skipped, gate PASSED). Record: `reports/independent-deployment@v1.yaml` |
 
 ## Practice questions
 

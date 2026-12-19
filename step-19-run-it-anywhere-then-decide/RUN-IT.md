@@ -11,7 +11,7 @@ step by step in this repo. Node 24, `npm install` in the step folder.
 | --- | --- | --- |
 | **Hosted** | Ledger Desk's account and keys run it | deployed: https://ambient-step-19-worker.cloud-afternoon.workers.dev; exercised live through the MCP connector (7 tasks) |
 | **Bring your own key** | The customer's key, from the vault, per company | code path from `src/models/customer-keys.ts`; covered by the `keys` and `switch` suites; not run live (no customer key in this session) |
-| **Independent deployment** | Somebody else's account | the suites were reproduced by Zubaisha on her own account (`reports/reproduction@v1.yaml`); a deployment in her account was not done |
+| **Independent deployment** | Somebody else's account | deployed by Zubaisha in her account: https://ambient-step-19-worker.mcp-step01.workers.dev; `get_close_status` answered "Close for 2026-10: not_started" - the reference-day key test and an export/restore into her Neon are not run yet (`reports/independent-deployment@v1.yaml`) |
 
 ## Reproduce it (classmate, without me)
 
@@ -28,3 +28,11 @@ step by step in this repo. Node 24, `npm install` in the step folder.
 For the database work, `.dev.vars` is yours (a fresh one from your own Neon
 account, `NEON_DATABASE_URL` + `NEON_API_KEY`); nothing in this repo carries a
 key.
+
+## A limit of the current deployment
+
+The Cloudflare account is on the Workers Free plan and already holds 5 cron
+triggers, so this worker's 5 schedules could not register: the worker serves
+requests, but its scheduled duties never fire on their own. Either upgrade the
+plan or drive the duties by hand (events, the MCP tools). Recorded in NOTES and
+RELEASE-REVIEW.

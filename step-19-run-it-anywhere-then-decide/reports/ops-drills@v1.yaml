@@ -40,3 +40,28 @@ drills:
     label: unavailable
     note: "needs a deployment; the route-config-only principle is tested, a rollback is not run here"
 ```
+
+## The brief's three drills (added 19 December 2026)
+
+```yaml
+extra_drills:
+  - drill: broken sources connector, reviewed repair
+    label: measured (deployed)
+    date: 2026-12-18
+    what_broke: "the deployed sources worker crashed at runtime: import.meta.glob was left untransformed in the bundle ('(intermediate value).glob is not a function')"
+    how_we_knew: "the deployed portal page returned the runtime error, not a page"
+    what_changed: "scripts/make-sources-manifest.mjs generates a JSON manifest (81 files) as predeploy; sources/src/fixtures.ts imports the plain JSON instead of glob"
+    what_was_checked: "redeployed https://ambient-step-19-sources.anamtaanam05.workers.dev: the portal page returns 200 with no runtime error; the manifest lists the same 81 files"
+    reviewed_by: "no second reviewer in this session - recorded as it is, not claimed"
+  - drill: Pi upgrade rehearsal (on a copy)
+    label: measured (on a copy, not the repo)
+    date: 2026-12-19
+    what_broke: "nothing in the repo; on a copy, @earendil-works/pi-durable and pi-ai 1.8.0 -> 1.10.0: typecheck fails with 7 errors in src/pi-worker.ts ('args' is of type 'unknown')"
+    how_we_knew: "npm run typecheck in the copy after npm install (registry reachable, versions 1.9.0/1.9.1/1.10.0 exist)"
+    what_changed: "nothing here - the repo stays pinned at 1.8.0"
+    what_was_checked: "the mcp suite in the copy: 27/27 pass at runtime, so the break is a TypeScript API change, not a runtime one"
+    fix_forward_plan: "1) stay pinned at 1.8.0; 2) read the 1.10 release notes; 3) in src/pi-worker.ts parse the unknown args with each tool's schema before use; 4) typecheck + the full suite in a copy; 5) only then upgrade. Never downgrade a Durable Object's storage after it has run on a newer Pi"
+  - drill: drift check across tenants on the holdout
+    label: unavailable
+    note: "the holdout lives outside this repo (the eval owner scores it) and drift needs live model runs across tenants; PROTOCOL.md fixes the canary scenarios, but no run exists in this session"
+```
