@@ -31,3 +31,13 @@ pause, because a paused duty creates nothing.
 
 `npm run eval` was not run for step 5 in this session (it makes live Groq
 calls). The `duties` suite is scored by code and runs without a provider.
+
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed), run in a copy of the step on C: because D: had no space:
+
+- Prompt: "In one sentence, restate this duty in plain language: watch-bills - watch my bills and commitments, approval before any payment."
+- Answer: Track all my bills and commitments and get approval before any payment is made.
+- Outbound request log: request id `2f4d95be-cbeb-4ecc-ac06-ec7df4745313`, 98/127 tokens, 62 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).

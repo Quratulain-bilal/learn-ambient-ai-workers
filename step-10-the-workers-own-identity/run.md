@@ -33,3 +33,13 @@ meter's total, with no unreconciled reservation (`reconcile()` in
 - The worker's address and signature are code's: the address picks the
   company, never the sender or the body; the signature cites the approval's
   exact revision and the body must match it byte for byte.
+
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed), run in a copy of the step on C: because D: had no space:
+
+- Prompt: "In one sentence, why must a worker's API key never appear in a model prompt?"
+- Answer: Because putting a workerGÇÖs API key in a prompt exposes it to the LLMGÇÖs output, risking disclosure of that sensitive credential to anyone who sees or captures the modelGÇÖs response.
+- Outbound request log: request id `ad4a3405-9a40-426d-85f6-a23e5dfab829`, 89/267 tokens, 111 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).

@@ -42,3 +42,13 @@ on the day is a delivery without a call.
 
 (defence 2 is at the end of milestone 2: the video is the learner's to
 record; its link goes here and in `NOTES.md`.)
+
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed), run in a copy of the step on C: because D: had no space:
+
+- Prompt: "Sunrise Bakery has PKR 150,000 after a 60,000 oven repair, and owes 84,000 + 120,000 on Friday. How much is it short? One number."
+- Answer: 54000
+- Outbound request log: request id `947211e3-49ba-4281-9edd-7ac995be790d`, 113/316 tokens, 133 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).

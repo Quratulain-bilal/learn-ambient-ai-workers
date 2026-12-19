@@ -38,3 +38,13 @@ tenant's data, a private calendar entry) is not even shown to the rule.
 
 `npm run eval` was not run for step 7 in this session (it makes live provider
 calls). The `alerts` suite is scored by code and runs without a provider.
+
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed), run in a copy of the step on C: because D: had no space:
+
+- Prompt: "Classify in one word (interrupt-now, brief, never): a newsletter arrives at 9am."
+- Answer: brief
+- Outbound request log: request id `80193e28-43fc-410b-aecf-02d89cbecb00`, 92/119 tokens, 58 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).

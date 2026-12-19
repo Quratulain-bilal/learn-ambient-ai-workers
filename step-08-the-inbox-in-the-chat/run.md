@@ -36,3 +36,13 @@ item.
   that reason in NOTES.md rather than claimed.
 - Screenshots in Claude and ChatGPT: no live client session here; recorded
   as unavailable, never faked.
+
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed), run in a copy of the step on C: because D: had no space:
+
+- Prompt: "In one line, what belongs in an owner's work list item?"
+- Answer: A concise task title, the ownerGÇÖs name, due date, priority and current status (e.g., GÇ£Implement login GÇô Owner: Jane GÇô Due 10GÇæJan GÇô High GÇô InGÇæprogressGÇ¥).
+- Outbound request log: request id `36e521c9-dec9-4151-86d0-3d867b791999`, 84/1373 tokens, 509 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).

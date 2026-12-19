@@ -27,3 +27,13 @@ task. The two later deliveries added nothing.
 `npm run eval` was not run for step 6 in this session (it makes live provider
 calls). The `triggers` and `dedupe` suites are scored by code and run without
 a provider.
+
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed), run in a copy of the step on C: because D: had no space:
+
+- Prompt: "The same Metro Flour email arrives twice with the same message id. In one word, should it open two tasks or one?"
+- Answer: One
+- Outbound request log: request id `5b2ec6d4-db0c-4f9a-b7ec-9d9800bc0843`, 96/129 tokens, 63 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).
