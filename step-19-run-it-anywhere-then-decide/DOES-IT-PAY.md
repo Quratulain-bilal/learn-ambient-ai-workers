@@ -6,7 +6,7 @@ the evidence that exists - and left empty where it does not.
 ## The eight questions
 
 1. **What does one customer cost us each month?** The cost model's numbers
-   (`estimated`; no live run): the quiet floor plus accepted tasks × cost per
+   (`estimated`; the live run so far is the seven tasks, not the duties): the quiet floor plus accepted tasks × cost per
    accepted task, at 1x, 3x and 10x. Not measured live.
 2. **What does one completed responsibility cost?** Cost per accepted task from
    the benchmark records (`measured` on the recorded runs), with failed
@@ -34,8 +34,8 @@ the evidence that exists - and left empty where it does not.
 8. **Would a real customer keep paying after the pilot?** **Unavailable.** The
    pilot has not run; `PILOT.md` says what it would measure.
 
-Count: 2 answers with record-backed content, 4 estimated (hosting is free,
-the rest estimates), 2 unavailable - each with its reason.
+Count: 2 answers with record-backed content, 3 estimated (hosting is free,
+the rest are estimates), 3 unavailable - each with its reason.
 
 ## The doubled-price margin
 
