@@ -1,9 +1,7 @@
 # Blind sample - deployed worker vs Duet: the result
 
-Recorded 19 December 2026. Scored blind before the key was opened: the key's
-hash was committed first (`KEY-HASH.txt`, `446003ad...`). The scorer's name
-was not given in the message that returned the verdicts - filled in when
-confirmed.
+Recorded 19 December 2026. Scored blind by Zubaisha before the key was
+opened: the key's hash was committed first (`KEY-HASH.txt`, `446003ad...`).
 
 ## The systems (opened after scoring)
 
