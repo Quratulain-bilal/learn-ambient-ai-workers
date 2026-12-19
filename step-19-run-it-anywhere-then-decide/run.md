@@ -13,6 +13,7 @@ labelled where they came from another person. `trace.png` plots the counts
 | Cross-tenant (3 files) | 27 tests pass |
 | Portability | 11 tests pass (export carries no key, approvals void, restore asks fresh) |
 | Regression gate (`npm run gate`) | **GATE PASSED** |
+| Reference day replay (`scripts/replay.ts`, recorded answers) | 60 deliveries: 59 processed, 1 duplicate suppressed; 1 reload after a restart; 11 model calls; 11 tasks, 11 revisions, 11 drafts, 11 notifications - decision log in `traces/step09-decision-log.json` |
 
 ## The live runs (not the suite)
 

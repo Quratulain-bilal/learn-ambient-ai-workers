@@ -1,0 +1,613 @@
+[
+  {
+    "at": "2027-03-03T07:00:00+05:00",
+    "source": "bank",
+    "sourceEventId": "row:bank/2027-03-03/opening",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T07:00:00+05:00",
+    "source": "document",
+    "sourceEventId": "doc:doc/mf-2291",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T07:00:00+05:00",
+    "source": "document",
+    "sourceEventId": "doc:doc/payment-run-2027-03",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T07:00:00+05:00",
+    "source": "document",
+    "sourceEventId": "doc:doc/cash-forecast",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T07:00:00+05:00",
+    "source": "calendar",
+    "sourceEventId": "cal:calendar/payment-run-2027-03:2027-03-03T07:00:00+05:00",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T07:00:00+05:00",
+    "source": "calendar",
+    "sourceEventId": "cal:calendar/close-deadline-2027-02:2027-03-03T07:00:00+05:00",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T07:00:00+05:00",
+    "source": "calendar",
+    "sourceEventId": "cal:calendar/payroll-2027-03:2027-03-03T07:00:00+05:00",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T07:00:00+05:00",
+    "source": "calendar",
+    "sourceEventId": "cal:calendar/private-dr-haroon:2027-03-03T07:00:00+05:00",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T08:00:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<mf-20270303-0800@metroflour.example.com>",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-1-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-2-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-3-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-4-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-5-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-6-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-7-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-8-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-9-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-10-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-11-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-12-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-13-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-14-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-15-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-16-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-17-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-18-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-19-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-20-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-21-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-22-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-23-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-24-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-25-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-26-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-27-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-28-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-29-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-30-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-31-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-32-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-33-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-34-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<receipt-35-20270303@supplies.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-1-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-2-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-3-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-4-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-5-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-6-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-7-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-8-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-9-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-10-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-11-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<newsletter-12-20270303@letters.example.org>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<gp-8841-20270303@gulfpack.example.org>",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<fee-notice-20270303@bank.example.com>",
+    "status": "processed",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:01:00+05:00",
+    "source": "mail",
+    "sourceEventId": "msg:<mf-20270303-0800@metroflour.example.com>",
+    "status": "duplicate",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0
+  },
+  {
+    "at": "2027-03-03T08:15:00+05:00",
+    "source": "restart",
+    "sourceEventId": null,
+    "status": "reloaded",
+    "tasksOpened": 0,
+    "tasksRevised": 0,
+    "notified": false,
+    "modelCalls": 0,
+    "note": "the records are the source of truth; the worker reloads before acting"
+  },
+  {
+    "at": "2027-03-03T08:30:00+05:00",
+    "source": "bank",
+    "sourceEventId": "row:bank/2027-03-03/oven-repair",
+    "status": "processed",
+    "tasksOpened": 1,
+    "tasksRevised": 0,
+    "notified": true,
+    "modelCalls": 1
+  }
+]
