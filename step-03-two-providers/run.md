@@ -73,3 +73,13 @@ per provider: green = completed, blue = sent, red = error. A reviewer can
 see what left, when, and that nothing failed silently. The full rows are in
 the run JSONs and, for the deployed worker, in the outbound request log
 (migration 0046).
+
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed), run in a copy of the step on C: because D: had no space:
+
+- Prompt: "Classify in one word (payment, payroll, or routine): Metro Flour invoice MF-2291 for PKR 84,000, due Friday."
+- Answer: payment
+- Outbound request log: request id `68c99f69-7066-43b5-b742-f6ecf8dc497a`, 102/68 tokens, 42 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).
