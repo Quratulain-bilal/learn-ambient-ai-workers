@@ -32,3 +32,12 @@ notice appears exactly once - Nadia is told, and not nagged.
   in a supplier name, cap).
 - The database decision is in NOTES: no branch was deleted; step 11's data
   lives in its own `ambient_step_11` database, verified equal to step 10's.
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed):
+
+- Prompt: "In one sentence: why must an approval name the exact revision, not just the task?"
+- Answer: Because naming the exact revision guarantees that the approval is applied to the precise set of changes that were reviewed, ensuring traceability, preventing accidental merge of outdated or incorrect code, and maintaining an accurate audit trail.
+- Outbound request log: request id `5314accc-aef8-4efd-9ded-a212f16a9a37`, 89/146 tokens, 68 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).

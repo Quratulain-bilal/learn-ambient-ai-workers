@@ -33,3 +33,12 @@ worker having lived on these fixtures.
 - `benchmarks/product/2026-12-18-matched-benchmark.md`: the product record.
 - `SUMMARY.md`: at most 3 better / 3 worse / gaps - none invented.
 - `test/bench/masking.test.ts`: the masking tests.
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed):
+
+- Prompt: "In one sentence: why does a benchmark freeze its answer key before the run?"
+- Answer: Because freezing the answer key before a run guarantees that participants cannot peek at or adapt to the expected outputs, thereby preserving the benchmarkGÇÖs integrity and fairness.
+- Outbound request log: request id `aa0bb656-b4c5-484a-b623-225ad34e571a`, 87/123 tokens, 59 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).

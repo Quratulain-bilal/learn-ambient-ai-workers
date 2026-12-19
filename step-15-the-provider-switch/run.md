@@ -41,3 +41,12 @@ never ran. What the other side saw is not claimed.
 ## Defence 3
 
 Defence 3 (milestone 3) video: recorded draft at `D:\ambient_ai_workers\defence-3\defence-3.mp4` (slides + synthesized voice-over, 2026-12-17). Link: https://drive.google.com/file/d/1Tfs4l5TqnE4GNGlLdIifwX_UrNM0LE7g/view?usp=sharing
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed):
+
+- Prompt: "In one sentence: what state may move between providers when a task switches models mid-run?"
+- Answer: When a task switches models midGÇærun, its internal runtime context (the modelGÇÖs hidden activations, cache, and any conversation or prompt state) may be transferred from one provider to another.
+- Outbound request log: request id `c6e81f9b-ed4e-42cd-8439-2cb684b461e3`, 89/438 tokens, 173 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).

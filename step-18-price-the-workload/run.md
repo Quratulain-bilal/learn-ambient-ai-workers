@@ -42,3 +42,12 @@ tasks done, 10 deferred", and the two are never merged into one number.
   idempotent by task ID; 80% warning, 100% deferral, urgent flagged.
 - `evals/cases/budget/REPORT.md`: the `budget` suite, 12 cases / 13 tests.
 - `PRICE.md`: the buyer's calculation, two plans, the quiet-month statement.
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed):
+
+- Prompt: "In one sentence: why is a price that looks profitable because the customer gets deferred work a bad price?"
+- Answer: Because it masks the true cost of the work, forces the customer to pay later, and creates a risky dependency that erodes cash flow, margin, and longGÇæterm value.
+- Outbound request log: request id `8f9409d2-17ca-42f1-a902-498c8e6e126a`, 92/238 tokens, 101 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).

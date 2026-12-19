@@ -27,3 +27,12 @@ per-minute rate is unknown here.
 - `ARCHITECTURE.md`: the "what lasts between wakes" table, kept true.
 - `scripts/jobs/reconcile-bank.ts`: the fixed job, reviewed like any code;
   the Worker writes its build-time hash into the output and re-checks it.
+
+## A live run (19 December 2026)
+
+One real call through this step's model port - Groq `openai/gpt-oss-20b`, with the learner's key (repo root `.env`, never printed):
+
+- Prompt: "In one sentence: what should a sandboxed worker keep between wakes, and what must it not keep?"
+- Answer: A sandboxed worker should retain only its own internal data and state between wakes, but it must never keep references to privileged or external objects such as the DOM, the global window, or any hostGÇæside resources that could escape the sandbox.
+- Outbound request log: request id `81d9ee10-24be-4b53-aa78-d66265fbea88`, 92/1136 tokens, 425 micro-USD.
+- One provider only: Workers AI was not live here (its remote proxy needs Cloudflare auth).
