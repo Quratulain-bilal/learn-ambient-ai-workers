@@ -28,7 +28,7 @@ the deployment boundary (account, database).
 | Mode | Suites | Cross-tenant |
 | --- | --- | --- |
 | Hosted | Pass: the full suite runs locally in the default configuration. The deployed worker was exercised live through the MCP connector (7 tasks; tools `get_close_status`, `ask_books`, `list_transactions`) at https://ambient-step-19-worker.cloud-afternoon.workers.dev | Passes locally (3 files, 27 tests). A live cross-tenant run against the deployment is not possible: the tests run the Worker in-process, there is no remote test harness |
-| Bring your own key | The customer-key path is covered by the `keys` and `switch` suites with canary keys in test mode; no live session with a customer key was run | Same harness limit; the tenant comes from the verified token and is tested in the suite |
+| Bring your own key | The customer-key path is covered by the `keys` and `switch` suites with canary keys in test mode; the real key resolves exactly from the vault (checked 19 Dec), but no live provider call: the port's only provider is Groq and no Groq key exists here | Same harness limit; the tenant comes from the verified token and is tested in the suite |
 | Independent | Reproduced by Zubaisha on her own clone and account (18 Dec): npm install, typecheck, full suite and gate all pass - 1214 passed, 3 skipped (`reports/reproduction@v1.yaml`); and deployed in her own account, where `get_close_status` answered (`reports/independent-deployment@v1.yaml`) | Included in her full-suite run: passes |
 
 ## Not run for this step
