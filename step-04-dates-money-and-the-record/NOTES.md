@@ -1,5 +1,7 @@
 # Step 04 notes
 
+Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+
 Dates, money and the record: `src/money/` checks every option, and tasks,
 revisions and drafts live in Neon.
 

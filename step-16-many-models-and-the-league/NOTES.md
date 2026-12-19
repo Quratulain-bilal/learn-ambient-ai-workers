@@ -1,5 +1,7 @@
 # NOTES - step 16: Many Models and the League
 
+Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+
 ## Decisions
 
 | Date | Decision | Options | Who | Choice and why | Revisit if |
@@ -30,3 +32,7 @@ I also liked that "promote" and "keep the incumbent" are both results. A league 
 What was hard was the evidence discipline: with k = 3 and 30 cases, I kept wanting to conclude from one case's difference. The wins/losses/ties form, and the rule that a class below its minimum cannot win anything, forced me to say "not enough evidence" instead of guessing.
 
 Next on my own: actually running a league on live traffic and building the shadow week, since right now the table is code's scenarios - honest, but not the same as a real week.
+
+## Holdout CI
+
+No CI job fetches the holdout: it lives outside this repo and needs its location and a credential the CI does not have. A job that runs the holdout suite when that secret exists is the next step; until then the holdout is scored by the eval owner.

@@ -14,6 +14,7 @@ labelled where they came from another person. `trace.png` plots the counts
 | Portability | 11 tests pass (export carries no key, approvals void, restore asks fresh) |
 | Regression gate (`npm run gate`) | **GATE PASSED** |
 | Reference day replay (`scripts/replay.ts`, recorded answers) | 60 deliveries: 59 processed, 1 duplicate suppressed; 1 reload after a restart; 11 model calls; 11 tasks, 11 revisions, 11 drafts, 11 notifications - decision log in `traces/step09-decision-log.json` |
+| BYOK live call (19 Dec) | the customer key resolved from the vault, a real Groq call (`openai/gpt-oss-20b`): 77 in / 34 out tokens, 25 micro-USD; the outbound log request id `8fec0735-683b-409a-a40b-175fac7f394c` (sent → completed) - `reports/byok-live@v1.yaml` |
 
 ## The live runs (not the suite)
 

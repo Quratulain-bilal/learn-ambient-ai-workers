@@ -40,4 +40,4 @@ never ran. What the other side saw is not claimed.
 
 ## Defence 3
 
-Defence 3 (milestone 3) video: recorded draft at `D:\ambient_ai_workers\defence-3\defence-3.mp4` (slides + synthesized voice-over, 2026-12-17). Link pending: I upload it and paste the URL here.
+Defence 3 (milestone 3) video: recorded draft at `D:\ambient_ai_workers\defence-3\defence-3.mp4` (slides + synthesized voice-over, 2026-12-17). Link: https://drive.google.com/file/d/1Tfs4l5TqnE4GNGlLdIifwX_UrNM0LE7g/view?usp=sharing

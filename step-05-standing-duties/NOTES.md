@@ -1,5 +1,7 @@
 # Step 05 notes
 
+Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+
 Standing duties as versioned data, read back in plain words, changed only by
 their owner, with discovery that proposes and never starts.
 

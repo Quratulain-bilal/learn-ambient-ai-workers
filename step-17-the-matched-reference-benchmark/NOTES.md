@@ -1,5 +1,7 @@
 # NOTES - step 17: The Matched Reference Benchmark
 
+Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+
 ## Decisions
 
 | Date | Decision | Options | Who | Choice and why | Revisit if |

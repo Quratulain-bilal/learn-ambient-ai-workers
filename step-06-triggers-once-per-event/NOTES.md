@@ -1,5 +1,7 @@
 # Step 06 notes
 
+Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+
 Triggers, once per event: schedules and events into one queue intake,
 deduplicated before any model call.
 

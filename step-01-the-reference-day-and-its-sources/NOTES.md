@@ -1,4 +1,4 @@
-﻿# Step 1 NOTES: the reference day and its sources
+# Step 1 NOTES: the reference day and its sources
 
 ## Deployed (16 Dec 2026)
 
@@ -58,9 +58,9 @@ Worker **dekhta hai, tayyar karta hai, batata hai**: Nadia ke approve kiye bina 
 
 ## Figures to trace (answer key ke liye)
 
-- Thursday ko pay: 210,000 âˆ’ 84,000 = **126,000** (payroll covered)
-- Oven repair ke baad: 150,000 âˆ’ 84,000 = **66,000** (< 120,000, payroll break)
-- Monday 8 March: 150,000 âˆ’ 120,000 + 95,000 = **125,000**, MF-2291 ke baad **41,000**
+- Thursday ko pay: 210,000 − 84,000 = **126,000** (payroll covered)
+- Oven repair ke baad: 150,000 − 84,000 = **66,000** (< 120,000, payroll break)
+- Monday 8 March: 150,000 − 120,000 + 95,000 = **125,000**, MF-2291 ke baad **41,000**
 
 ## Known gaps
 
@@ -76,11 +76,11 @@ Copied 14 Dec 2026 from `../learn-ai-native-startup/venture/product/` by the AGE
 | --- | --- |
 | Deployed names renamed | `ambient-step-01-worker` (+ `-staging`), workflows `ambient-step-01-monthly-close`, `ambient-step-01-dream` (in `cloudflare.config.ts`, `wrangler.jsonc` and `package.json`) |
 | `compatibilityDate` | Kept at **2026-08-22**, not today: the pinned `workerd` binary says *"the newest date supported by this server binary is 2026-08-22"* and every worker fails with `ERR_RUNTIME_FAILURE` on a later date. Reason recorded here; revisit when the toolchain updates |
-| Baseline typecheck | âœ… passes (`tsc --noEmit`) |
-| Baseline tests | âœ… **76 files passed, 1 skipped; 591 tests passed, 1 skipped** (14 Dec 2026) â€” run as `npx vitest run --maxWorkers=2`: with full parallelism this machine runs out of memory (workerd "JavaScript heap out of memory", exit 134) |
+| Baseline typecheck | ✅ passes (`tsc --noEmit`) |
+| Baseline tests | ✅ **76 files passed, 1 skipped; 591 tests passed, 1 skipped** (14 Dec 2026) — run as `npx vitest run --maxWorkers=2`: with full parallelism this machine runs out of memory (workerd "JavaScript heap out of memory", exit 134) |
 | One test removed | `test/plugin/plugin.test.ts` (and the copied `plugin/` folder): it packages the Academy's plugin, which this bootcamp doesn't build, and its `../../../plugin` imports assume the Academy's `venture/product` layout, so in this repo they resolve outside it (`D:\plugin`). Nothing else used them |
-| Pi versions | Upgraded **once** on 14 Dec 2026: `agents` 0.34.1 â†’ **0.35.1**, and the whole Pi family (pi-ai, pi-durable, chord, pi-schema) 1.6.1 â†’ **1.8.0** (exact pins). **This can't be rolled back**: Pi 1.8 migrates stored conversation storage one way. Typecheck âœ… and all tests âœ… after it (76 files / 591 tests) |
-| Fresh `.dev.vars` + Neon branch `ambient-step-01` | â³ pending (needs your keys and your Neon account) |
+| Pi versions | Upgraded **once** on 14 Dec 2026: `agents` 0.34.1 → **0.35.1**, and the whole Pi family (pi-ai, pi-durable, chord, pi-schema) 1.6.1 → **1.8.0** (exact pins). **This can't be rolled back**: Pi 1.8 migrates stored conversation storage one way. Typecheck ✅ and all tests ✅ after it (76 files / 591 tests) |
+| Fresh `.dev.vars` + Neon branch `ambient-step-01` | done - `.dev.vars` is in place (Neon URL, Groq key, model id, auth secret) |
 | `AGENTS.md` / `CLAUDE.md` from the Academy copy | Removed: they are the Academy product's agent rules and conflict with this bootcamp's. The originals stay in `../learn-ai-native-startup/venture/product/` |
 
 ## Evals: the reference-day suite
@@ -91,7 +91,7 @@ Copied 14 Dec 2026 from `../learn-ai-native-startup/venture/product/` by the AGE
 
 ## Outcome contract
 
-`OUTCOME.md` is drafted from the design call. The classmate-buyer review and signature are still pending.
+`OUTCOME.md` is drafted from the design call. The classmate-buyer review is done: Nadia Hussain signed `OUTCOME.md` on 17 December 2026.
 
 
 ## Benchmark scenarios (the list both benchmarks will use)

@@ -6,7 +6,7 @@ and draws `trace.png` from it.
 
 ## What ran
 
-The contribution table for the Standard plan ($2 placeholder, allowance 30),
+The contribution table for the Standard plan ($2 placeholder, allowance 30 - the placeholder from benchmarks/workload.md; PRICE.md sets the price rule, not a number, so no other figure exists),
 on the task axis, with the same inputs as `benchmarks/workload.md`:
 
 | Workload | Completed | Deferred | Cost | Contribution |

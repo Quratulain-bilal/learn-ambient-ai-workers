@@ -1,5 +1,7 @@
 # Step 3 NOTES: two providers
 
+Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+
 Source: `step-03-two-providers/README.md`, `docs/design-calls.md`
 
 ## Decisions

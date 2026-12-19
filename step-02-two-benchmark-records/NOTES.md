@@ -1,5 +1,7 @@
 # Step 2 NOTES: two benchmark records
 
+Deployed resources: none recorded for this step.
+
 Source: `docs/benchmark-records.md`, `step-02-two-benchmark-records/README.md`
 
 ## Decisions
@@ -40,7 +42,8 @@ C:\Users\LENOVO X1 YOGA\Documents\holdout-ambient-ai-workers\ - outside this rep
 
 ## trace.png
 
-**Unavailable in this step, with a reason and the date (17 December 2026):** a trace plots outbound model requests, and step 2 made none - its scorer and gate run on recorded answers from step 1's suite, so there is no outbound request to plot. un.md records the three runs (scorer, gate pass, gate fail-on-purpose). The first step whose runs leave the machine is step 3, whose 	race.png shows the real one.
+**Unavailable in this step, with a reason and the date (17 December 2026):** a trace plots outbound model requests, and step 2 made none - its scorer and gate run on recorded answers from step 1's suite, so there is no outbound request to plot. 
+un.md records the three runs (scorer, gate pass, gate fail-on-purpose). The first step whose runs leave the machine is step 3, whose 	race.png shows the real one.
 
 ## Practice questions
 

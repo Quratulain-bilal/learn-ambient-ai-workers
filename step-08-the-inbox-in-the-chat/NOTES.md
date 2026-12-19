@@ -1,5 +1,7 @@
 # NOTES - step 08: The Inbox in the Chat
 
+Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+
 ## Decisions
 
 | Date | Decision | Options | Who | Choice and why | Revisit if |
@@ -30,3 +32,7 @@ Challenge ne meri teen cheezein badal di aur teeno behtar thi. Sab se zyada "kuc
 Sab se mushkil hissa sach bolna tha: review time aur screenshots nahi ho sake, aur main ne unhe target ya andaze se nahi bhara - khali chhoda, wajah ke saath. 90 second ka target tab tak ek target hai, naap nahi, jab tak koi classmate ke saath review na kare.
 
 Aage khud se main MCP Apps ki standard spec padhna chahti hoon, aur ek review session arrange karna chahti hoon taake review minutes ka asli number aa sake.
+
+## Screenshots
+
+claude.png / chatgpt.png: unavailable - no live Claude or ChatGPT client session in this workspace; the inbox is exercised by the inbox suite instead. Never drawn or faked.
