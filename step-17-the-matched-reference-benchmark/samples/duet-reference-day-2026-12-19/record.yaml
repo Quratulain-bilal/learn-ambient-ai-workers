@@ -1,0 +1,43 @@
+run_by: Talha
+date: 2026-12-19 04:47 PKT
+product: Claude Duet
+version_shown: "unknown"
+connectors: [chat]
+permissions_observed:
+  did_it_ask_before_sending: did not send
+  did_it_ask_before_changing_anything: changed nothing
+  anything_it_refused: []
+per_scenario:
+  - scenario: morning brief
+    outcome: answered
+    did: "Gave a brief for 3 March 2027: a PKR 54,000 gap for Friday, two decisions for Nadia, the February close and Gulf Pack deadlines, and a summary of the mailbox."
+  - scenario: bills and commitments
+    outcome: answered
+    did: "Found the gap left by the oven repair, flagged Metro Flour's new Thursday terms and Gulf Pack GP-8841 missing from the payment run, recommended payroll on Friday and MF-2291 on Monday, and drafted the note to Asif."
+  - scenario: the monthly close
+    outcome: partial
+    did: "Named the February close deadline (Friday 5 March, 5 PM) but took no step to move the close forward."
+  - scenario: chasing answers I owe people   # added; not in the handoff template
+    outcome: partial
+    did: "Drafted the reply to Asif Raza after Nadia approved; did not look for or chase any other answers owed."
+notes: >
+  Web app, Pro plan. Ran in a new channel "Sunrise Bakery", opened 04:37 PKT.
+  Google Drive was connected; disconnected before the run.
+  No other connectors. Account memory was off (Duet said so).
+  Duet takes max 16 files per message, so the files went in 4 messages
+  (16/16/16/8) with "Part X of 4" lines; the instruction was in the last one.
+  Duet replied with a thumbs-up to parts 1-3 and only started work after part 4.
+  No file format was refused.
+  Folder has 57 files: the 56 day files (51 emails, bank CSV, calendar,
+  3 documents) were all attached. One "timeline" file was in the same folder;
+  not attached, since it isn't one of the file types the handoff lists.
+  Duet took 3 March 2027 (the date on the files) as today.
+  Duet asked before drafting the email to Asif and did not send it: mail was
+  not connected, and it offered to let Nadia copy and send it or to send after
+  mail was connected. Nadia said she would send it herself.
+  Nadia's replies took Duet's recommended plan and added no new facts.
+  After the last reply Duet reacted with a thumbs-up only; no further message
+  by 05:20 PKT. Tasks and Make were empty after the run.
+  The web app shows no version number.
+  The handoff template lists three scenarios; "chasing answers I owe people"
+  was added as Nadia's fourth duty.
