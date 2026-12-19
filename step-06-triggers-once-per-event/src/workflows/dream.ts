@@ -1,4 +1,4 @@
-import {
+﻿import {
   WorkflowEntrypoint,
   type WorkflowEvent,
   type WorkflowStep,
@@ -6,19 +6,20 @@ import {
 import { experienceStore } from "../learning/experience";
 import { lessonStore } from "../learning/memory";
 import { candidateStore } from "../learning/candidates";
+import { groqChat } from "../models/dream-chat";
 import { runDream } from "../learning/dream";
 import { runGate, type HeldOutCase } from "../learning/gate";
 
 /**
- * Step 43: the dream — scheduled weekly per company (cron `0 9 * * 1`).
+ * Step 43: the dream â€” scheduled weekly per company (cron `0 9 * * 1`).
  * It reads that company's experience, proposes candidate lessons with a
  * model, and runs the gate. It writes candidates only; memory has no write
  * path here (its type is read-only in `runDream`).
  *
  * The proposer model is the cheapest one already passing this repo's evals
  * (`evals/promptfooconfig.yaml`, Groq `openai/gpt-oss-20b`). The judge must
- * differ from it — the gate refuses otherwise. Switching either reruns the
- * qualifying eval first (learning-rules.md §6).
+ * differ from it â€” the gate refuses otherwise. Switching either reruns the
+ * qualifying eval first (learning-rules.md Â§6).
  */
 
 export type DreamParams = { companyId: string };
@@ -27,7 +28,7 @@ export type Env = {
   GROQ_API_KEY?: string;
   /** Cheapest qualifying model; default matches the repo's economy model. */
   DREAM_MODEL?: string;
-  /** Judge — must differ from the proposer; default the repo's stronger model. */
+  /** Judge â€” must differ from the proposer; default the repo's stronger model. */
   DREAM_JUDGE_MODEL?: string;
   /** JSON array of {id, text}: the company's held-out cases. Unset = gate waits. */
   DREAM_HELD_OUT?: string;
@@ -35,37 +36,6 @@ export type Env = {
 
 const PROPOSER_DEFAULT = "openai/gpt-oss-20b";
 const JUDGE_DEFAULT = "openai/gpt-oss-120b";
-
-type GroqEnv = { GROQ_API_KEY?: string };
-
-async function groqChat(
-  env: GroqEnv,
-  model: string,
-  system: string,
-  user: string,
-): Promise<string> {
-  if (!env.GROQ_API_KEY) throw new Error("GROQ_API_KEY is not set");
-  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      authorization: "Bearer " + env.GROQ_API_KEY,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      model,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-      temperature: 0,
-    }),
-  });
-  if (!res.ok) throw new Error("groq " + res.status + ": " + (await res.text()).slice(0, 200));
-  const data = (await res.json()) as {
-    choices?: Array<{ message?: { content?: string } }>;
-  };
-  return data.choices?.[0]?.message?.content ?? "";
-}
 
 function parseProposals(raw: string): Array<{ text: string; evidenceIds: string[] }> {
   const cleaned = raw.replace(/^```(?:json)?/gm, "").replace(/```/gm, "").trim();

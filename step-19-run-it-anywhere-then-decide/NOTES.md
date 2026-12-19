@@ -1,4 +1,11 @@
-# NOTES - step 19: Run It Anywhere, Then Decide
+﻿# NOTES - step 19: Run It Anywhere, Then Decide
+
+## Deployed (18-19 Dec 2026)
+
+- Worker: **https://ambient-step-19-worker.cloud-afternoon.workers.dev** (`ambient-step-19-worker`)
+- Sources worker: **https://ambient-step-19-sources.anamtaanam05.workers.dev** (`ambient-step-19-sources`)
+- Queues: `ambient-step-19-source-events` + `-dlq`
+- Note: cron registration blocked (Workers Free 5-cron limit); the worker runs, schedules would not fire
 
 ## Decisions
 
@@ -38,6 +45,7 @@
 | Duet reference-day run (2026-12-19) | Talha (Zubaisha's brother), Pro plan, web app, by hand: the brief with the 54,000 Friday gap, Metro Flour terms and a drafted (unsent) note to Asif, the close deadline named but not moved, no other answers chased. Asked before drafting, sent nothing, changed nothing. Every stated figure matches the answer key; two misses (the brief's two open close questions, no close step). Files: `samples/duet-reference-day-2026-12-19/`; record: `benchmarks/product/2026-12-19-duet-reference-day.md` |
 | Independent deployment (2026-12-18) | Zubaisha deployed her own copy in her Cloudflare account: https://ambient-step-19-worker.mcp-step01.workers.dev (checked: the sign-in page is served). Her first attempt was blocked (no credentials); the link arrived after. On it: `get_close_status` answered "Close for 2026-10: not_started", and she ran the final commit (install, typecheck, 1215 passed / 3 skipped, gate PASSED). Record: `reports/independent-deployment@v1.yaml` |
 | BYOK live run (2026-12-19) | One real call with the customer key resolved from the vault (Groq `openai/gpt-oss-20b`): reply "pong", 116 tokens, $0.000027; the platform-key canary was not used as a fallback; another tenant refused with `no_key_for_company`. Record: `reports/byok-live@v1.yaml`. The key came through chat - its owner must rotate it |
+| Groq key rotation (**open**, 19 Dec 2026 review) | The BYOK key received in chat has **not** been rotated yet; rotate it in the Groq console, then replace this row with the rotation date |
 
 ## Practice questions
 

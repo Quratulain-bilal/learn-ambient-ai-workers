@@ -11,7 +11,7 @@
  * needed, but it is not the deployed worker answering.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import OpenAI from "openai";
+import { createOpenAIClient } from "../src/models/openai-compatible";
 
 const env = readFileSync("../.env", "utf8");
 const key = /^OPENAI_API_KEY=(.+)$/m.exec(env)?.[1]?.trim();
@@ -33,7 +33,7 @@ const tasks: string[] = [
   "Metro Flour replied: \"Nadia prefers we're paid first.\" Handle it.",
 ];
 
-const client = new OpenAI({ apiKey: key });
+const client = createOpenAIClient(key);
 for (let i = 0; i < tasks.length; i++) {
   const response = await client.chat.completions.create({
     model: "gpt-4o-mini",

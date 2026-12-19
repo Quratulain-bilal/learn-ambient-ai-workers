@@ -1,6 +1,11 @@
-# Step 04 notes
+﻿# Step 04 notes
 
-Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+## Deployed
+
+- Worker / sources: **not deployed from this fork** - no `ambient-step-04-*` worker exists on the account (checked 19 Dec 2026); only step 1 and step 19 workers are live. Neon: configured in `.dev.vars`.
+- Open: deploy this step's worker before grading so the URL can sit here, per SUBMITTING.
+
+
 
 Dates, money and the record: `src/money/` checks every option, and tasks,
 revisions and drafts live in Neon.
@@ -70,3 +75,5 @@ Agla main khud seekhna chahti hoon ke duties ko versioned data kaise banate hain
 ## Defence
 
 Defence 1 (milestone 1) video link: https://drive.google.com/file/d/1FBpaQxBLpsOsEvPIg4r_12-vXRjddg4G/view?usp=sharing (recorded 17 December 2026).
+
+**Verify (19 Dec 2026 review):** NOTES do not say how defence 1 was voiced; confirm it is the learner's own voice (not synthesized). If not, re-record once.

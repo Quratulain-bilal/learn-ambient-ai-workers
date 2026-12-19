@@ -1,6 +1,11 @@
-# NOTES - step 09: The Reference Day, End to End
+﻿# NOTES - step 09: The Reference Day, End to End
 
-Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+## Deployed
+
+- Worker / sources: **not deployed from this fork** - no `ambient-step-09-*` worker exists on the account (checked 19 Dec 2026); only step 1 and step 19 workers are live. Neon: configured in `.dev.vars`.
+- Open: deploy this step's worker before grading so the URL can sit here, per SUBMITTING.
+
+
 
 ## Decisions
 
@@ -22,6 +27,8 @@ Deployed resources: no workers.dev URL is recorded for this step in this fork; a
 ## Defence 2
 
 Defence 2 (milestone 2) video: recorded draft at `D:\ambient_ai_workers\defence-2\defence-2.mp4` (slides + synthesized voice-over, 2026-12-17). Link: https://drive.google.com/file/d/1zW3UuwP8f8HB5A_Al5TElJgG_rqP-UZ-/view?usp=sharing
+
+**Open (19 Dec 2026 review):** defence 2 was voiced with a synthesized reader; the brief asks for a screen recording in the learner's own voice. Re-record once with real speech (each defence may be re-recorded once).
 
 ## Practice questions
 

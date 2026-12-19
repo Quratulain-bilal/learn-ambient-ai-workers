@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Rail 2: only the model port talks to a model.
  * Fails on any model-client import outside src/models/, however it is
  * written: a static import (either quote style), a dynamic import() or a
@@ -17,6 +17,10 @@ const EXTENSION = /\.(ts|mts|tsx)$/;
 const PATTERN =
 	/(?:from|import\(|require\()\s*["'](@earendil-works\/pi-ai|groq-sdk|@anthropic-ai\/sdk|@openai\/agents-openai|openai)(?:[/"'])/;
 
+// A direct request to a model provider (fetch, base URL, endpoint) outside
+// src/models/ - rail 2 covers web requests, not only imports.
+const DIRECT_HOST = /api\.groq\.com|api\.openai\.com|api\.anthropic\.com|generativelanguage\.googleapis\.com/;
+
 /** Every model-client import outside src/models/, as `path:line:source`. */
 export function findViolations(root: string): string[] {
 	const hits: string[] = [];
@@ -34,7 +38,7 @@ export function findViolations(root: string): string[] {
 				const path = join(dir, entry.name);
 				const lines = readFileSync(path, "utf8").split("\n");
 				lines.forEach((line, index) => {
-					if (PATTERN.test(line)) hits.push(`${path}:${index + 1}:${line.trim()}`);
+					if (PATTERN.test(line) || DIRECT_HOST.test(line)) hits.push(`${path}:${index + 1}:${line.trim()}`);
 				});
 			}
 		}

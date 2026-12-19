@@ -1,0 +1,52 @@
+﻿name: Steps CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  steps:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        step:
+          - step-03-two-providers
+          - step-04-dates-money-and-the-record
+          - step-05-standing-duties
+          - step-06-triggers-once-per-event
+          - step-07-when-to-interrupt
+          - step-08-the-inbox-in-the-chat
+          - step-09-the-reference-day-end-to-end
+          - step-10-the-workers-own-identity
+          - step-11-approval-bound-to-a-revision
+          - step-12-the-interruption-test
+          - step-13-the-workers-own-browser
+          - step-14-the-workers-own-computer
+          - step-15-the-provider-switch
+          - step-16-many-models-and-the-league
+          - step-17-the-matched-reference-benchmark
+          - step-18-price-the-workload
+          - step-19-run-it-anywhere-then-decide
+    defaults:
+      run:
+        working-directory: ${{ matrix.step }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.step }}/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Architecture rail
+        run: node --experimental-transform-types scripts/check-architecture.ts
+      - name: Tests
+        run: npx vitest run
+        env:
+          LIVE: ""

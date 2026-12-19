@@ -1,6 +1,11 @@
-# NOTES - step 14: The Worker's Own Computer
+﻿# NOTES - step 14: The Worker's Own Computer
 
-Deployed resources: no workers.dev URL is recorded for this step in this fork; a Neon database is configured in `.dev.vars`.
+## Deployed
+
+- Worker / sources: **not deployed from this fork** - no `ambient-step-14-*` worker exists on the account (checked 19 Dec 2026); only step 1 and step 19 workers are live. Neon: configured in `.dev.vars`.
+- Open: deploy this step's worker before grading so the URL can sit here, per SUBMITTING.
+
+
 
 ## Decisions
 

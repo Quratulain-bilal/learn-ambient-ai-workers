@@ -1,0 +1,32 @@
+﻿# First model record: one live level-0-shaped answer on the economy model.
+# Every number comes from the outbound request log of the Groq call recorded
+# in the fork's step-10 run.md (19 December 2026, request id there); the
+# question is a level-0 bookkeeping answer the code scorer can check.
+
+duty: level-0-bookkeeping-answer
+scenario: reference-day
+provider: groq
+model_id: openai/gpt-oss-20b
+version: "2026-08-05"
+date: 2026-12-19
+route: single
+runs: 1
+tokens:
+  input: 89
+  output: 267
+  cached_input: 0
+retries: 0
+latency_ms:
+  median: 0
+  p95: 0
+review_minutes: 0
+accepted: 1
+critical_defects: 0
+variable_cost_usd: 0.000111
+cost_per_accepted_task_usd: 0.000111
+label: measured
+notes: >
+  Tokens and cost are the outbound log's integers (89 in, 267 out,
+  111 micro-USD). Latency was not metered on that call, so median and p95
+  are 0 with this note - not a guess. k = 1: a baseline row, not a league
+  result. Step 3 adds the second provider; step 16 sets k.

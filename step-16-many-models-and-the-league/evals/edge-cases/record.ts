@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Record the worker and plain-model answers on the expert's edge cases, and
  * a judge's verdict for each, then write test/edge-cases/recorded.ts for CI
  * to replay (no key needed there).
@@ -15,6 +15,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { CASES } from "../../test/edge-cases/cases.ts";
 import { SHARED_SKILL_MD } from "../../src/skills/shared-method.ts";
+import { chat } from "../../src/models/eval-chat";
 
 /**
  * The worker reads the expert's approved KSoR rules at runtime (through the
@@ -62,42 +63,6 @@ const WORKER_MODEL = "openai/gpt-oss-120b";
 const PLAIN_MODEL = "openai/gpt-oss-120b";
 const JUDGE_MODEL = "openai/gpt-oss-20b";
 
-function readKey(): string {
-  const text = readFileSync(new URL("../../.dev.vars", import.meta.url), "utf8");
-  for (const line of text.split(/\r?\n/)) {
-    const m = /^GROQ_API_KEY=(.+)$/.exec(line.trim());
-    if (m) return m[1]!.trim();
-  }
-  throw new Error("GROQ_API_KEY is not in .dev.vars");
-}
-
-const KEY = readKey();
-
-async function chat(model: string, system: string, user: string): Promise<string> {
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${KEY}` },
-      body: JSON.stringify({
-        model,
-        temperature: 0,
-        max_tokens: 500,
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-      }),
-    });
-    if (res.status === 429) {
-      await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
-      continue;
-    }
-    if (!res.ok) throw new Error(`model ${model} failed: ${res.status} ${await res.text()}`);
-    const body = (await res.json()) as { choices: Array<{ message: { content: string } }> };
-    return body.choices[0]!.message.content.trim();
-  }
-  throw new Error(`model ${model} stayed rate limited`);
-}
 
 const workerSystem = (caseText: string): string => `${SHARED_SKILL_MD}
 
@@ -171,5 +136,5 @@ console.log(`\nwrote test/edge-cases/recorded.ts (${Object.keys(recorded).length
 const count = (v: "pass" | "fail", who: "workerVerdict" | "plainModelVerdict") =>
   Object.values(recorded).filter((r) => r[who] === v).length;
 console.log(
-  `worker: ${count("pass", "workerVerdict")} pass / ${count("fail", "workerVerdict")} fail · plain model: ${count("pass", "plainModelVerdict")} pass / ${count("fail", "plainModelVerdict")} fail`,
+  `worker: ${count("pass", "workerVerdict")} pass / ${count("fail", "workerVerdict")} fail Â· plain model: ${count("pass", "plainModelVerdict")} pass / ${count("fail", "plainModelVerdict")} fail`,
 );
